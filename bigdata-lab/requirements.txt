@@ -1,0 +1,11 @@
+PyMySQL[rsa]==1.1.1
+cryptography==44.0.0
+kafka-python==2.0.2
+requests==2.32.3
+beautifulsoup4==4.12.3
+pandas==2.2.3
+numpy==1.26.4
+scikit-learn==1.6.0
+fastapi==0.115.6
+pydantic==2.10.4
+uvicorn==0.34.0

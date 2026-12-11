@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 730" width="100%" role="img">
+<title>开放图书评分预测与个性化推荐系统分层架构图</title>
+<desc>学生本地 Docker Compose 环境下的七层架构：数据源经采集层进入 HDFS 与批处理，批处理通往双模型建模层（评分预测 MLP + 协同过滤 NCF）与 Kafka 流处理，结果汇入 MySQL 并由 FastAPI 与 Vue3+ECharts 展示。</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="30" y="30" width="620" height="678" rx="20" fill="#E6F1FB" stroke="#85B7EB" stroke-width="0.5"/>
+<text x="50" y="56" font-size="12" fill="#0C447C" font-family="'PingFang SC','Microsoft YaHei',sans-serif">学生本地 Docker Compose 环境</text>
+<rect x="60" y="70" width="250" height="56" rx="10" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="185" y="92" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0C447C" font-family="'PingFang SC','Microsoft YaHei',sans-serif">Open Library Search API</text>
+<text x="185" y="112" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#185FA5" font-family="'PingFang SC','Microsoft YaHei',sans-serif">免密钥公开接口 · 实测 10 万+ 命中</text>
+<rect x="370" y="70" width="250" height="56" rx="10" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="495" y="92" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0C447C" font-family="'PingFang SC','Microsoft YaHei',sans-serif">Book-Crossing 数据集</text>
+<text x="495" y="112" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#185FA5" font-family="'PingFang SC','Microsoft YaHei',sans-serif">Kaggle 镜像 · 约 115 万条评分</text>
+<path d="M185 126L185 166" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M495 126L495 166" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="110" y="166" width="460" height="56" rx="10" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="340" y="188" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0C447C" font-family="'PingFang SC','Microsoft YaHei',sans-serif">采集层 · Python Requests</text>
+<text x="340" y="208" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#185FA5" font-family="'PingFang SC','Microsoft YaHei',sans-serif">分页采集 · 请求日志 · SHA-256 校验</text>
+<path d="M340 222L340 252" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="110" y="252" width="460" height="56" rx="10" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="340" y="274" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0C447C" font-family="'PingFang SC','Microsoft YaHei',sans-serif">存储层 · HDFS</text>
+<text x="340" y="294" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#185FA5" font-family="'PingFang SC','Microsoft YaHei',sans-serif">raw / clean / feature / result 四层目录</text>
+<path d="M340 308L340 338" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="110" y="338" width="460" height="56" rx="10" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="340" y="360" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0C447C" font-family="'PingFang SC','Microsoft YaHei',sans-serif">批处理层 · PySpark / Spark SQL</text>
+<text x="340" y="380" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#185FA5" font-family="'PingFang SC','Microsoft YaHei',sans-serif">ISBN 规范化 · 两源关联 · leave-one-out 特征构建</text>
+<path d="M185 394L185 424" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M427 394L427 424" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="195" y="412" font-size="12" fill="#185FA5" font-family="'PingFang SC','Microsoft YaHei',sans-serif">批处理链路</text>
+<text x="437" y="412" font-size="12" fill="#0F6E56" font-family="'PingFang SC','Microsoft YaHei',sans-serif">实时回放链路</text>
+<rect x="60" y="424" width="250" height="80" rx="10" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="185" y="443" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0C447C" font-family="'PingFang SC','Microsoft YaHei',sans-serif">建模层 · PyTorch 双模型</text>
+<text x="185" y="464" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#185FA5" font-family="'PingFang SC','Microsoft YaHei',sans-serif">评分预测：Embedding+MLP 回归</text>
+<text x="185" y="484" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#185FA5" font-family="'PingFang SC','Microsoft YaHei',sans-serif">个性化推荐：协同过滤 NCF · 三级基准对照</text>
+<rect x="370" y="424" width="115" height="56" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="427" y="446" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041" font-family="'PingFang SC','Microsoft YaHei',sans-serif">Kafka</text>
+<text x="427" y="466" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56" font-family="'PingFang SC','Microsoft YaHei',sans-serif">评分回放 Topic</text>
+<rect x="505" y="424" width="115" height="56" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="562" y="446" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041" font-family="'PingFang SC','Microsoft YaHei',sans-serif">Streaming</text>
+<text x="562" y="466" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56" font-family="'PingFang SC','Microsoft YaHei',sans-serif">窗口统计</text>
+<path d="M485 452L505 452" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M185 504L185 540" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M562 480L562 540" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="110" y="540" width="460" height="56" rx="10" fill="#FFFFFF" stroke="#888780" stroke-width="0.5"/>
+<text x="340" y="562" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#444441" font-family="'PingFang SC','Microsoft YaHei',sans-serif">MySQL · book_rating</text>
+<text x="340" y="582" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5F5E5A" font-family="'PingFang SC','Microsoft YaHei',sans-serif">统计 · 特征 · 模型指标 · 预测 · 推荐 · 回放结果</text>
+<path d="M340 596L340 626" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="110" y="626" width="460" height="56" rx="10" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="340" y="648" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0C447C" font-family="'PingFang SC','Microsoft YaHei',sans-serif">服务与展示层 · FastAPI + Vue3 + ECharts</text>
+<text x="340" y="668" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#185FA5" font-family="'PingFang SC','Microsoft YaHei',sans-serif">大屏 · 检索画像 · 回放监测 · 预测排序 · 个性化推荐 · 模型分析</text>
+<text x="340" y="710" text-anchor="middle" font-size="12" fill="#5F5E5A" font-family="'PingFang SC','Microsoft YaHei',sans-serif">蓝 = 批处理链路 ｜ 绿 = 实时回放链路（历史评分回放 · 模拟时间）</text>
+</svg>

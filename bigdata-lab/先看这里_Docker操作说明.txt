@@ -1,0 +1,42 @@
+﻿大数据实训 Docker 环境｜先看这里
+
+这套环境供 Windows x64 电脑使用。它已经装好 Python、HDFS、Spark、MySQL 和 Kafka，不用逐个安装。
+离线包免下载这些镜像，但电脑必须先能正常运行 Docker Desktop；本包不含 Docker Desktop 安装程序。
+
+1. 检查电脑
+   打开 Docker Desktop，等待引擎启动。打开 PowerShell 7（不是旧版 Windows PowerShell），输入：
+   docker version
+   输出中有 Server，而且 OS/Arch 是 linux/amd64，才能继续。如果没有 Server，先不要运行后面命令。
+   机房电脑若缺 Docker、WSL 或权限，找老师或机房管理员。请用平时做实训的 Windows 账号操作。
+
+2. 解压并进入文件夹
+   右键这个 ZIP，选“全部解压缩”。打开解压得到的 bigdata-lab 文件夹。
+   确认这里能看到 compose.yaml、compose.host.yaml、offline-images.tar 和 scripts 文件夹。
+   在资源管理器地址栏输入 pwsh，回车。这样 PowerShell 7 会直接打开在当前文件夹。
+
+3. 首次导入并启动
+   下面每条单独执行，上一条成功再执行下一条。导入镜像可能需要几分钟。
+   .\scripts\Offline.ps1 -Action Import
+   .\scripts\Check.ps1
+   .\scripts\Start.ps1 -Streaming
+
+4. 用自带样例试跑
+   .\scripts\Smoke.ps1 -Streaming
+   看到 SMOKE PASS，说明两条示例都跑通了：
+   · 批处理：CSV 写入 HDFS，Spark 统计后写入 MySQL，得到 3 行。
+   · 流处理：4 条样例事件进入 Kafka，Spark 按时间窗口统计后写入 MySQL，得到 3 行。
+   这只说明环境可用。样例数据不算你的项目采集结果。
+
+5. 用完停止
+   .\scripts\Stop.ps1
+   数据卷会保留。下次使用直接执行第 3 步最后一条，不必重复导入。
+   不要执行 docker compose down -v、docker system prune，也不要删除别人的容器。
+
+遇到问题：保存报错截图和 logs 中最新的 commands 日志，发给老师。发之前检查并遮盖个人凭据。
+· 找不到离线文件：确认你打开的是解压后的 bigdata-lab，不是在压缩包的预览里。
+· 校验失败：重新下载完整 ZIP，不要跳过校验。
+· 提示端口占用：不要关闭其他项目。请老师指导更换本项目端口。
+· 提示脚本被学校策略阻止：联系老师或机房管理员，不要自行关闭安全设置。
+
+HDFS 浏览器入口：http://127.0.0.1:19870/dfshealth.html
+Web、API 和建模是可选模板，不是这次离线试跑的一部分。

@@ -1,0 +1,29 @@
+# ===== 体积超限 / 可重新获取 =====
+bigdata-lab/offline-images.tar
+bigdata-lab/data/
+archive/
+项目代码/openlibrary_collector/output/
+
+# ===== 老师课件材料（不宜公开分发） =====
+00_大数据综合工程项目实训_总说明_学生版.docx
+八个项目建议书/
+
+# ===== 内部工作区 / 中间产物 =====
+.workbuddy/
+output/
+
+# ===== 系统与运行时 =====
+~$*
+__pycache__/
+*.pyc
+*.pyo
+bigdata-lab/volumes/
+bigdata-lab/checkpoints/
+.DS_Store
+Thumbs.db
+
+# ===== 数据库/环境凭据（如有） =====
+*.env
+
+# ===== IDE =====
+.idea/

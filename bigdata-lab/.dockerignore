@@ -1,0 +1,7 @@
+logs
+offline-images.tar
+offline-images.tar.sha256
+.git
+web/node_modules
+web/dist
+work

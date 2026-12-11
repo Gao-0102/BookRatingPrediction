@@ -1,0 +1,6 @@
+{"ts": "2026-12-07T06:51:59+00:00", "run_id": "cf106ef18ff6", "event": "run_start", "mode": "sample", "target": 120, "limit": 100, "sleep_s": 1.0, "queries": 2, "proxy": "http://127.0.0.1:7897"}
+{"ts": "2026-12-07T06:52:02+00:00", "run_id": "cf106ef18ff6", "event": "http_ok", "query": "science fiction", "page": 1, "status": 200, "elapsed_ms": 3310, "bytes": 112905}
+{"ts": "2026-12-07T06:52:02+00:00", "run_id": "cf106ef18ff6", "event": "page_done", "query": "science fiction", "page": 1, "got": 100, "unique_total": 98}
+{"ts": "2026-12-07T06:52:04+00:00", "run_id": "cf106ef18ff6", "event": "http_ok", "query": "science fiction", "page": 2, "status": 200, "elapsed_ms": 1312, "bytes": 128008}
+{"ts": "2026-12-07T06:52:04+00:00", "run_id": "cf106ef18ff6", "event": "page_done", "query": "science fiction", "page": 2, "got": 100, "unique_total": 195}
+{"ts": "2026-12-07T06:52:05+00:00", "run_id": "cf106ef18ff6", "event": "run_end", "unique": 195, "target": 120, "meets_1000": false, "docs_seen": 200, "no_isbn": 4, "dup": 1, "req_ok": 2, "req_fail": 0}

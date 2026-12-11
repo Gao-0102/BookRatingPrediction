@@ -1,0 +1,21 @@
+{
+  "run_id": "cf106ef18ff6",
+  "mode": "sample",
+  "started_at": "2026-12-07T06:51:59+00:00",
+  "requests_ok": 2,
+  "requests_fail": 0,
+  "docs_seen": 200,
+  "docs_no_isbn": 4,
+  "docs_dup": 1,
+  "queries_used": [
+    "science fiction"
+  ],
+  "finished_at": "2026-12-07T06:52:05+00:00",
+  "unique_records": 195,
+  "target": 120,
+  "meets_requirement": false,
+  "queries_planned": [
+    "science fiction",
+    "history"
+  ]
+}

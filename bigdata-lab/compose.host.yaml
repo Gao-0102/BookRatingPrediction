@@ -1,0 +1,21 @@
+# Local adaptation for this Windows machine: cached official images + verified Apache archives.
+services:
+  namenode:
+    image: bdprac-runtime:3.5.5-host3
+  datanode:
+    image: bdprac-runtime:3.5.5-host3
+  workspace:
+    image: bdprac-runtime:3.5.5-host3
+    build:
+      dockerfile: docker/host.Dockerfile
+  api:
+    image: bdprac-runtime:3.5.5-host3
+    build:
+      dockerfile: docker/host.Dockerfile
+  mysql:
+    image: mysql:8.4.11@sha256:85b9bf2e29cf836ecb8c2a15a935d4ba0c606631dff1dd79531a11983c638f2a
+  kafka:
+    image: apache/kafka:4.3.1@sha256:77e3df9054047a88b520d0cc46e16696d3b22022e1d580aeccd2632df6532837
+networks:
+  default:
+    internal: false
