@@ -4,6 +4,10 @@ services:
     image: bdprac-runtime:3.5.5-host3
   datanode:
     image: bdprac-runtime:3.5.5-host3
+  datanode2:
+    image: bdprac-runtime:3.5.5-host3
+  datanode3:
+    image: bdprac-runtime:3.5.5-host3
   workspace:
     image: bdprac-runtime:3.5.5-host3
     build:

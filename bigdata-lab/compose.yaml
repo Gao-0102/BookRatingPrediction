@@ -61,7 +61,55 @@ services:
       namenode:
         condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "/opt/hadoop/bin/hdfs dfsadmin -report | grep -q 'Live datanodes (1)'"]
+      test: ["CMD-SHELL", "/opt/hadoop/bin/hdfs dfsadmin -report | grep -q 'Live datanodes (3)'"]
+      interval: 10s
+      timeout: 8s
+      retries: 30
+      start_period: 20s
+    mem_limit: 1g
+    cpus: 1
+
+  datanode2:
+    image: apache/hadoop:3.4.1
+    init: true
+    user: "0:0"
+    hostname: datanode2
+    entrypoint: ["/bin/bash", "/lab/docker/hdfs.sh", "datanode"]
+    environment:
+      HADOOP_CONF_DIR: /lab/conf
+      HADOOP_HEAPSIZE_MAX: "512"
+    volumes:
+      - ./:/lab:ro
+      - datanode2:/data/data
+    depends_on:
+      namenode:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/hadoop/bin/hdfs dfsadmin -report | grep -q 'Live datanodes (3)'"]
+      interval: 10s
+      timeout: 8s
+      retries: 30
+      start_period: 20s
+    mem_limit: 1g
+    cpus: 1
+
+  datanode3:
+    image: apache/hadoop:3.4.1
+    init: true
+    user: "0:0"
+    hostname: datanode3
+    entrypoint: ["/bin/bash", "/lab/docker/hdfs.sh", "datanode"]
+    environment:
+      HADOOP_CONF_DIR: /lab/conf
+      HADOOP_HEAPSIZE_MAX: "512"
+    volumes:
+      - ./:/lab:ro
+      - datanode3:/data/data
+    depends_on:
+      namenode:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/hadoop/bin/hdfs dfsadmin -report | grep -q 'Live datanodes (3)'"]
       interval: 10s
       timeout: 8s
       retries: 30
@@ -98,6 +146,10 @@ services:
       mysql:
         condition: service_healthy
       datanode:
+        condition: service_healthy
+      datanode2:
+        condition: service_healthy
+      datanode3:
         condition: service_healthy
 
   kafka:
@@ -157,6 +209,8 @@ services:
 volumes:
   namenode:
   datanode:
+  datanode2:
+  datanode3:
   mysql:
   kafka:
   checkpoints:

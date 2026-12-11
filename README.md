@@ -7,7 +7,7 @@
 - **评分预测模型**（Embedding+MLP）：回答"一本没有评分的书口碑如何"，以 Open Library 采集书目为应用对象；
 - **个性化推荐模型**（协同过滤 NCF）：回答"向谁推荐什么"，基于 Book-Crossing 显式评分作隐式反馈，按用户状态路由（老用户协同过滤 / 新用户兴趣引导 / 匿名热门榜兜底）。
 
-工程主线遵循课程统一要求：**采集 → HDFS/Spark → Kafka/Structured Streaming → PyTorch → MySQL → FastAPI → Vue3+ECharts**，全部组件运行于本地 Docker Compose 环境。
+工程主线遵循课程统一要求：**采集 → HDFS/Spark → Kafka/Structured Streaming → PyTorch → MySQL → FastAPI → Vue3+ECharts**，全部组件运行于本地 Docker Compose 环境。HDFS 采用**一主多从**拓扑（1 NameNode + 3 DataNode，满足"一主两从"要求并保留原从节点以支持副本自愈演示），副本数 = 2，已实测容错：停掉任一从节点，数据照常读写、副本自动补齐（见[阶段 3](docs/阶段3_数据存储.md)）。
 
 ## 三路数据入口
 
