@@ -10,7 +10,7 @@ x-runtime: &runtime
     MYSQL_HOST: mysql
     MYSQL_DATABASE: practicum
     MYSQL_USER: student
-    MYSQL_PASSWORD: lab_student_only_2026
+    MYSQL_PASSWORD: ${MYSQL_PASSWORD:?请在 bigdata-lab/.env 中配置 MYSQL_PASSWORD（参考 .env.example）}
     HADOOP_CONF_DIR: /lab/conf
     PYTHONIOENCODING: utf-8
     SPARK_LOCAL_IP: 127.0.0.1
@@ -72,10 +72,10 @@ services:
   mysql:
     image: mysql:8.4.4
     environment:
-      MYSQL_ROOT_PASSWORD: lab_root_only_2026
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?请在 bigdata-lab/.env 中配置 MYSQL_ROOT_PASSWORD（参考 .env.example）}
       MYSQL_DATABASE: practicum
       MYSQL_USER: student
-      MYSQL_PASSWORD: lab_student_only_2026
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?请在 bigdata-lab/.env 中配置 MYSQL_PASSWORD（参考 .env.example）}
     command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci", "--innodb-buffer-pool-size=128M", "--performance-schema=OFF"]
     volumes:
       - mysql:/var/lib/mysql
