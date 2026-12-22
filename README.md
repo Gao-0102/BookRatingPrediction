@@ -58,18 +58,20 @@
 
 ```
 ├── README.md                          # 本文件
+├── AGENTS.md                          # 面向 Agent/新成员的快速上手说明
 ├── docs/                              # 十阶段进度文档（对照总说明）
-├── 开放图书评分预测与个性化推荐系统_项目建议书.docx
-├── 第一阶段_需求分析与设计/            # 任务书 docx + 系统架构图 SVG/PNG
+├── 第一阶段_需求分析与设计/            # 项目建议书 + 任务书 docx、需求分析 md、架构图/拓扑图、环境搭建说明
 ├── 项目代码/openlibrary_collector/    # 阶段2：Open Library 采集程序（含样例输出）
 ├── bigdata-lab/                       # Docker 实验环境 + 项目工程代码
 │   ├── compose.yaml / compose.host.yaml
 │   ├── p_book/spark/                  # 阶段4：清洗与特征构建脚本
 │   ├── p_book/stream/                 # 阶段5/6：Kafka 回放与 Streaming 统计
-│   ├── p_book/model/                  # 阶段7：基准/MLP/NCF/消融/个性化验证
-│   ├── app/db.py                      # 数据库连接（凭据经环境变量注入）
+│   ├── p_book/model/                  # 阶段7：基准/MLP/NCF/消融/个性化验证 + 推荐导出
+│   ├── app/api.py                     # 阶段8后端：FastAPI 接口（凭据经环境变量注入）
+│   ├── web/                           # 阶段8前端：Vue3 + ECharts 八页面
 │   ├── logs/                          # 回放与运行记录
 │   └── .env.example                   # 环境变量模板（复制为 .env 后填值）
+└── 汇报与演示材料/                     # 内部演示讲稿与速查（不入库）
 ```
 
 ## 环境复现
