@@ -13,9 +13,10 @@ services:
     build:
       dockerfile: docker/host.Dockerfile
   api:
-    image: bdprac-runtime:3.5.5-host3
+    image: bdprac-api:1-v1
     build:
-      dockerfile: docker/host.Dockerfile
+      context: ./docker/api
+      dockerfile: Dockerfile
   mysql:
     image: mysql:8.4.11@sha256:85b9bf2e29cf836ecb8c2a15a935d4ba0c606631dff1dd79531a11983c638f2a
   kafka:

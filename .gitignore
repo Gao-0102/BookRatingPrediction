@@ -30,3 +30,7 @@ Thumbs.db
 
 # ===== 含历史命令记录（含凭据字符串），不入库 =====
 bigdata-lab/logs/commands-*.log
+
+# ===== 前端构建产物 =====
+bigdata-lab/web/node_modules/
+bigdata-lab/web/dist/

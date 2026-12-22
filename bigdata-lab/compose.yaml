@@ -185,6 +185,10 @@ services:
 
   api:
     <<: *runtime
+    image: bdprac-api:1-v1
+    build:
+      context: ./docker/api
+      dockerfile: Dockerfile
     profiles: ["web"]
     command: ["python3", "-m", "uvicorn", "app.api:app", "--host", "0.0.0.0", "--port", "8000"]
     ports:

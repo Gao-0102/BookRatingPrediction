@@ -1,11 +1,6 @@
-FROM node:22.13.1-bookworm-slim AS build
-WORKDIR /web
-COPY package.json package-lock.json ./
-RUN npm ci --registry=https://registry.npmjs.org
-COPY index.html vite.config.js ./
-COPY src ./src
-RUN npm run build
+# 前端镜像：宿主机 `npx vite build` 产出 dist 后构建本镜像
+# （构建顺序：npm install --registry=https://registry.npmmirror.com → npx vite build）
+FROM nginx:1.28.0-alpine
 
-FROM nginxinc/nginx-unprivileged:1.27.4-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /web/dist /usr/share/nginx/html
+COPY dist /usr/share/nginx/html

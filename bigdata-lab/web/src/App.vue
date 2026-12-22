@@ -1,57 +1,88 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue';
-import * as echarts from 'echarts';
-const rows = ref([]), status = ref(''), busy = ref(false), plot = ref(null);
-let chart;
-const resize = () => chart?.resize();
-async function refresh() {
-  busy.value = true;
-  status.value = '正在读取统计结果…';
-  try {
-    const response = await fetch('/api/stats');
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    rows.value = await response.json();
-    await nextTick();
-    chart ??= echarts.init(plot.value);
-    chart.setOption({ animation: false, aria: { enabled: true }, tooltip: {},
-      grid: { left: 55, right: 20, top: 20, bottom: 35 },
-      xAxis: { type: 'category', data: rows.value.map(r => r.city) },
-      yAxis: { type: 'value', name: '金额' },
-      series: [{ name: '订单总金额', type: 'bar', color: '#1d4ed8', data: rows.value.map(r => r.total), label: { show: true, position: 'top' } }]
-    });
-    status.value = rows.value.length ? `已读取 ${rows.value.length} 个城市` : '暂无结果，请先运行批处理 smoke test。';
-  } catch (error) { status.value = `读取失败：${error.message}。请检查 API 和 MySQL 后重试。`; }
-  finally { busy.value = false; }
-}
-onMounted(() => { refresh(); window.addEventListener('resize', resize); });
-onBeforeUnmount(() => { window.removeEventListener('resize', resize); chart?.dispose(); });
+import { ref } from 'vue';
+import DashboardView from './components/DashboardView.vue';
+import BooksView from './components/BooksView.vue';
+import PredictView from './components/PredictView.vue';
+import RecommendView from './components/RecommendView.vue';
+import ProfileView from './components/ProfileView.vue';
+import ReplayView from './components/ReplayView.vue';
+import ModelsView from './components/ModelsView.vue';
+import AboutView from './components/AboutView.vue';
+
+const tabs = [
+  { id: 'dashboard', label: '数据大屏', comp: DashboardView },
+  { id: 'books', label: '书目检索与画像', comp: BooksView },
+  { id: 'predict', label: '评分预测排序', comp: PredictView },
+  { id: 'recommend', label: '个性化推荐', comp: RecommendView },
+  { id: 'profile', label: '用户兴趣引导', comp: ProfileView },
+  { id: 'replay', label: '回放实时监测', comp: ReplayView },
+  { id: 'models', label: '模型分析', comp: ModelsView },
+  { id: 'about', label: '系统说明', comp: AboutView },
+];
+const active = ref('dashboard');
 </script>
 
 <template>
+  <header class="topbar">
+    <div class="brand">
+      <h1>开放图书评分预测与个性化推荐系统</h1>
+      <p>采集 → 清洗 → 建模 → 服务 · 大数据综合工程实训</p>
+    </div>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button v-for="t in tabs" :key="t.id" role="tab" :aria-selected="active === t.id"
+            :class="{ on: active === t.id }" @click="active = t.id">{{ t.label }}</button>
+  </nav>
   <main>
-    <p class="eyebrow">大数据实训 / 合成样本</p>
-    <h1>城市订单统计</h1>
-    <p>Python → HDFS → Spark SQL → MySQL</p>
-    <button @click="refresh" :disabled="busy">{{ busy ? '读取中…' : '刷新结果' }}</button>
-    <p role="status" aria-live="polite">{{ status }}</p>
-    <div ref="plot" class="plot" role="img" aria-label="各城市订单总金额柱状图，精确数据见下表"></div>
-    <table><caption>城市订单明细</caption><thead><tr><th scope="col">城市</th><th scope="col">有效订单数</th><th scope="col">总金额</th></tr></thead>
-      <tbody><tr v-for="r in rows" :key="r.city"><th scope="row">{{ r.city }}</th><td>{{ r.n }}</td><td>{{ r.total }}</td></tr></tbody>
-    </table>
+    <component :is="tabs.find(t => t.id === active).comp" />
   </main>
+  <footer class="foot">回放监测数据为历史事件回放 · 模拟时间（每 1000 条评分推进 1 个模拟秒）</footer>
 </template>
 
 <style>
-:root { font-family: system-ui, 'Microsoft YaHei', sans-serif; color: #172033; background: #f3f6fa; font-size: 16px; line-height: 1.6; }
+:root {
+  font-family: system-ui, 'Microsoft YaHei', sans-serif;
+  color: #172033; background: #f3f6fa; font-size: 15px; line-height: 1.6;
+  --line: #d6deea; --brand: #1d4ed8; --brand-dark: #16337f;
+}
 * { box-sizing: border-box; }
-main { max-width: 900px; margin: 32px auto; padding: clamp(16px, 4vw, 40px); background: white; border: 1px solid #d6deea; border-radius: 12px; }
-h1 { margin: 0; font-size: clamp(26px, 5vw, 38px); }
-.eyebrow { color: #475569; }
-button { min-height: 44px; padding: 8px 20px; background: #1d4ed8; border: 0; border-radius: 6px; color: white; font: inherit; cursor: pointer; }
-button:disabled { opacity: .65; cursor: wait; }
-button:focus-visible { outline: 3px solid #0f172a; outline-offset: 4px; }
-.plot { width: 100%; height: 320px; }
-table { width: 100%; border-collapse: collapse; text-align: left; }
-caption { text-align: left; font-weight: 600; padding: 12px 0; }
-th, td { padding: 12px 8px; border-bottom: 1px solid #d6deea; }
+body { margin: 0; }
+.topbar { background: linear-gradient(135deg, var(--brand-dark), var(--brand)); color: #fff; padding: 22px clamp(16px, 4vw, 48px); }
+.topbar h1 { margin: 0; font-size: clamp(19px, 3vw, 27px); }
+.topbar p { margin: 4px 0 0; opacity: .85; font-size: 13px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px clamp(16px, 4vw, 48px); background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+.tabs button { padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: #334; font: inherit; cursor: pointer; }
+.tabs button.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+main { max-width: 1180px; margin: 20px auto; padding: 0 clamp(14px, 3vw, 40px) 40px; }
+.foot { text-align: center; color: #67748e; font-size: 12px; padding: 16px; }
+
+.card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; }
+.card h2 { margin: 0 0 4px; font-size: 17px; }
+.card .sub { color: #67748e; font-size: 13px; margin: 0 0 14px; }
+.grid { display: grid; gap: 14px; }
+.g4 { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.stat b { display: block; font-size: 24px; color: var(--brand-dark); }
+.stat span { color: #67748e; font-size: 13px; }
+.plot { width: 100%; height: 340px; }
+.plot-sm { width: 100%; height: 260px; }
+table { width: 100%; border-collapse: collapse; text-align: left; background: #fff; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); font-size: 14px; }
+thead th { color: #445; border-bottom: 2px solid var(--line); font-size: 13px; }
+tbody tr:hover { background: #f5f8ff; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px; background: #e7eefc; color: var(--brand-dark); }
+.badge.warn { background: #fdf3e3; color: #8a5b00; }
+input, select { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; min-height: 38px; }
+button.act { padding: 8px 18px; background: var(--brand); border: 0; border-radius: 8px; color: #fff; font: inherit; cursor: pointer; }
+button.act:disabled { opacity: .6; cursor: wait; }
+.status { color: #67748e; font-size: 13px; }
+.err { color: #b4231d; font-size: 13px; }
+.note { background: #f2f7ff; border: 1px solid #c9dbfa; color: #24457e; border-radius: 10px; padding: 10px 14px; font-size: 13px; margin-bottom: 16px; }
+.rec-item { display: flex; gap: 14px; padding: 12px 4px; border-bottom: 1px solid var(--line); }
+.rec-item .rank { flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--brand-dark); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+.rec-item h3 { margin: 0; font-size: 15px; }
+.rec-item .meta { color: #67748e; font-size: 13px; }
+.rec-item .reason { color: #24457e; font-size: 13px; margin-top: 2px; }
 </style>
