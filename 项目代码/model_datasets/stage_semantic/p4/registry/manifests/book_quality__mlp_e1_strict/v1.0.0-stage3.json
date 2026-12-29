@@ -1,0 +1,68 @@
+{
+ "schema_version": "p4.manifest.v1",
+ "model_id": "book_quality.mlp_e1_strict",
+ "model_name": "E1 MLP（阶段三）",
+ "aliases": [],
+ "algorithm": "MLP",
+ "stage": "stage3_text",
+ "version": "v1.0.0-stage3",
+ "artifact_type": "model_checkpoint",
+ "created_at": "2026-12-29T06:48:41.485929+00:00",
+ "training_data_version": {
+  "split": "阶段一口碑 split（by book）"
+ },
+ "feature_version": {
+  "name": "22 维结构化（OOF）",
+  "scaler": "MISSING",
+  "target_encoder": "MISSING"
+ },
+ "id_mapping_version": {
+  "note": "书级模型，无用户映射"
+ },
+ "dependency_version": {
+  "trained_on": {
+   "python": "3.11.3",
+   "numpy": "2.2.6",
+   "pandas": "2.2.2",
+   "scikit-learn": "1.7.0",
+   "torch": "2.11.0+cu126"
+  }
+ },
+ "device_requirement": "cpu",
+ "eval_protocol": "stage1_book_split_test",
+ "artifacts": [
+  {
+   "role": "weights",
+   "path": "项目代码/model_datasets/stage3_text/models/mlp_E1_strict.pt",
+   "size_bytes": 47893,
+   "sha256": "3ae9c6a327e740e0ff48a5f8dfaa4b6540eebd49e9f71e34697b718b33653de9",
+   "exists": true
+  },
+  {
+   "role": "train_log",
+   "path": "项目代码/model_datasets/stage3_text/models/mlp_E1_train_log.json",
+   "size_bytes": 10693,
+   "sha256": "e2c2cc97f8289abf1d644b8c08fdef2f16d9dd7ffa0934db29ad548cb37b303a",
+   "exists": true
+  },
+  {
+   "role": "metrics_summary",
+   "path": "项目代码/model_datasets/stage3_text/reports/experiments_summary.json",
+   "size_bytes": 4938,
+   "sha256": "82d3b433a775981fc65de1fd74402d5f48f640767897d2fad62c47c2ae1e4203",
+   "exists": true
+  }
+ ],
+ "checkpoint_path": "项目代码/model_datasets/stage3_text/models/mlp_E1_strict.pt",
+ "checkpoint_sha256": "3ae9c6a327e740e0ff48a5f8dfaa4b6540eebd49e9f71e34697b718b33653de9",
+ "artifact_status": "incomplete",
+ "status_at_registration": "experimental",
+ "known_limitations": [
+  "scaler 未保存 → 不可推理",
+  "MAE 0.4794（Test）"
+ ],
+ "source_evidence": [
+  "P4-0 §5",
+  "experiments_summary.json"
+ ]
+}

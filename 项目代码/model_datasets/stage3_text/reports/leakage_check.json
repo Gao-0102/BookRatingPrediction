@@ -1,0 +1,14 @@
+{
+  "checks": {
+    "1_OOF折外编码": "训练样本编码仅由其余4折标签计算（程序循环保证）",
+    "2_val_test编码仅全train": true,
+    "3_标准化仅train拟合": true,
+    "4_TFIDF词表仅train拟合": true,
+    "5_SVD仅train拟合": true,
+    "6_词表与标签无关": true,
+    "7_验证集仅调参监控": true,
+    "8_测试集仅最终评价": true,
+    "9_三集合ID互斥": true,
+    "10_无虚构补文本": "空简介保持零向量/零TF-IDF"
+  }
+}

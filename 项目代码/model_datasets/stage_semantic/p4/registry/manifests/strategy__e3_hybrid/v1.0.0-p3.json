@@ -1,0 +1,81 @@
+{
+ "schema_version": "p4.manifest.v1",
+ "model_id": "strategy.e3_hybrid",
+ "model_name": "E3 混合策略（语义优先 + Popularity 补齐/回退）",
+ "aliases": [],
+ "algorithm": "rule_strategy",
+ "stage": "stage_semantic_p3",
+ "version": "v1.0.0-p3",
+ "artifact_type": "strategy",
+ "created_at": "2026-12-29T06:48:41.485929+00:00",
+ "training_data_version": {
+  "note": "规则策略，无训练"
+ },
+ "feature_version": {
+  "name": "semantic_slots + popularity_fill + popularity_fallback"
+ },
+ "id_mapping_version": {
+  "user_semantic_mapping": {
+   "path": "项目代码/model_datasets/stage_semantic/mappings/user_semantic_mapping.csv",
+   "sha256": "068eabea89a28a62ebd2f6a80d500ac01ec1251f0fb51f047b3a8e945aefbb3a"
+  },
+  "book_embedding_mapping": {
+   "path": "项目代码/model_datasets/stage_semantic/mappings/book_embedding_mapping.csv",
+   "sha256": "fbd65eb427b30c439956195fe2ca917d253fae5d5883365045ab561ccb47ee3c"
+  }
+ },
+ "dependency_version": {
+  "runtime": {
+   "python": "3.11.3",
+   "torch": "2.11.0+cu126",
+   "transformers": "5.8.0",
+   "numpy": "2.2.6",
+   "sentence-transformers": "未安装（直接使用 transformers BertModel）"
+  }
+ },
+ "device_requirement": "cpu（规则）",
+ "eval_protocol": "p3_e3_100cand_test",
+ "artifacts": [
+  {
+   "role": "e3_results",
+   "path": "项目代码/model_datasets/stage_semantic/p3/results/p3_e3_results.json",
+   "size_bytes": 220601,
+   "sha256": "b41ea9c9d329d163e248b8006e9f3ed23ae89a7ae6780bed4dac1f55cc94f3e7",
+   "exists": true
+  },
+  {
+   "role": "e3_per_user_test",
+   "path": "项目代码/model_datasets/stage_semantic/p3/results/p3_e3_per_user_test.csv",
+   "size_bytes": 1148173,
+   "sha256": "daa3cb896134a5ed94ba31fd19fcba8dc5e48699df14f4e26838ca20e0efb9d5",
+   "exists": true
+  },
+  {
+   "role": "p3_metadata",
+   "path": "项目代码/model_datasets/stage_semantic/p3/results/p3_metadata.json",
+   "size_bytes": 57138,
+   "sha256": "2f84d7e8922da0bdf36a7803fcb35f178fb252da09e236755a86fe40fec54df7",
+   "exists": true
+  },
+  {
+   "role": "report",
+   "path": "项目代码/model_datasets/stage_semantic/p3/reports/p3_evaluation_report.md",
+   "size_bytes": 39196,
+   "sha256": "00ca3700a8a5e9bf98ff5260082708875e4d891f9ac04320bf2bde00e0e9a9ee",
+   "exists": true
+  }
+ ],
+ "checkpoint_path": null,
+ "checkpoint_sha256": null,
+ "artifact_status": "complete",
+ "status_at_registration": "experimental",
+ "known_limitations": [
+  "策略配置而非模型，不伪装成已训练模型；`strategy.e3_hybrid` 不作为 model_key 参与默认切换",
+  "is_pure_semantic=false、fallback_used=true；e3b 未执行",
+  "Test R@20 0.640911 高于 Popularity 但 N@20/MRR@20 更低"
+ ],
+ "source_evidence": [
+  "P3 评估报告",
+  "P4-0 §5"
+ ]
+}

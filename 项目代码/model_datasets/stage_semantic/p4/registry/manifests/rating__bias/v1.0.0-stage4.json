@@ -1,0 +1,72 @@
+{
+ "schema_version": "p4.manifest.v1",
+ "model_id": "rating.bias",
+ "model_name": "Bias Model（阶段四评分预测 λ=5）",
+ "aliases": [
+  "pred.bias_v1（任务书建议 ID）"
+ ],
+ "algorithm": "Bias",
+ "stage": "stage4_ncf",
+ "version": "v1.0.0-stage4",
+ "artifact_type": "model_checkpoint",
+ "created_at": "2026-12-29T06:48:41.485929+00:00",
+ "training_data_version": {
+  "interactions_train": {
+   "path": "项目代码/model_datasets/stage4_ncf/data/interactions_train.csv",
+   "sha256": "9060572bdd3a425d0f87069b7050b03ad492687e50692da8ef1bc422f12bd00d"
+  }
+ },
+ "feature_version": {
+  "name": "global_mean + user_bias + item_bias（λ=5）",
+  "bias_arrays": "MISSING（user/item 偏置数组未保存）"
+ },
+ "id_mapping_version": {
+  "user_id_map": {
+   "path": "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+   "sha256": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8"
+  },
+  "book_id_map": {
+   "path": "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json",
+   "sha256": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+  }
+ },
+ "dependency_version": {
+  "trained_on": {
+   "python": "3.11.3",
+   "torch": "2.11.0+cu126",
+   "numpy": "2.2.6"
+  }
+ },
+ "device_requirement": "cpu",
+ "eval_protocol": "stage4_leave_one_out_test",
+ "artifacts": [
+  {
+   "role": "baseline_params",
+   "path": "项目代码/model_datasets/stage4_ncf/models/baseline_parameters.json",
+   "size_bytes": 177,
+   "sha256": "04ea62021e79d37b9439a33b8d9f1aae71394e84b3257ca115a39d816eba9b92",
+   "exists": true
+  },
+  {
+   "role": "metrics",
+   "path": "项目代码/model_datasets/stage4_ncf/reports/metrics_summary.json",
+   "size_bytes": 9596,
+   "sha256": "d94208ea414ba0900515506fc56f06864c9ec1945588866049517f0391ef0b94",
+   "exists": true
+  }
+ ],
+ "checkpoint_path": null,
+ "checkpoint_sha256": null,
+ "artifact_status": "incomplete",
+ "status_at_registration": "unavailable",
+ "known_limitations": [
+  "**bias 数组未保存**，仅存 global_mean=7.63093667726698 与 bias_lambda=5.0；当前不可还原用户/物品偏置",
+  "阶段四最佳评分预测（Test MAE 1.2703 < NCF 1.3040）；不得宣称 NCF 优于 Bias",
+  "不得从历史 MAE/RMSE 反推参数；若需可服务模型须另立训练任务"
+ ],
+ "source_evidence": [
+  "P4-0 §5",
+  "baseline_parameters.json",
+  "metrics_summary.json"
+ ]
+}

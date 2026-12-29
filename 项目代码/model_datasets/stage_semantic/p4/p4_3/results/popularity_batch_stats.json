@@ -1,0 +1,98 @@
+{
+ "batch_id": "3f031fe4-f877-41f3-b766-d9f57b8cd782",
+ "request_id": "p4_3_popularity_global_top20_v1",
+ "model_id": "rec.popularity",
+ "model_version": "v1.0.0-legacy",
+ "source_file": "项目代码/model_datasets/stage5_lightgcn/data/train_positive.csv",
+ "source_sha256": "eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176",
+ "input_interactions": 213559,
+ "warm_users": 47020,
+ "candidate_books": 95591,
+ "top_k": 20,
+ "items_written": 940400,
+ "db_count": 940400,
+ "reasons_written": 940400,
+ "top20": [
+  {
+   "bx_book_id": "38739",
+   "count": 494
+  },
+  {
+   "bx_book_id": "71026",
+   "count": 359
+  },
+  {
+   "bx_book_id": "32512",
+   "count": 267
+  },
+  {
+   "bx_book_id": "125292",
+   "count": 263
+  },
+  {
+   "bx_book_id": "21446",
+   "count": 235
+  },
+  {
+   "bx_book_id": "7426",
+   "count": 202
+  },
+  {
+   "bx_book_id": "94087",
+   "count": 197
+  },
+  {
+   "bx_book_id": "133438",
+   "count": 181
+  },
+  {
+   "bx_book_id": "104252",
+   "count": 178
+  },
+  {
+   "bx_book_id": "91450",
+   "count": 176
+  },
+  {
+   "bx_book_id": "84705",
+   "count": 165
+  },
+  {
+   "bx_book_id": "7528",
+   "count": 159
+  },
+  {
+   "bx_book_id": "23238",
+   "count": 159
+  },
+  {
+   "bx_book_id": "145350",
+   "count": 159
+  },
+  {
+   "bx_book_id": "83860",
+   "count": 157
+  },
+  {
+   "bx_book_id": "158405",
+   "count": 157
+  },
+  {
+   "bx_book_id": "70528",
+   "count": 155
+  },
+  {
+   "bx_book_id": "87628",
+   "count": 150
+  },
+  {
+   "bx_book_id": "170249",
+   "count": 148
+  },
+  {
+   "bx_book_id": "38902",
+   "count": 147
+  }
+ ],
+ "finished_at_utc": "2026-12-29T08:03:09.402111Z"
+}

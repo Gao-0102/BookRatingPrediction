@@ -1,0 +1,81 @@
+{
+ "schema_version": "p4.manifest.v1",
+ "model_id": "rec.popularity",
+ "model_name": "Popularity（热度基线）",
+ "aliases": [
+  "rec.popularity（任务书建议同名）"
+ ],
+ "algorithm": "Popularity",
+ "stage": "legacy_export/stage5_lightgcn",
+ "version": "v1.0.0-legacy",
+ "artifact_type": "baseline",
+ "created_at": "2026-12-29T06:48:41.485929+00:00",
+ "training_data_version": {
+  "train_positive": {
+   "path": "项目代码/model_datasets/stage5_lightgcn/data/train_positive.csv",
+   "sha256": "eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176"
+  },
+  "note": "离线评估热度仅由训练集正向交互统计；平台旧链路口径（评分人数≥25 前300本）不同，见 B5"
+ },
+ "feature_version": {
+  "name": "rating>=8 interaction count",
+  "scaler": "none_needed"
+ },
+ "id_mapping_version": {
+  "user": "bx_user_id 原值",
+  "book": "bx_book_id 原值"
+ },
+ "dependency_version": {
+  "python": "3.11.3",
+  "numpy": "2.2.6",
+  "pandas": "2.2.2",
+  "scikit-learn": "1.7.0",
+  "torch": "2.11.0+cu126"
+ },
+ "device_requirement": "none_static_import",
+ "eval_protocol": "stage5_100cand_test_seed4242",
+ "artifacts": [
+  {
+   "role": "generation_code",
+   "path": "bigdata-lab/p_book/model/export_recommendations.py",
+   "size_bytes": 3724,
+   "sha256": "3f02ac1afaf40384a093ef42d7c623644a3a892b0ac7ef265d41fdbcfc7052cb",
+   "exists": true
+  },
+  {
+   "role": "metrics_stage5",
+   "path": "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json",
+   "size_bytes": 8259,
+   "sha256": "4efcad8b15dca952a10b4ded2d45307c4dee2fae8f3d6ea265a7b22936b9cb66",
+   "exists": true
+  },
+  {
+   "role": "metrics_stage6",
+   "path": "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/Popularity.json",
+   "size_bytes": 4615,
+   "sha256": "3a76003d1b7450ab0b55dd688f3d5f51e3fcfce345e659009842c86b30d6b110",
+   "exists": true
+  },
+  {
+   "role": "stage5_impl",
+   "path": "项目代码/model_datasets/stage5_lightgcn/models/popularity.py",
+   "size_bytes": 572,
+   "sha256": "bf64c4f304ad23ab9b13e1ded88416848038f4258b6a3e1d62e197fca46cb649",
+   "exists": true
+  }
+ ],
+ "checkpoint_path": null,
+ "checkpoint_sha256": null,
+ "artifact_status": "complete",
+ "status_at_registration": "registered",
+ "known_limitations": [
+  "零个性化",
+  "旧链路候选口径与 API 兜底口径不一致（B5），新批次须按 P4-0 统一 300 本候选池",
+  "无批次/版本/理由管理"
+ ],
+ "source_evidence": [
+  "P4-0 p4_model_registry_design.md §5",
+  "stage5 metrics_summary.json",
+  "P4-1 存在性核查"
+ ]
+}

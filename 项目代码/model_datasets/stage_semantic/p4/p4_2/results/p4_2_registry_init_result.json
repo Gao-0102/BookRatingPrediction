@@ -1,0 +1,13 @@
+{
+ "inserted": 19,
+ "updated_existing": 0,
+ "p4_1_status_events_inserted": 3,
+ "registry_rows": 19,
+ "event_rows": 22,
+ "rows_by_model_status": {
+  "experimental": 6,
+  "unavailable": 2,
+  "registered": 8,
+  "validated": 3
+ }
+}

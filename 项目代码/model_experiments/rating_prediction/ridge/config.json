@@ -1,0 +1,179 @@
+{
+  "task": "book-level rating_mean regression (BX explicit 1-10 mean)",
+  "seed": 42,
+  "main_threshold": "rating_count>=8",
+  "n_train": 5121,
+  "n_validation": 1097,
+  "n_test": 1099,
+  "dataset_dir": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets",
+  "subjects_note": "覆盖率0.5%，未纳入特征（按任务书要求报告）",
+  "features_A": [
+    "publish_year",
+    "page_count_log1p",
+    "has_description",
+    "description_len_log1p",
+    "src_zhengda_public",
+    "src_openlibrary",
+    "src_none",
+    "lang_chi",
+    "lang_dut",
+    "lang_eng",
+    "lang_fre",
+    "lang_ger",
+    "lang_heb",
+    "lang_ita",
+    "lang_kor",
+    "lang_por",
+    "lang_rus",
+    "lang_spa",
+    "author_freq_log",
+    "publisher_freq_log"
+  ],
+  "features_B": [
+    "publish_year",
+    "page_count_log1p",
+    "has_description",
+    "description_len_log1p",
+    "src_zhengda_public",
+    "src_openlibrary",
+    "src_none",
+    "lang_chi",
+    "lang_dut",
+    "lang_eng",
+    "lang_fre",
+    "lang_ger",
+    "lang_heb",
+    "lang_ita",
+    "lang_kor",
+    "lang_por",
+    "lang_rus",
+    "lang_spa",
+    "author_freq_log",
+    "publisher_freq_log",
+    "author_te_smoothed",
+    "publisher_te_smoothed"
+  ],
+  "env": {
+    "python": "3.13.14",
+    "sklearn": "1.10.0",
+    "torch": "2.16.0+cpu",
+    "os": "Windows-11-10.0.26300-SP0"
+  },
+  "alphas": [
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0,
+    3000.0,
+    10000.0
+  ],
+  "selection": "val MAE",
+  "val_search": {
+    "A": [
+      {
+        "alpha": 0.01,
+        "MAE": 0.5351856017760503,
+        "RMSE": 0.6803169511309102,
+        "R2": 0.03360133188832348
+      },
+      {
+        "alpha": 0.1,
+        "MAE": 0.5351855561144785,
+        "RMSE": 0.6803160090063054,
+        "R2": 0.03360400848584555
+      },
+      {
+        "alpha": 1.0,
+        "MAE": 0.5351850027286738,
+        "RMSE": 0.6803066046767371,
+        "R2": 0.03363072619779517
+      },
+      {
+        "alpha": 10.0,
+        "MAE": 0.5351713639158533,
+        "RMSE": 0.6802140843902915,
+        "R2": 0.03389355675597816
+      },
+      {
+        "alpha": 100.0,
+        "MAE": 0.5348015906946622,
+        "RMSE": 0.679424893593743,
+        "R2": 0.03613402790939624
+      },
+      {
+        "alpha": 1000.0,
+        "MAE": 0.5325941233318011,
+        "RMSE": 0.6774265610206349,
+        "R2": 0.04179555787611411
+      },
+      {
+        "alpha": 3000.0,
+        "MAE": 0.5326095624957021,
+        "RMSE": 0.6784774865120002,
+        "R2": 0.038820231433744246
+      },
+      {
+        "alpha": 10000.0,
+        "MAE": 0.5350363350302709,
+        "RMSE": 0.6830240105280801,
+        "R2": 0.025895207646754792
+      }
+    ],
+    "B": [
+      {
+        "alpha": 0.01,
+        "MAE": 0.518458732300398,
+        "RMSE": 0.6681836707418414,
+        "R2": 0.06776489215614512
+      },
+      {
+        "alpha": 0.1,
+        "MAE": 0.518456683597017,
+        "RMSE": 0.668180500402453,
+        "R2": 0.06777373851022261
+      },
+      {
+        "alpha": 1.0,
+        "MAE": 0.5184361759415109,
+        "RMSE": 0.6681488141465137,
+        "R2": 0.06786215192398748
+      },
+      {
+        "alpha": 10.0,
+        "MAE": 0.5182295935773896,
+        "RMSE": 0.6678340758808218,
+        "R2": 0.06874013103222976
+      },
+      {
+        "alpha": 100.0,
+        "MAE": 0.5162694691417806,
+        "RMSE": 0.6649992701417391,
+        "R2": 0.07662932967655534
+      },
+      {
+        "alpha": 1000.0,
+        "MAE": 0.5050205914279301,
+        "RMSE": 0.6508398881624534,
+        "R2": 0.1155321280899897
+      },
+      {
+        "alpha": 3000.0,
+        "MAE": 0.49925408868014226,
+        "RMSE": 0.6419107931767416,
+        "R2": 0.1396342876145703
+      },
+      {
+        "alpha": 10000.0,
+        "MAE": 0.5044503040474373,
+        "RMSE": 0.64647323404483,
+        "R2": 0.127360564573462
+      }
+    ]
+  },
+  "best_alpha": {
+    "A": 1000.0,
+    "B": 3000.0
+  }
+}

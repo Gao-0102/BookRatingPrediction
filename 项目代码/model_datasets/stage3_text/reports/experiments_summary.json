@@ -1,0 +1,147 @@
+{
+  "generated": "2026-12-25 16:02:28",
+  "stage2_baseline_reference": {
+    "Ridge-B": {
+      "test_MAE": 0.4826,
+      "test_RMSE": 0.6335,
+      "test_R2": 0.1912
+    },
+    "note": "阶段二数值（含自包含目标编码），未覆盖"
+  },
+  "target_encoding_audit": {
+    "stage2_implementation": {
+      "file": "model_experiments/rating_prediction/train_rating_models.py",
+      "function": "te_map(field)",
+      "evidence": "te_map 遍历 zip(data['train'], y['train']) 的全部行聚合类别均值，训练样本 i 的标签 y_i 参与了所属类别的均值 -> 样本自身标签进入自己的 author_te/publisher_te",
+      "verdict": "存在训练样本自包含（目标编码自泄漏），需修正"
+    },
+    "fix": {
+      "method": "5-fold Out-of-Fold 目标编码",
+      "detail": "训练集按固定种子随机分 5 折；第 f 折样本的编码仅由其余 4 折标签计算；val/test 用全训练集编码；平滑 (n·mean_cat + 10.0·global)/(n+10.0)；折内未知类别回退该折排除集的全局均值（严格）；val/test 未知回退全训练集全局均值"
+    }
+  },
+  "results": [
+    {
+      "exp": "E1",
+      "model": "Ridge",
+      "features": "结构化22维(OOF目标编码)",
+      "val": {
+        "MAE": 0.4991349000007876,
+        "RMSE": 0.6397747578211918,
+        "R2": 0.14535070147423867
+      },
+      "test": {
+        "MAE": 0.48280441336734214,
+        "RMSE": 0.6345393010682044,
+        "R2": 0.18853090735296985
+      },
+      "best_alpha": 1000.0
+    },
+    {
+      "exp": "E1",
+      "model": "MLP",
+      "features": "结构化22维(OOF目标编码)",
+      "val": {
+        "MAE": 0.5045992602950785,
+        "RMSE": 0.6506385506218273,
+        "R2": 0.11607926432212701
+      },
+      "test": {
+        "MAE": 0.47941806137112725,
+        "RMSE": 0.6445427468770264,
+        "R2": 0.16274378038330994
+      },
+      "best_epoch": 110,
+      "train_seconds": 8.3
+    },
+    {
+      "exp": "E2",
+      "model": "Ridge",
+      "features": "结构化22维+TF-IDF(uni+bi,min_df=5,max_f=20000,vocab=12359)",
+      "val": {
+        "MAE": 0.4949130052711081,
+        "RMSE": 0.6385574950484764,
+        "R2": 0.1485997920997656
+      },
+      "test": {
+        "MAE": 0.4755299552575348,
+        "RMSE": 0.6237485774108461,
+        "R2": 0.21589528118767676
+      },
+      "best_alpha": 10.0,
+      "train": {
+        "MAE": 0.4497549142648835,
+        "RMSE": 0.5830043087180885,
+        "R2": 0.3241298796144396
+      }
+    },
+    {
+      "exp": "E2m",
+      "model": "MLP",
+      "features": "结构化22维+TF-IDF-SVD128(附加)",
+      "val": {
+        "MAE": 0.509815964462155,
+        "RMSE": 0.6679832206638555,
+        "R2": 0.06832413530727888
+      },
+      "test": {
+        "MAE": 0.48329626777794715,
+        "RMSE": 0.646968171039951,
+        "R2": 0.15643070881208931
+      },
+      "best_epoch": 75,
+      "train_seconds": 8.9,
+      "explained_variance_ratio_sum": 0.13950474724247092
+    }
+  ],
+  "described_subset_control": {
+    "n_described_test": 1080,
+    "E1_Ridge_on_subset": {
+      "MAE": 0.47969116040350035,
+      "RMSE": 0.6282176663946777,
+      "R2": 0.18995663129692764
+    },
+    "E2_Ridge_on_subset": {
+      "MAE": 0.472374129760422,
+      "RMSE": 0.6173088322344205,
+      "R2": 0.2178447547161796
+    },
+    "E2m_MLP_on_subset": {
+      "MAE": 0.4783814094621164,
+      "RMSE": 0.6390323714377667,
+      "R2": 0.16182693957966476
+    },
+    "note": "同一有简介测试子集上的对照；基线用同一 E1 模型，未做样本筛选重训"
+  },
+  "stratified_by_rating_count": {
+    "count<13": {
+      "n": 516,
+      "E1_Ridge_MAE": 0.5664712140653625,
+      "E2_Ridge_MAE": 0.5568259304741181
+    },
+    "count>=13": {
+      "n": 583,
+      "E1_Ridge_MAE": 0.40875283676326224,
+      "E2_Ridge_MAE": 0.40357674220134787
+    }
+  },
+  "sbert": {
+    "sentence_transformers": "未安装",
+    "local_model_cache": [],
+    "verdict": "不可用",
+    "blocker": "宿主机未安装 sentence-transformers，且无本地预下载模型缓存。按任务书约束未擅自安装。E3/E4 保留接口：encode_descriptions(texts) -> np.ndarray，接入点已留出。旧 BERT 向量（zhengda）与新 SBERT 向量不同语义空间，未混合。"
+  },
+  "leakage_checks": {
+    "1_OOF折外编码": "训练样本编码仅由其余4折标签计算（程序循环保证）",
+    "2_val_test编码仅全train": true,
+    "3_标准化仅train拟合": true,
+    "4_TFIDF词表仅train拟合": true,
+    "5_SVD仅train拟合": true,
+    "6_词表与标签无关": true,
+    "7_验证集仅调参监控": true,
+    "8_测试集仅最终评价": true,
+    "9_三集合ID互斥": true,
+    "10_无虚构补文本": "空简介保持零向量/零TF-IDF"
+  },
+  "runtime_seconds": 44.4
+}

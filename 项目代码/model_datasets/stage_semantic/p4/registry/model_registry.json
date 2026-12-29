@@ -1,0 +1,1823 @@
+{
+ "schema_version": "p4.registry.v1",
+ "generated_at_utc": "2026-12-29T06:48:41.485929+00:00",
+ "naming_note": "主 model_id 沿用 P4-0 已确立的 <业务域>.<模型简称> 命名（p4_model_registry_design.md §4.1）；P4-1 任务书建议的 rec.semantic_v1/pred.bias_v1/pred.ncf_v1/pred.book_quality_v1 作为 aliases 记录。",
+ "alias_map": {
+  "rec.popularity": [
+   "rec.popularity"
+  ],
+  "rec.lightgcn": [
+   "rec.lightgcn"
+  ],
+  "rec.semantic_v1": [
+   "rec.semantic_p2_top20",
+   "semantic.encoder_minilm（编码器依赖）"
+  ],
+  "rec.mcclk_e1": [
+   "rec.mcclk_e1"
+  ],
+  "rec.mcclk_e2": [
+   "rec.mcclk_e2"
+  ],
+  "rec.mcclk_e4": [
+   "rec.mcclk_e4"
+  ],
+  "rec.mcclk_e5": [
+   "rec.mcclk_e5"
+  ],
+  "pred.bias_v1": [
+   "rating.bias"
+  ],
+  "pred.ncf_v1": [
+   "rating.ncf_neumf"
+  ],
+  "pred.book_quality_v1": [
+   "book_quality.ridge_b",
+   "book_quality.mlp_b",
+   "book_quality.ridge_e1_strict",
+   "book_quality.mlp_e1_strict",
+   "book_quality.ridge_e2_tfidf",
+   "book_quality.mlp_e2m_tfidf_svd"
+  ]
+ },
+ "state_vocabulary": {
+  "model_status": [
+   "experimental",
+   "registered",
+   "validated",
+   "deployed",
+   "deprecated",
+   "unavailable",
+   "archived"
+  ],
+  "task_states": [
+   "planned",
+   "implemented",
+   "smoke_tested",
+   "trained",
+   "evaluated",
+   "offline_ready",
+   "deployable"
+  ],
+  "note": "状态不自动递进；证据不足取更保守状态。smoke_tested 仅表示 P4-1 冒烟通过，不代表部署。"
+ },
+ "models": [
+  {
+   "model_id": "rec.popularity",
+   "model_name": "Popularity（热度基线）",
+   "aliases": [
+    "rec.popularity（任务书建议同名）"
+   ],
+   "model_family": "Popularity",
+   "stage": "legacy_export/stage5_lightgcn",
+   "algorithm": "Popularity",
+   "task_type": "topk_recommendation",
+   "artifact_type": "baseline",
+   "version": "v1.0.0-legacy",
+   "artifact_status": "complete",
+   "checkpoint_path": null,
+   "checkpoint_sha256": null,
+   "artifact_paths": [
+    "bigdata-lab/p_book/model/export_recommendations.py",
+    "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json",
+    "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/Popularity.json",
+    "项目代码/model_datasets/stage5_lightgcn/models/popularity.py"
+   ],
+   "artifact_sha256": {
+    "bigdata-lab/p_book/model/export_recommendations.py": "3f02ac1afaf40384a093ef42d7c623644a3a892b0ac7ef265d41fdbcfc7052cb",
+    "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json": "4efcad8b15dca952a10b4ded2d45307c4dee2fae8f3d6ea265a7b22936b9cb66",
+    "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/Popularity.json": "3a76003d1b7450ab0b55dd688f3d5f51e3fcfce345e659009842c86b30d6b110",
+    "项目代码/model_datasets/stage5_lightgcn/models/popularity.py": "bf64c4f304ad23ab9b13e1ded88416848038f4258b6a3e1d62e197fca46cb649"
+   },
+   "config_path": "bigdata-lab/p_book/model/export_recommendations.py（口径内嵌，无独立 JSON）",
+   "config_sha256": null,
+   "mapping_paths": [],
+   "mapping_sha256": {},
+   "training_data_version": {
+    "train_positive": {
+     "path": "项目代码/model_datasets/stage5_lightgcn/data/train_positive.csv",
+     "sha256": "eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176"
+    },
+    "note": "离线评估热度仅由训练集正向交互统计；平台旧链路口径（评分人数≥25 前300本）不同，见 B5"
+   },
+   "feature_version": {
+    "name": "rating>=8 interaction count",
+    "scaler": "none_needed"
+   },
+   "id_mapping_version": {
+    "user": "bx_user_id 原值",
+    "book": "bx_book_id 原值"
+   },
+   "dependency_versions": {
+    "python": "3.11.3",
+    "numpy": "2.2.6",
+    "pandas": "2.2.2",
+    "scikit-learn": "1.7.0",
+    "torch": "2.11.0+cu126"
+   },
+   "device_requirement": "none_static_import",
+   "input_schema": "recommend_input.v1",
+   "output_schema": "recommend_output.v1",
+   "metrics_path": [
+    "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json",
+    "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/Popularity.json"
+   ],
+   "training_status": "implemented",
+   "evaluation_status": "evaluated",
+   "inference_status": "smoke_tested",
+   "offline_usable": true,
+   "online_usable": false,
+   "model_status": "validated",
+   "blocking_reasons": [],
+   "known_limitations": [
+    "零个性化",
+    "旧链路候选口径与 API 兜底口径不一致（B5），新批次须按 P4-0 统一 300 本候选池",
+    "无批次/版本/理由管理"
+   ],
+   "eval_protocol": "stage5_100cand_test_seed4242",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/rec__popularity/v1.0.0-legacy.json",
+   "source_evidence": [
+    "P4-0 p4_model_registry_design.md §5",
+    "stage5 metrics_summary.json",
+    "P4-1 存在性核查"
+   ],
+   "p4_1_update_note": "P4-1 生成能力冒烟通过（仅训练交互口径）；写库属 P4-3",
+   "p4_1_updated_at": "2026-12-29T07:01:47.609934+00:00"
+  },
+  {
+   "model_id": "rec.lightgcn",
+   "model_name": "LightGCN（阶段五）",
+   "aliases": [
+    "rec.lightgcn（任务书建议同名）"
+   ],
+   "model_family": "LightGCN",
+   "stage": "stage5_lightgcn",
+   "algorithm": "LightGCN",
+   "task_type": "topk_recommendation",
+   "artifact_type": "model_checkpoint",
+   "version": "v1.0.0-stage5",
+   "artifact_status": "complete",
+   "checkpoint_path": "项目代码/model_datasets/stage5_lightgcn/checkpoints/lightgcn_final.pt",
+   "checkpoint_sha256": "787b35f23458520086d92f12a089e2fdeea45b9f0480dc5af752e513be48d0ea",
+   "artifact_paths": [
+    "项目代码/model_datasets/stage5_lightgcn/checkpoints/lightgcn_final.pt",
+    "项目代码/model_datasets/stage5_lightgcn/checkpoints/lightgcn_best_val.pt",
+    "项目代码/model_datasets/stage5_lightgcn/models/lightgcn.py",
+    "项目代码/model_datasets/stage5_lightgcn/graph_builder.py",
+    "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json"
+   ],
+   "artifact_sha256": {
+    "项目代码/model_datasets/stage5_lightgcn/checkpoints/lightgcn_final.pt": "787b35f23458520086d92f12a089e2fdeea45b9f0480dc5af752e513be48d0ea",
+    "项目代码/model_datasets/stage5_lightgcn/checkpoints/lightgcn_best_val.pt": "41664558322818d6d478a7b6c54b4731b74b4df226dc39b076555f5c7af97264",
+    "项目代码/model_datasets/stage5_lightgcn/models/lightgcn.py": "9b189d77d107b47002213a2436af2584817ee806eb9b2e283e020f8bd018a2e0",
+    "项目代码/model_datasets/stage5_lightgcn/graph_builder.py": "4df9c8f46c6a3458fdfda688f946f9af7eddb05b36eb8dd948f6d7ef7fdbaa7a",
+    "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json": "4efcad8b15dca952a10b4ded2d45307c4dee2fae8f3d6ea265a7b22936b9cb66"
+   },
+   "config_path": "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json（配置内嵌，无独立 JSON）",
+   "config_sha256": null,
+   "mapping_paths": [
+    "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+    "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json"
+   ],
+   "mapping_sha256": {
+    "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8",
+    "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+   },
+   "training_data_version": {
+    "train_positive": {
+     "path": "项目代码/model_datasets/stage5_lightgcn/data/train_positive.csv",
+     "sha256": "eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176"
+    }
+   },
+   "feature_version": {
+    "name": "graph_implicit_rating>=8",
+    "scaler": "none_needed"
+   },
+   "id_mapping_version": {
+    "user_id_map": {
+     "path": "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+     "sha256": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8"
+    },
+    "book_id_map": {
+     "path": "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json",
+     "sha256": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+    },
+    "local_index_rule": "graph_builder.build_graph.v1（warm user/book 升序重编号 0..N-1）"
+   },
+   "dependency_versions": {
+    "trained_on": {
+     "python": "3.13.14",
+     "torch": "2.16.0+cpu",
+     "numpy": "2.5.5"
+    },
+    "host_smoke_env": {
+     "python": "3.11.3",
+     "torch": "2.11.0+cu126",
+     "numpy": "2.2.6"
+    }
+   },
+   "device_requirement": "cpu_or_cuda",
+   "input_schema": "recommend_input.v1",
+   "output_schema": "recommend_output.v1",
+   "metrics_path": [
+    "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json"
+   ],
+   "training_status": "trained",
+   "evaluation_status": "evaluated",
+   "inference_status": "smoke_tested",
+   "offline_usable": true,
+   "online_usable": false,
+   "model_status": "validated",
+   "blocking_reasons": [],
+   "known_limitations": [
+    "仅覆盖图内 47,020 warm 用户 × 95,591 图书",
+    "冷用户/冷图书需回退 Popularity",
+    "训练环境 Py3.13/torch2.16 与宿主机 2.11 跨版本加载需冒烟（P4-1 已做，见 checks）",
+    "无在线服务；API 容器无 torch"
+   ],
+   "eval_protocol": "stage5_100cand_test_seed4242",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/rec__lightgcn/v1.0.0-stage5.json",
+   "source_evidence": [
+    "P4-0 p4_model_registry_design.md §5",
+    "stage5 metrics_summary.json",
+    "P4-1 加载冒烟"
+   ],
+   "p4_1_update_note": "P4-1 只读加载冒烟 8/8 通过；跨版本兼容已验证；全量导出属 P4-3",
+   "p4_1_updated_at": "2026-12-29T07:01:47.609934+00:00"
+  },
+  {
+   "model_id": "rec.bpr_mf",
+   "model_name": "BPR-MF（阶段五基线）",
+   "aliases": [],
+   "model_family": "BPR-MF",
+   "stage": "stage5_lightgcn",
+   "algorithm": "BPR-MF",
+   "task_type": "topk_recommendation",
+   "artifact_type": "model_checkpoint",
+   "version": "v1.0.0-stage5",
+   "artifact_status": "complete",
+   "checkpoint_path": "项目代码/model_datasets/stage5_lightgcn/checkpoints/bpr_mf_final.pt",
+   "checkpoint_sha256": "aa916b18c20d8d3b7327a29f5a266cfee476b2243b0b94850d2a538ed6757dc9",
+   "artifact_paths": [
+    "项目代码/model_datasets/stage5_lightgcn/checkpoints/bpr_mf_final.pt",
+    "项目代码/model_datasets/stage5_lightgcn/checkpoints/bpr_mf_best_val.pt",
+    "项目代码/model_datasets/stage5_lightgcn/models/bpr_mf.py",
+    "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json"
+   ],
+   "artifact_sha256": {
+    "项目代码/model_datasets/stage5_lightgcn/checkpoints/bpr_mf_final.pt": "aa916b18c20d8d3b7327a29f5a266cfee476b2243b0b94850d2a538ed6757dc9",
+    "项目代码/model_datasets/stage5_lightgcn/checkpoints/bpr_mf_best_val.pt": "7467096141ba812d16faff69886d492d5c2d12127fe841e80dfa3c218a2362e0",
+    "项目代码/model_datasets/stage5_lightgcn/models/bpr_mf.py": "c18065493e3a2bd01980b957696a017fc4e019b089964e01c6e415b66ff0cb63",
+    "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json": "4efcad8b15dca952a10b4ded2d45307c4dee2fae8f3d6ea265a7b22936b9cb66"
+   },
+   "config_path": "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json（配置内嵌）",
+   "config_sha256": null,
+   "mapping_paths": [
+    "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+    "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json"
+   ],
+   "mapping_sha256": {
+    "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8",
+    "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+   },
+   "training_data_version": {
+    "train_positive": {
+     "path": "项目代码/model_datasets/stage5_lightgcn/data/train_positive.csv",
+     "sha256": "eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176"
+    }
+   },
+   "feature_version": {
+    "name": "graph_implicit_rating>=8",
+    "scaler": "none_needed"
+   },
+   "id_mapping_version": {
+    "user_id_map": {
+     "path": "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+     "sha256": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8"
+    },
+    "book_id_map": {
+     "path": "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json",
+     "sha256": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+    }
+   },
+   "dependency_versions": {
+    "trained_on": {
+     "python": "3.13.14",
+     "torch": "2.16.0+cpu",
+     "numpy": "2.5.5"
+    }
+   },
+   "device_requirement": "cpu",
+   "input_schema": "recommend_input.v1",
+   "output_schema": "recommend_output.v1",
+   "metrics_path": [
+    "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json"
+   ],
+   "training_status": "trained",
+   "evaluation_status": "evaluated",
+   "inference_status": "implemented",
+   "offline_usable": false,
+   "online_usable": false,
+   "model_status": "registered",
+   "blocking_reasons": [
+    "baseline_only_no_adapter_needed_for_first_batch"
+   ],
+   "known_limitations": [
+    "仅基线对照（Test R@20 0.4130 低于 LightGCN/Popularity）",
+    "P4-1 未实现适配器（不进入首批候选）"
+   ],
+   "eval_protocol": "stage5_100cand_test_seed4242",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/rec__bpr_mf/v1.0.0-stage5.json",
+   "source_evidence": [
+    "P4-0 p4_model_registry_design.md §5",
+    "stage5 metrics_summary.json"
+   ]
+  },
+  {
+   "model_id": "rec.itemknn",
+   "model_name": "ItemKNN（阶段五基线，K=80）",
+   "aliases": [],
+   "model_family": "ItemKNN",
+   "stage": "stage5_lightgcn",
+   "algorithm": "ItemKNN",
+   "task_type": "topk_recommendation",
+   "artifact_type": "model_checkpoint",
+   "version": "v1.0.0-stage5",
+   "artifact_status": "complete",
+   "checkpoint_path": "项目代码/model_datasets/stage5_lightgcn/models/itemknn_similarity_top80.npz",
+   "checkpoint_sha256": "adcb4ebcd8134c678959f13d684b62358c34cde69b99a7d01541fb1375230956",
+   "artifact_paths": [
+    "项目代码/model_datasets/stage5_lightgcn/models/itemknn_similarity_top80.npz",
+    "项目代码/model_datasets/stage5_lightgcn/models/itemknn.py",
+    "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json"
+   ],
+   "artifact_sha256": {
+    "项目代码/model_datasets/stage5_lightgcn/models/itemknn_similarity_top80.npz": "adcb4ebcd8134c678959f13d684b62358c34cde69b99a7d01541fb1375230956",
+    "项目代码/model_datasets/stage5_lightgcn/models/itemknn.py": "b6e5c628d670171ec8325e8fc9aaec2351dddccbd3adf1f1326d8f3289e8f2eb",
+    "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json": "4efcad8b15dca952a10b4ded2d45307c4dee2fae8f3d6ea265a7b22936b9cb66"
+   },
+   "config_path": "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json（配置内嵌）",
+   "config_sha256": null,
+   "mapping_paths": [
+    "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+    "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json"
+   ],
+   "mapping_sha256": {
+    "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8",
+    "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+   },
+   "training_data_version": {
+    "train_positive": {
+     "path": "项目代码/model_datasets/stage5_lightgcn/data/train_positive.csv",
+     "sha256": "eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176"
+    }
+   },
+   "feature_version": {
+    "name": "item-item cosine top-80",
+    "scaler": "none_needed"
+   },
+   "id_mapping_version": {
+    "user_id_map": {
+     "path": "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+     "sha256": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8"
+    },
+    "book_id_map": {
+     "path": "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json",
+     "sha256": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+    }
+   },
+   "dependency_versions": {
+    "trained_on": {
+     "python": "3.13.14",
+     "torch": "2.16.0+cpu",
+     "numpy": "2.5.5"
+    }
+   },
+   "device_requirement": "cpu",
+   "input_schema": "recommend_input.v1",
+   "output_schema": "recommend_output.v1",
+   "metrics_path": [
+    "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json"
+   ],
+   "training_status": "trained",
+   "evaluation_status": "evaluated",
+   "inference_status": "implemented",
+   "offline_usable": false,
+   "online_usable": false,
+   "model_status": "registered",
+   "blocking_reasons": [
+    "baseline_only_no_adapter_needed_for_first_batch"
+   ],
+   "known_limitations": [
+    "仅基线对照（Test R@20 0.2953）",
+    "冷图书 R@20 0.1848 但整体过低",
+    "P4-1 未实现适配器"
+   ],
+   "eval_protocol": "stage5_100cand_test_seed4242",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/rec__itemknn/v1.0.0-stage5.json",
+   "source_evidence": [
+    "P4-0 p4_model_registry_design.md §5",
+    "stage5 metrics_summary.json"
+   ]
+  },
+  {
+   "model_id": "rec.mcclk_e1",
+   "model_name": "MCCLK v2.1 E1（BCE 全视图）",
+   "aliases": [],
+   "model_family": "MCCLK",
+   "stage": "stage6_mcclk",
+   "algorithm": "MCCLK",
+   "task_type": "topk_recommendation",
+   "artifact_type": "model_checkpoint",
+   "version": "v2.1.0-stage6-e1",
+   "artifact_status": "complete",
+   "checkpoint_path": "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E1_MCCLK_BCE/grid/lr0.001_reg0.001/best_checkpoint.pt",
+   "checkpoint_sha256": "42504a4d8c008adc7adbab97f125826e0476fe6f0a726d2d17d1e33807198f7c",
+   "artifact_paths": [
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E1_MCCLK_BCE/grid/lr0.001_reg0.001/best_checkpoint.pt",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E1_MCCLK_BCE/grid/lr0.001_reg0.001/config_used.json",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E1_MCCLK_BCE/grid/lr0.001_reg0.001/environment.json",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E1_MCCLK_BCE/grid/lr0.001_reg0.001/summary.json",
+    "项目代码/model_datasets/stage6_mcclk/pretrain_review_v2/mcclk_model_v2_1.py",
+    "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/E1_MCCLK_BCE.json"
+   ],
+   "artifact_sha256": {
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E1_MCCLK_BCE/grid/lr0.001_reg0.001/best_checkpoint.pt": "42504a4d8c008adc7adbab97f125826e0476fe6f0a726d2d17d1e33807198f7c",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E1_MCCLK_BCE/grid/lr0.001_reg0.001/config_used.json": "ba5e738ad9193d5a750b0af7763b584d081e57d7514b466c106ad67de8a4b258",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E1_MCCLK_BCE/grid/lr0.001_reg0.001/environment.json": "2f12cf46c5a288ea538a25196ea5858cc71f26ff210eaab92bbba66bcbc2b9e1",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E1_MCCLK_BCE/grid/lr0.001_reg0.001/summary.json": "b9265c405ba8c76a1e3db54219a0a97917a4cdd99cacc2c0577ed3d3c6e98292",
+    "项目代码/model_datasets/stage6_mcclk/pretrain_review_v2/mcclk_model_v2_1.py": "adc6585f1e5961f59acc759d72e8adbb68820c07dbc845adb267b6934eb189fc",
+    "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/E1_MCCLK_BCE.json": "9d240ab0d5b9e4e242924a6b2bd4d175cee285e77c9c95bb05fdb85a49b75a63"
+   },
+   "config_path": "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E1_MCCLK_BCE/grid/lr0.001_reg0.001/config_used.json",
+   "config_sha256": null,
+   "mapping_paths": [
+    "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+    "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json"
+   ],
+   "mapping_sha256": {
+    "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8",
+    "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+   },
+   "training_data_version": {
+    "train_positive": {
+     "path": "项目代码/model_datasets/stage5_lightgcn/data/train_positive.csv",
+     "sha256": "eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176"
+    },
+    "kNN_view": "top-10,000 item-item（覆盖训练边 48.74%）",
+    "KG_view": "作者关系（E5 无 KG）"
+   },
+   "feature_version": {
+    "name": "multi_view_v2_1",
+    "scaler": "none_needed"
+   },
+   "id_mapping_version": {
+    "user_id_map": {
+     "path": "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+     "sha256": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8"
+    },
+    "book_id_map": {
+     "path": "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json",
+     "sha256": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+    },
+    "local_index_rule": "graph_builder.build_graph.v1"
+   },
+   "dependency_versions": {
+    "trained_on": {
+     "python": "3.11.3",
+     "torch": "2.11.0+cu126",
+     "numpy": "2.2.6",
+     "cuda": "12.6"
+    }
+   },
+   "device_requirement": "cuda_6gb（训练/评估均 CUDA 验证；CPU 推理未验证，E5 已做 CPU 加载冒烟，见 checks）",
+   "input_schema": "recommend_input.v1",
+   "output_schema": "recommend_output.v1",
+   "metrics_path": [
+    "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/E1_MCCLK_BCE.json"
+   ],
+   "training_status": "trained",
+   "evaluation_status": "evaluated",
+   "inference_status": "implemented",
+   "offline_usable": false,
+   "online_usable": false,
+   "model_status": "registered",
+   "blocking_reasons": [
+    "no_adapter_cpu_inference_unverified"
+   ],
+   "known_limitations": [
+    "仅 CUDA 验证；CPU 推理未验证（除 E5 加载冒烟外）",
+    "无适配器；不进入首批候选",
+    "四组均未超过 LightGCN/Popularity"
+   ],
+   "eval_protocol": "stage6_100cand_test_seed4242_v2_1",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/rec__mcclk_e1/v2.1.0-stage6-e1.json",
+   "source_evidence": [
+    "P4-0 p4_model_registry_design.md §5",
+    "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/checkpoint_manifest.json",
+    "P4-1 存在性核查"
+   ],
+   "p4_1_update_note": "checkpoint SHA 与 manifest 一致、CPU 只读加载成功；无适配器、CPU 前向未验证",
+   "p4_1_updated_at": "2026-12-29T07:01:47.609934+00:00"
+  },
+  {
+   "model_id": "rec.mcclk_e2",
+   "model_name": "MCCLK v2.1 E2（BPR 全视图）",
+   "aliases": [],
+   "model_family": "MCCLK",
+   "stage": "stage6_mcclk",
+   "algorithm": "MCCLK",
+   "task_type": "topk_recommendation",
+   "artifact_type": "model_checkpoint",
+   "version": "v2.1.0-stage6-e2",
+   "artifact_status": "complete",
+   "checkpoint_path": "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E2_MCCLK_BPR/grid/lr0.001_reg0.001/best_checkpoint.pt",
+   "checkpoint_sha256": "7b74d1b613e7117fb6b4a4c9a21c428bd1a3aa1fea835fb86e61c5421006223f",
+   "artifact_paths": [
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E2_MCCLK_BPR/grid/lr0.001_reg0.001/best_checkpoint.pt",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E2_MCCLK_BPR/grid/lr0.001_reg0.001/config_used.json",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E2_MCCLK_BPR/grid/lr0.001_reg0.001/environment.json",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E2_MCCLK_BPR/grid/lr0.001_reg0.001/summary.json",
+    "项目代码/model_datasets/stage6_mcclk/pretrain_review_v2/mcclk_model_v2_1.py",
+    "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/E2_MCCLK_BPR.json"
+   ],
+   "artifact_sha256": {
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E2_MCCLK_BPR/grid/lr0.001_reg0.001/best_checkpoint.pt": "7b74d1b613e7117fb6b4a4c9a21c428bd1a3aa1fea835fb86e61c5421006223f",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E2_MCCLK_BPR/grid/lr0.001_reg0.001/config_used.json": "b4b71982cf887576562752f5727c4d94bba3de222d28b12b033182b88ee5076d",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E2_MCCLK_BPR/grid/lr0.001_reg0.001/environment.json": "fc10817408dd821cfc0fde8aeb559d31ce25626c951ade2e2169ddeef5dad974",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E2_MCCLK_BPR/grid/lr0.001_reg0.001/summary.json": "94cf5e438d33453a434182e609d8aaaa8052af03b3e2536679bf1134fad7c181",
+    "项目代码/model_datasets/stage6_mcclk/pretrain_review_v2/mcclk_model_v2_1.py": "adc6585f1e5961f59acc759d72e8adbb68820c07dbc845adb267b6934eb189fc",
+    "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/E2_MCCLK_BPR.json": "412c69c3b11bd4c776fd7898ffc5f87d751fcbf8e249394fab1f7619e64a0cbd"
+   },
+   "config_path": "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E2_MCCLK_BPR/grid/lr0.001_reg0.001/config_used.json",
+   "config_sha256": null,
+   "mapping_paths": [
+    "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+    "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json"
+   ],
+   "mapping_sha256": {
+    "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8",
+    "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+   },
+   "training_data_version": {
+    "train_positive": {
+     "path": "项目代码/model_datasets/stage5_lightgcn/data/train_positive.csv",
+     "sha256": "eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176"
+    },
+    "kNN_view": "top-10,000 item-item（覆盖训练边 48.74%）",
+    "KG_view": "作者关系（E5 无 KG）"
+   },
+   "feature_version": {
+    "name": "multi_view_v2_1",
+    "scaler": "none_needed"
+   },
+   "id_mapping_version": {
+    "user_id_map": {
+     "path": "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+     "sha256": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8"
+    },
+    "book_id_map": {
+     "path": "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json",
+     "sha256": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+    },
+    "local_index_rule": "graph_builder.build_graph.v1"
+   },
+   "dependency_versions": {
+    "trained_on": {
+     "python": "3.11.3",
+     "torch": "2.11.0+cu126",
+     "numpy": "2.2.6",
+     "cuda": "12.6"
+    }
+   },
+   "device_requirement": "cuda_6gb（训练/评估均 CUDA 验证；CPU 推理未验证，E5 已做 CPU 加载冒烟，见 checks）",
+   "input_schema": "recommend_input.v1",
+   "output_schema": "recommend_output.v1",
+   "metrics_path": [
+    "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/E2_MCCLK_BPR.json"
+   ],
+   "training_status": "trained",
+   "evaluation_status": "evaluated",
+   "inference_status": "implemented",
+   "offline_usable": false,
+   "online_usable": false,
+   "model_status": "registered",
+   "blocking_reasons": [
+    "no_adapter_cpu_inference_unverified"
+   ],
+   "known_limitations": [
+    "E2 达 80 epoch 上限（训练预算截断须在评估中注明）",
+    "仅 CUDA 验证；CPU 推理未验证（除 E5 加载冒烟外）",
+    "无适配器；不进入首批候选",
+    "四组均未超过 LightGCN/Popularity"
+   ],
+   "eval_protocol": "stage6_100cand_test_seed4242_v2_1",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/rec__mcclk_e2/v2.1.0-stage6-e2.json",
+   "source_evidence": [
+    "P4-0 p4_model_registry_design.md §5",
+    "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/checkpoint_manifest.json",
+    "P4-1 存在性核查"
+   ],
+   "p4_1_update_note": "同 E1；另注 E2 达 80 epoch 上限",
+   "p4_1_updated_at": "2026-12-29T07:01:47.609934+00:00"
+  },
+  {
+   "model_id": "rec.mcclk_e4",
+   "model_name": "MCCLK v2.1 E4（去对比损失消融）",
+   "aliases": [],
+   "model_family": "MCCLK",
+   "stage": "stage6_mcclk",
+   "algorithm": "MCCLK",
+   "task_type": "topk_recommendation",
+   "artifact_type": "model_checkpoint",
+   "version": "v2.1.0-stage6-e4",
+   "artifact_status": "complete",
+   "checkpoint_path": "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E4_MCCLK_BCE_no_contrast/grid/lr0.001_reg0.001/best_checkpoint.pt",
+   "checkpoint_sha256": "87344c9b11a8d7d1c488669333a33bbcbff3fc7b1aa64fad7bb00f8458f25378",
+   "artifact_paths": [
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E4_MCCLK_BCE_no_contrast/grid/lr0.001_reg0.001/best_checkpoint.pt",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E4_MCCLK_BCE_no_contrast/grid/lr0.001_reg0.001/config_used.json",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E4_MCCLK_BCE_no_contrast/grid/lr0.001_reg0.001/environment.json",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E4_MCCLK_BCE_no_contrast/grid/lr0.001_reg0.001/summary.json",
+    "项目代码/model_datasets/stage6_mcclk/pretrain_review_v2/mcclk_model_v2_1.py",
+    "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/E4_MCCLK_BCE_no_contrast.json"
+   ],
+   "artifact_sha256": {
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E4_MCCLK_BCE_no_contrast/grid/lr0.001_reg0.001/best_checkpoint.pt": "87344c9b11a8d7d1c488669333a33bbcbff3fc7b1aa64fad7bb00f8458f25378",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E4_MCCLK_BCE_no_contrast/grid/lr0.001_reg0.001/config_used.json": "8998c84e8c607a222d0b4459ccbef5dd3c1f72c848d6d7e3916d22591b9b8a72",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E4_MCCLK_BCE_no_contrast/grid/lr0.001_reg0.001/environment.json": "be04be85b42c784929b17365664a545002effc0618e054eafd5c6a6b37be5811",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E4_MCCLK_BCE_no_contrast/grid/lr0.001_reg0.001/summary.json": "ea3705345b11f38458852c68c680a68227ac5c9a7b88b2a5557f7fcdacbba506",
+    "项目代码/model_datasets/stage6_mcclk/pretrain_review_v2/mcclk_model_v2_1.py": "adc6585f1e5961f59acc759d72e8adbb68820c07dbc845adb267b6934eb189fc",
+    "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/E4_MCCLK_BCE_no_contrast.json": "f638debb8d7cc3e6d44ceee9f2487cfe3ba3e738fcbde50399edac9e8b30d6a9"
+   },
+   "config_path": "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E4_MCCLK_BCE_no_contrast/grid/lr0.001_reg0.001/config_used.json",
+   "config_sha256": null,
+   "mapping_paths": [
+    "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+    "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json"
+   ],
+   "mapping_sha256": {
+    "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8",
+    "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+   },
+   "training_data_version": {
+    "train_positive": {
+     "path": "项目代码/model_datasets/stage5_lightgcn/data/train_positive.csv",
+     "sha256": "eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176"
+    },
+    "kNN_view": "top-10,000 item-item（覆盖训练边 48.74%）",
+    "KG_view": "作者关系（E5 无 KG）"
+   },
+   "feature_version": {
+    "name": "multi_view_v2_1",
+    "scaler": "none_needed"
+   },
+   "id_mapping_version": {
+    "user_id_map": {
+     "path": "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+     "sha256": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8"
+    },
+    "book_id_map": {
+     "path": "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json",
+     "sha256": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+    },
+    "local_index_rule": "graph_builder.build_graph.v1"
+   },
+   "dependency_versions": {
+    "trained_on": {
+     "python": "3.11.3",
+     "torch": "2.11.0+cu126",
+     "numpy": "2.2.6",
+     "cuda": "12.6"
+    }
+   },
+   "device_requirement": "cuda_6gb（训练/评估均 CUDA 验证；CPU 推理未验证，E5 已做 CPU 加载冒烟，见 checks）",
+   "input_schema": "recommend_input.v1",
+   "output_schema": "recommend_output.v1",
+   "metrics_path": [
+    "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/E4_MCCLK_BCE_no_contrast.json"
+   ],
+   "training_status": "trained",
+   "evaluation_status": "evaluated",
+   "inference_status": "implemented",
+   "offline_usable": false,
+   "online_usable": false,
+   "model_status": "registered",
+   "blocking_reasons": [
+    "no_adapter_cpu_inference_unverified"
+   ],
+   "known_limitations": [
+    "仅 CUDA 验证；CPU 推理未验证（除 E5 加载冒烟外）",
+    "无适配器；不进入首批候选",
+    "四组均未超过 LightGCN/Popularity"
+   ],
+   "eval_protocol": "stage6_100cand_test_seed4242_v2_1",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/rec__mcclk_e4/v2.1.0-stage6-e4.json",
+   "source_evidence": [
+    "P4-0 p4_model_registry_design.md §5",
+    "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/checkpoint_manifest.json",
+    "P4-1 存在性核查"
+   ],
+   "p4_1_update_note": "同 E1",
+   "p4_1_updated_at": "2026-12-29T07:01:47.609934+00:00"
+  },
+  {
+   "model_id": "rec.mcclk_e5",
+   "model_name": "MCCLK v2.1 E5（去 KG 消融，阶段六最佳）",
+   "aliases": [],
+   "model_family": "MCCLK",
+   "stage": "stage6_mcclk",
+   "algorithm": "MCCLK",
+   "task_type": "topk_recommendation",
+   "artifact_type": "model_checkpoint",
+   "version": "v2.1.0-stage6-e5",
+   "artifact_status": "complete",
+   "checkpoint_path": "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E5_MCCLK_BCE_no_KG/grid/lr0.001_reg0.001/best_checkpoint.pt",
+   "checkpoint_sha256": "b987054f6702e73ac6fdc72d6291f9138a386535d9382b59afca29239295e14f",
+   "artifact_paths": [
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E5_MCCLK_BCE_no_KG/grid/lr0.001_reg0.001/best_checkpoint.pt",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E5_MCCLK_BCE_no_KG/grid/lr0.001_reg0.001/config_used.json",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E5_MCCLK_BCE_no_KG/grid/lr0.001_reg0.001/environment.json",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E5_MCCLK_BCE_no_KG/grid/lr0.001_reg0.001/summary.json",
+    "项目代码/model_datasets/stage6_mcclk/pretrain_review_v2/mcclk_model_v2_1.py",
+    "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/E5_MCCLK_BCE_no_KG.json"
+   ],
+   "artifact_sha256": {
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E5_MCCLK_BCE_no_KG/grid/lr0.001_reg0.001/best_checkpoint.pt": "b987054f6702e73ac6fdc72d6291f9138a386535d9382b59afca29239295e14f",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E5_MCCLK_BCE_no_KG/grid/lr0.001_reg0.001/config_used.json": "defa00dc81a269014bd9fa5c5c21f5478d2be1afe4af2ebc1c9ecad772b6b621",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E5_MCCLK_BCE_no_KG/grid/lr0.001_reg0.001/environment.json": "816fcb6ea8851fb101afd7f6ae088f8991c5d8316f56110ec380373bead16459",
+    "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E5_MCCLK_BCE_no_KG/grid/lr0.001_reg0.001/summary.json": "9d07df1562e96a610d6660758708d0cb5bdbb561cf3b5307809dd934e4ba56ec",
+    "项目代码/model_datasets/stage6_mcclk/pretrain_review_v2/mcclk_model_v2_1.py": "adc6585f1e5961f59acc759d72e8adbb68820c07dbc845adb267b6934eb189fc",
+    "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/E5_MCCLK_BCE_no_KG.json": "ecf9b98990b9e59c57d81b3f1ff3fe15b0bfeaf2dbe58768b6eb5dc4156ea8d2"
+   },
+   "config_path": "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E5_MCCLK_BCE_no_KG/grid/lr0.001_reg0.001/config_used.json",
+   "config_sha256": null,
+   "mapping_paths": [
+    "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+    "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json"
+   ],
+   "mapping_sha256": {
+    "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8",
+    "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+   },
+   "training_data_version": {
+    "train_positive": {
+     "path": "项目代码/model_datasets/stage5_lightgcn/data/train_positive.csv",
+     "sha256": "eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176"
+    },
+    "kNN_view": "top-10,000 item-item（覆盖训练边 48.74%）",
+    "KG_view": "作者关系（E5 无 KG）"
+   },
+   "feature_version": {
+    "name": "multi_view_v2_1",
+    "scaler": "none_needed"
+   },
+   "id_mapping_version": {
+    "user_id_map": {
+     "path": "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+     "sha256": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8"
+    },
+    "book_id_map": {
+     "path": "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json",
+     "sha256": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+    },
+    "local_index_rule": "graph_builder.build_graph.v1"
+   },
+   "dependency_versions": {
+    "trained_on": {
+     "python": "3.11.3",
+     "torch": "2.11.0+cu126",
+     "numpy": "2.2.6",
+     "cuda": "12.6"
+    }
+   },
+   "device_requirement": "cuda_6gb（训练/评估均 CUDA 验证；CPU 推理未验证，E5 已做 CPU 加载冒烟，见 checks）",
+   "input_schema": "recommend_input.v1",
+   "output_schema": "recommend_output.v1",
+   "metrics_path": [
+    "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/E5_MCCLK_BCE_no_KG.json"
+   ],
+   "training_status": "trained",
+   "evaluation_status": "evaluated",
+   "inference_status": "smoke_tested",
+   "offline_usable": false,
+   "online_usable": false,
+   "model_status": "registered",
+   "blocking_reasons": [
+    "no_adapter"
+   ],
+   "known_limitations": [
+    "v2.1 项目适配版非原版；Test R@20 0.541650 仍低于 LightGCN 0.5942 / Popularity 0.6088",
+    "仅 CUDA 验证；CPU 推理未验证（除 E5 加载冒烟外）",
+    "无适配器；不进入首批候选",
+    "四组均未超过 LightGCN/Popularity"
+   ],
+   "eval_protocol": "stage6_100cand_test_seed4242_v2_1",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/rec__mcclk_e5/v2.1.0-stage6-e5.json",
+   "source_evidence": [
+    "P4-0 p4_model_registry_design.md §5",
+    "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/checkpoint_manifest.json",
+    "P4-1 存在性核查+E5 CPU 加载冒烟"
+   ],
+   "p4_1_update_note": "同 E1；阶段六最佳但低于 LightGCN/Popularity",
+   "p4_1_updated_at": "2026-12-29T07:01:47.609934+00:00"
+  },
+  {
+   "model_id": "rec.semantic_p2_top20",
+   "model_name": "P2 用户语义 Top-20（离线静态数据产品）",
+   "aliases": [
+    "rec.semantic_v1（任务书建议 ID，指向本条目 + semantic.encoder_minilm 依赖）"
+   ],
+   "model_family": "SemanticProfileTop20",
+   "stage": "stage_semantic_p2",
+   "algorithm": "SemanticProfileTop20",
+   "task_type": "topk_recommendation",
+   "artifact_type": "data_product",
+   "version": "v1.0.0-p2",
+   "artifact_status": "complete",
+   "checkpoint_path": "项目代码/model_datasets/stage_semantic/predictions/semantic_recommendations_top20.csv",
+   "checkpoint_sha256": "fd023a5dfab1f4d6f5e6b9521573b32eed70d06eb4f703ce73904d12d25b01bc",
+   "artifact_paths": [
+    "项目代码/model_datasets/stage_semantic/predictions/semantic_recommendations_top20.csv",
+    "项目代码/model_datasets/stage_semantic/embeddings/user_semantic_embeddings.npy",
+    "项目代码/model_datasets/stage_semantic/configs/p2_config.json",
+    "项目代码/model_datasets/stage_semantic/results/p2_top20_stats.json",
+    "项目代码/model_datasets/stage_semantic/results/p2_validation_report.json",
+    "项目代码/model_datasets/stage_semantic/results/p2_metadata.json",
+    "项目代码/model_datasets/stage_semantic/results/p2_manifest.json"
+   ],
+   "artifact_sha256": {
+    "项目代码/model_datasets/stage_semantic/predictions/semantic_recommendations_top20.csv": "fd023a5dfab1f4d6f5e6b9521573b32eed70d06eb4f703ce73904d12d25b01bc",
+    "项目代码/model_datasets/stage_semantic/embeddings/user_semantic_embeddings.npy": "48e9d3b74262fa1104397826c4952613fc19df11e2f9654eb13d0abfab0e0d2a",
+    "项目代码/model_datasets/stage_semantic/configs/p2_config.json": "1ffc38a4f9693e36482f8a8bec5cf32795b63e59cc543fe51e471a72251062ee",
+    "项目代码/model_datasets/stage_semantic/results/p2_top20_stats.json": "38be337a33e045b8b9cdcc391b9828b8476452e7e096dd7be546b89b9fecbbe2",
+    "项目代码/model_datasets/stage_semantic/results/p2_validation_report.json": "1005065b04b7f8308490fc9025211bb54a1369828263c3cf8938b8b38cf51168",
+    "项目代码/model_datasets/stage_semantic/results/p2_metadata.json": "5834b7fc389ee1de09ad23dd56d4ed35b5b86537d26bc8d11efa09d0e42d298b",
+    "项目代码/model_datasets/stage_semantic/results/p2_manifest.json": "3eb189c58c283de48c72f7e636106787e925b0b8615282950bcee29aaa9b5433"
+   },
+   "config_path": "项目代码/model_datasets/stage_semantic/configs/p2_config.json",
+   "config_sha256": null,
+   "mapping_paths": [
+    "项目代码/model_datasets/stage_semantic/mappings/user_semantic_mapping.csv",
+    "项目代码/model_datasets/stage_semantic/mappings/book_embedding_mapping.csv"
+   ],
+   "mapping_sha256": {
+    "项目代码/model_datasets/stage_semantic/mappings/user_semantic_mapping.csv": "068eabea89a28a62ebd2f6a80d500ac01ec1251f0fb51f047b3a8e945aefbb3a",
+    "项目代码/model_datasets/stage_semantic/mappings/book_embedding_mapping.csv": "fbd65eb427b30c439956195fe2ca917d253fae5d5883365045ab561ccb47ee3c"
+   },
+   "training_data_version": {
+    "user_profiles_source": "训练正交互（>=8）中具语义向量图书等权平均 + L2 归一化",
+    "profile_audit": {
+     "path": "项目代码/model_datasets/stage_semantic/results/p2_profile_audit.json",
+     "sha256": "256908c59a3462a2a24fe1273efeb30674888d392546d2fa96991ca78c45f04a"
+    }
+   },
+   "feature_version": {
+    "name": "minilm_384_l2_user_mean",
+    "scaler": "none_needed"
+   },
+   "id_mapping_version": {
+    "user_semantic_mapping": {
+     "path": "项目代码/model_datasets/stage_semantic/mappings/user_semantic_mapping.csv",
+     "sha256": "068eabea89a28a62ebd2f6a80d500ac01ec1251f0fb51f047b3a8e945aefbb3a"
+    },
+    "book_embedding_mapping": {
+     "path": "项目代码/model_datasets/stage_semantic/mappings/book_embedding_mapping.csv",
+     "sha256": "fbd65eb427b30c439956195fe2ca917d253fae5d5883365045ab561ccb47ee3c"
+    }
+   },
+   "dependency_versions": {
+    "generated_on": {
+     "python": "3.11.3",
+     "torch": "2.11.0+cu126",
+     "transformers": "5.8.0",
+     "numpy": "2.2.6",
+     "sentence-transformers": "未安装（直接使用 transformers BertModel）"
+    }
+   },
+   "device_requirement": "none_static_import",
+   "input_schema": "recommend_input.v1",
+   "output_schema": "recommend_output.v1",
+   "metrics_path": [
+    "项目代码/model_datasets/stage_semantic/results/p2_top20_stats.json",
+    "项目代码/model_datasets/stage_semantic/results/p2_validation_report.json"
+   ],
+   "training_status": "implemented",
+   "evaluation_status": "evaluated",
+   "inference_status": "smoke_tested",
+   "offline_usable": true,
+   "online_usable": false,
+   "model_status": "validated",
+   "blocking_reasons": [],
+   "known_limitations": [
+    "离线静态结果（706,120 行 = 35,306 用户 × Top-20），非动态在线画像",
+    "仅覆盖 35,306 有画像用户；no_semantic_profile 11,714 / no_train_positive 21,140 走 Popularity 回退",
+    "仅覆盖 36,044 本有简介图书（全库 13.3005%）",
+    "依赖 semantic.encoder_minilm（仅登记，不用于在线编码）"
+   ],
+   "eval_protocol": "p3_e1a_e1b_e3_100cand_test_plus_p2_static",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/rec__semantic_p2_top20/v1.0.0-p2.json",
+   "source_evidence": [
+    "P2 校验报告 62/62",
+    "P4-0 p4_model_registry_design.md §5",
+    "P4-1 StaticSemanticAdapter/DynamicSemanticAdapter 验证"
+   ],
+   "p4_1_update_note": "StaticSemanticAdapter 30/30 与 P2 逐行全等；DynamicSemanticAdapter 集合一致、29/30 顺序全等（1 例浮点近同分翻转已归因）",
+   "p4_1_updated_at": "2026-12-29T07:01:47.609934+00:00"
+  },
+  {
+   "model_id": "semantic.encoder_minilm",
+   "model_name": "MiniLM 语义编码器（依赖登记）",
+   "aliases": [
+    "rec.semantic_v1 的编码器依赖"
+   ],
+   "model_family": "MiniLM-encoder",
+   "stage": "stage_semantic_p1",
+   "algorithm": "sentence-transformers/all-MiniLM-L6-v2",
+   "task_type": "text_embedding",
+   "artifact_type": "encoder",
+   "version": "v1.0.0-p1",
+   "artifact_status": "complete",
+   "checkpoint_path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/model.safetensors",
+   "checkpoint_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+   "artifact_paths": [
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/.gitignore",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/CACHEDIR.TAG",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/1_Pooling/config.json.lock",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/1_Pooling/config.json.metadata",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/README.md.lock",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/README.md.metadata",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/config.json.metadata",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/model.safetensors.lock",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/model.safetensors.metadata",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/modules.json.metadata",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/sentence_bert_config.json.metadata",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/special_tokens_map.json.metadata",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/tokenizer.json.metadata",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/tokenizer_config.json.metadata",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/vocab.txt.metadata",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/1_Pooling/config.json",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/README.md",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/config.json",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/model.safetensors",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/modules.json",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/sentence_bert_config.json",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/special_tokens_map.json",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/tokenizer.json",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/tokenizer_config.json",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/vocab.txt",
+    "项目代码/model_datasets/stage_semantic/embeddings/book_embeddings.npy",
+    "项目代码/model_datasets/stage_semantic/configs/model_e1_minilm.json",
+    "项目代码/model_datasets/stage_semantic/results/embedding_metadata.json",
+    "项目代码/model_datasets/stage_semantic/results/file_manifest.json",
+    "项目代码/model_datasets/stage_semantic/results/model_download_manifest.json",
+    "项目代码/model_datasets/stage_semantic/results/corpus_alignment_audit.json"
+   ],
+   "artifact_sha256": {
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/.gitignore": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/CACHEDIR.TAG": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/1_Pooling/config.json.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/1_Pooling/config.json.metadata": "c880f20d271a2954bf9767d3b28954ce636587e4a31a66614f1ce78375770d79",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/README.md.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/README.md.metadata": "656ec3bc9dc4e459f1a4ce67eb4892824da943989ec3c1b7dc7448ba6ed6bc1f",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/config.json.metadata": "daa7cecc8521fba5b024002db4528309982a3f73836e44c0b0be4a75d9d5e689",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/model.safetensors.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/model.safetensors.metadata": "0440741184f8532098d80fc6610b3523f7c93b6ff6ea0108a773f3bc1eb95d90",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/modules.json.metadata": "4bd8a3cac9e29ef3aadd3a345ed3d3c13e49940e8f6216249253715ca419eaea",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/sentence_bert_config.json.metadata": "c37173dc2a50ebb64e2e6c57eb81c000296fb733998437a24e40285f376a6971",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/special_tokens_map.json.metadata": "335c31e2b3bd1d92aa534004007c463485d898da33c41f679dcfc826101d7aaf",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/tokenizer.json.metadata": "a3323234c8ba5e0168aeb5fa5f2bcf40dc21f685875a1a8a1cb8cd1bdadf1b75",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/tokenizer_config.json.metadata": "197cbd0ce2c920efa6bb047043b668b95a5a8afcbcbc6bdf4ed84abf64bfad0c",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/vocab.txt.metadata": "7a501ee534b7770440ece8956560c8dee28e3ee4eb31558358866d842cf37e0c",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/1_Pooling/config.json": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/README.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/config.json": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/model.safetensors": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/sentence_bert_config.json": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/tokenizer_config.json": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+    "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "项目代码/model_datasets/stage_semantic/embeddings/book_embeddings.npy": "bfc9fb1138604f1ff922a665c5c60764f06ab7b98164a54417e1252e2fbc0d62",
+    "项目代码/model_datasets/stage_semantic/configs/model_e1_minilm.json": "225c3da757bca7ee337c4a29d7f634dd537661e70bba895b31d80dae81eea0df",
+    "项目代码/model_datasets/stage_semantic/results/embedding_metadata.json": "f0061aab2df3d36083df1abd94398cfeb6f14beb1bec52efa1c6d283989ea7d3",
+    "项目代码/model_datasets/stage_semantic/results/file_manifest.json": "88f0c7345e41f040eaeffe4cbb2b4056f73012a4f13ac0139e33db1087fad8e7",
+    "项目代码/model_datasets/stage_semantic/results/model_download_manifest.json": "2bbcc42011d1c69da4d9338134525821403404dfd841f60e27fa5173b9594e55",
+    "项目代码/model_datasets/stage_semantic/results/corpus_alignment_audit.json": "7467ee7ae07ea612d027fa564012fc76e81a0d4945e6e2e76eaa107106c1d14a"
+   },
+   "config_path": "项目代码/model_datasets/stage_semantic/configs/model_e1_minilm.json",
+   "config_sha256": null,
+   "mapping_paths": [
+    "项目代码/model_datasets/stage_semantic/mappings/book_embedding_mapping.csv"
+   ],
+   "mapping_sha256": {
+    "项目代码/model_datasets/stage_semantic/mappings/book_embedding_mapping.csv": "fbd65eb427b30c439956195fe2ca917d253fae5d5883365045ab561ccb47ee3c"
+   },
+   "training_data_version": {
+    "encoding_corpus": {
+     "path": "项目代码/model_datasets/stage_semantic/embeddings/encoding_corpus.jsonl",
+     "sha256": "8eaff4e44c147a548edc273719ed86dc980d277d7bd53404edfab53ac7fee774"
+    }
+   },
+   "feature_version": {
+    "name": "title+author+cleaned_text; max_len=256; masked mean pooling; L2",
+    "truncation": "5,882 本（16.3189%）截断"
+   },
+   "id_mapping_version": {
+    "book_embedding_mapping": {
+     "path": "项目代码/model_datasets/stage_semantic/mappings/book_embedding_mapping.csv",
+     "sha256": "fbd65eb427b30c439956195fe2ca917d253fae5d5883365045ab561ccb47ee3c"
+    }
+   },
+   "dependency_versions": {
+    "runtime": {
+     "python": "3.11.3",
+     "torch": "2.11.0+cu126",
+     "transformers": "5.8.0",
+     "numpy": "2.2.6",
+     "sentence-transformers": "未安装（直接使用 transformers BertModel）"
+    },
+    "model_commit": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+   },
+   "device_requirement": "cuda_6gb（GPU 编码实测峰值 0.159 GB；CPU 编码未实测）",
+   "input_schema": "text_input.v1",
+   "output_schema": "embedding_384.v1",
+   "metrics_path": [
+    "项目代码/model_datasets/stage_semantic/results/embedding_metadata.json"
+   ],
+   "training_status": "planned_not_applicable",
+   "evaluation_status": "validated_p1",
+   "inference_status": "implemented_offline_only",
+   "offline_usable": true,
+   "online_usable": false,
+   "model_status": "registered",
+   "blocking_reasons": [],
+   "known_limitations": [
+    "P4 阶段仅作依赖登记，不用于在线编码",
+    "API 容器无 transformers/numpy/torch",
+    "sentence-transformers 未安装，P1 直接使用 transformers BertModel"
+   ],
+   "eval_protocol": "p1_unsupervised_28checks",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/semantic__encoder_minilm/v1.0.0-p1.json",
+   "source_evidence": [
+    "P1 编码报告 28/28",
+    "file_manifest.json 31/31",
+    "P4-0 §5"
+   ]
+  },
+  {
+   "model_id": "book_quality.ridge_b",
+   "model_name": "Ridge 方案 B（阶段二口碑）",
+   "aliases": [
+    "pred.book_quality_v1（任务书建议 ID，指向 book_quality.* 家族）"
+   ],
+   "model_family": "Ridge",
+   "stage": "stage2",
+   "algorithm": "Ridge",
+   "task_type": "book_quality_regression",
+   "artifact_type": "model_checkpoint",
+   "version": "v1.0.0-stage2",
+   "artifact_status": "incomplete",
+   "checkpoint_path": "项目代码/model_experiments/rating_prediction/ridge/model_schemeB.joblib",
+   "checkpoint_sha256": "a77fb70843a3720d52f380221cc8f41f1f7c54ac98a4594f07fb403d63b4c6db",
+   "artifact_paths": [
+    "项目代码/model_experiments/rating_prediction/ridge/model_schemeB.joblib",
+    "项目代码/model_experiments/rating_prediction/ridge/config.json",
+    "项目代码/model_experiments/rating_prediction/ridge/metrics.json"
+   ],
+   "artifact_sha256": {
+    "项目代码/model_experiments/rating_prediction/ridge/model_schemeB.joblib": "a77fb70843a3720d52f380221cc8f41f1f7c54ac98a4594f07fb403d63b4c6db",
+    "项目代码/model_experiments/rating_prediction/ridge/config.json": "437a9095fde412b9cb08381a7810a4133f910ab2cb0c0ef88da0414532c7489f",
+    "项目代码/model_experiments/rating_prediction/ridge/metrics.json": "4bb935a4a778725a6ce852b4421ffd1473c6d53cc189f2c3540dea881b6ab44f"
+   },
+   "config_path": "项目代码/model_experiments/rating_prediction/ridge/config.json",
+   "config_sha256": null,
+   "mapping_paths": [],
+   "mapping_sha256": {},
+   "training_data_version": {
+    "split": "阶段一口碑 split（by book）"
+   },
+   "feature_version": {
+    "name": "22 维结构化（OOF 目标编码）",
+    "scaler": "MISSING（StandardScaler 未保存）",
+    "target_encoder": "MISSING（OOF 编码中间产物未保存）"
+   },
+   "id_mapping_version": {
+    "note": "书级模型，无用户映射"
+   },
+   "dependency_versions": {
+    "trained_on": {
+     "python": "3.11.3",
+     "numpy": "2.2.6",
+     "pandas": "2.2.2",
+     "scikit-learn": "1.7.0",
+     "torch": "2.11.0+cu126"
+    }
+   },
+   "device_requirement": "cpu",
+   "input_schema": "book_quality_input.v1",
+   "output_schema": "book_quality_output.v1",
+   "metrics_path": [
+    "项目代码/model_experiments/rating_prediction/ridge/metrics.json"
+   ],
+   "training_status": "trained",
+   "evaluation_status": "evaluated",
+   "inference_status": "implemented_unusable",
+   "offline_usable": false,
+   "online_usable": false,
+   "model_status": "experimental",
+   "blocking_reasons": [
+    "scaler_missing",
+    "target_encoder_missing"
+   ],
+   "known_limitations": [
+    "特征 scaler/目标编码未保存，无法对新输入复现特征 → 不可推理",
+    "MAE 0.4826（Test）"
+   ],
+   "eval_protocol": "stage1_book_split_test",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/book_quality__ridge_b/v1.0.0-stage2.json",
+   "source_evidence": [
+    "P4-0 p4_model_registry_design.md §5",
+    "ridge/metrics.json"
+   ]
+  },
+  {
+   "model_id": "book_quality.mlp_b",
+   "model_name": "MLP 方案 B（阶段二口碑）",
+   "aliases": [],
+   "model_family": "MLP",
+   "stage": "stage2",
+   "algorithm": "MLP",
+   "task_type": "book_quality_regression",
+   "artifact_type": "model_checkpoint",
+   "version": "v1.0.0-stage2",
+   "artifact_status": "incomplete",
+   "checkpoint_path": "项目代码/model_experiments/rating_prediction/mlp/model_schemeB.pt",
+   "checkpoint_sha256": "04d371e9e9abf65bfc0ee5a4d110b098f0697d81a3006a48bf465c0c4afe64eb",
+   "artifact_paths": [
+    "项目代码/model_experiments/rating_prediction/mlp/model_schemeB.pt",
+    "项目代码/model_experiments/rating_prediction/mlp/config.json",
+    "项目代码/model_experiments/rating_prediction/mlp/metrics.json"
+   ],
+   "artifact_sha256": {
+    "项目代码/model_experiments/rating_prediction/mlp/model_schemeB.pt": "04d371e9e9abf65bfc0ee5a4d110b098f0697d81a3006a48bf465c0c4afe64eb",
+    "项目代码/model_experiments/rating_prediction/mlp/config.json": "617862e5d3554597cc6ce29744276a506fb6ef0bc169359781e225af694f6964",
+    "项目代码/model_experiments/rating_prediction/mlp/metrics.json": "642fa2fe57d2a49b90a1bfe80a31566887b01bdd5e4bc7f7d170b4bf6cef819e"
+   },
+   "config_path": "项目代码/model_experiments/rating_prediction/mlp/config.json",
+   "config_sha256": null,
+   "mapping_paths": [],
+   "mapping_sha256": {},
+   "training_data_version": {
+    "split": "阶段一口碑 split（by book）"
+   },
+   "feature_version": {
+    "name": "22 维结构化",
+    "scaler": "MISSING",
+    "target_encoder": "MISSING"
+   },
+   "id_mapping_version": {
+    "note": "书级模型，无用户映射"
+   },
+   "dependency_versions": {
+    "trained_on": {
+     "python": "3.11.3",
+     "numpy": "2.2.6",
+     "pandas": "2.2.2",
+     "scikit-learn": "1.7.0",
+     "torch": "2.11.0+cu126"
+    }
+   },
+   "device_requirement": "cpu",
+   "input_schema": "book_quality_input.v1",
+   "output_schema": "book_quality_output.v1",
+   "metrics_path": [
+    "项目代码/model_experiments/rating_prediction/mlp/metrics.json"
+   ],
+   "training_status": "trained",
+   "evaluation_status": "evaluated",
+   "inference_status": "implemented_unusable",
+   "offline_usable": false,
+   "online_usable": false,
+   "model_status": "experimental",
+   "blocking_reasons": [
+    "scaler_missing",
+    "target_encoder_missing"
+   ],
+   "known_limitations": [
+    "scaler 未保存 → 不可推理",
+    "MAE 0.4883（Test）"
+   ],
+   "eval_protocol": "stage1_book_split_test",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/book_quality__mlp_b/v1.0.0-stage2.json",
+   "source_evidence": [
+    "P4-0 §5",
+    "mlp/metrics.json"
+   ]
+  },
+  {
+   "model_id": "book_quality.ridge_e1_strict",
+   "model_name": "E1 Ridge（阶段三严格基线）",
+   "aliases": [],
+   "model_family": "Ridge",
+   "stage": "stage3_text",
+   "algorithm": "Ridge",
+   "task_type": "book_quality_regression",
+   "artifact_type": "model_checkpoint",
+   "version": "v1.0.0-stage3",
+   "artifact_status": "incomplete",
+   "checkpoint_path": "项目代码/model_datasets/stage3_text/models/ridge_E1_strict.joblib",
+   "checkpoint_sha256": "96afb4bbe17a4248fd5f44c501bf4597813b391d29823e88508a3095fab934cc",
+   "artifact_paths": [
+    "项目代码/model_datasets/stage3_text/models/ridge_E1_strict.joblib",
+    "项目代码/model_datasets/stage3_text/reports/experiments_summary.json"
+   ],
+   "artifact_sha256": {
+    "项目代码/model_datasets/stage3_text/models/ridge_E1_strict.joblib": "96afb4bbe17a4248fd5f44c501bf4597813b391d29823e88508a3095fab934cc",
+    "项目代码/model_datasets/stage3_text/reports/experiments_summary.json": "82d3b433a775981fc65de1fd74402d5f48f640767897d2fad62c47c2ae1e4203"
+   },
+   "config_path": "项目代码/model_datasets/stage3_text/reports/experiments_summary.json",
+   "config_sha256": null,
+   "mapping_paths": [],
+   "mapping_sha256": {},
+   "training_data_version": {
+    "split": "阶段一口碑 split（by book）"
+   },
+   "feature_version": {
+    "name": "22 维结构化（OOF）",
+    "scaler": "MISSING",
+    "target_encoder": "MISSING"
+   },
+   "id_mapping_version": {
+    "note": "书级模型，无用户映射"
+   },
+   "dependency_versions": {
+    "trained_on": {
+     "python": "3.11.3",
+     "numpy": "2.2.6",
+     "pandas": "2.2.2",
+     "scikit-learn": "1.7.0",
+     "torch": "2.11.0+cu126"
+    }
+   },
+   "device_requirement": "cpu",
+   "input_schema": "book_quality_input.v1",
+   "output_schema": "book_quality_output.v1",
+   "metrics_path": [
+    "项目代码/model_datasets/stage3_text/reports/experiments_summary.json"
+   ],
+   "training_status": "trained",
+   "evaluation_status": "evaluated",
+   "inference_status": "implemented_unusable",
+   "offline_usable": false,
+   "online_usable": false,
+   "model_status": "experimental",
+   "blocking_reasons": [
+    "scaler_missing",
+    "target_encoder_missing"
+   ],
+   "known_limitations": [
+    "scaler 未保存 → 不可推理",
+    "MAE 0.4828（Test）"
+   ],
+   "eval_protocol": "stage1_book_split_test",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/book_quality__ridge_e1_strict/v1.0.0-stage3.json",
+   "source_evidence": [
+    "P4-0 §5",
+    "experiments_summary.json"
+   ]
+  },
+  {
+   "model_id": "book_quality.mlp_e1_strict",
+   "model_name": "E1 MLP（阶段三）",
+   "aliases": [],
+   "model_family": "MLP",
+   "stage": "stage3_text",
+   "algorithm": "MLP",
+   "task_type": "book_quality_regression",
+   "artifact_type": "model_checkpoint",
+   "version": "v1.0.0-stage3",
+   "artifact_status": "incomplete",
+   "checkpoint_path": "项目代码/model_datasets/stage3_text/models/mlp_E1_strict.pt",
+   "checkpoint_sha256": "3ae9c6a327e740e0ff48a5f8dfaa4b6540eebd49e9f71e34697b718b33653de9",
+   "artifact_paths": [
+    "项目代码/model_datasets/stage3_text/models/mlp_E1_strict.pt",
+    "项目代码/model_datasets/stage3_text/models/mlp_E1_train_log.json",
+    "项目代码/model_datasets/stage3_text/reports/experiments_summary.json"
+   ],
+   "artifact_sha256": {
+    "项目代码/model_datasets/stage3_text/models/mlp_E1_strict.pt": "3ae9c6a327e740e0ff48a5f8dfaa4b6540eebd49e9f71e34697b718b33653de9",
+    "项目代码/model_datasets/stage3_text/models/mlp_E1_train_log.json": "e2c2cc97f8289abf1d644b8c08fdef2f16d9dd7ffa0934db29ad548cb37b303a",
+    "项目代码/model_datasets/stage3_text/reports/experiments_summary.json": "82d3b433a775981fc65de1fd74402d5f48f640767897d2fad62c47c2ae1e4203"
+   },
+   "config_path": "项目代码/model_datasets/stage3_text/reports/experiments_summary.json",
+   "config_sha256": null,
+   "mapping_paths": [],
+   "mapping_sha256": {},
+   "training_data_version": {
+    "split": "阶段一口碑 split（by book）"
+   },
+   "feature_version": {
+    "name": "22 维结构化（OOF）",
+    "scaler": "MISSING",
+    "target_encoder": "MISSING"
+   },
+   "id_mapping_version": {
+    "note": "书级模型，无用户映射"
+   },
+   "dependency_versions": {
+    "trained_on": {
+     "python": "3.11.3",
+     "numpy": "2.2.6",
+     "pandas": "2.2.2",
+     "scikit-learn": "1.7.0",
+     "torch": "2.11.0+cu126"
+    }
+   },
+   "device_requirement": "cpu",
+   "input_schema": "book_quality_input.v1",
+   "output_schema": "book_quality_output.v1",
+   "metrics_path": [
+    "项目代码/model_datasets/stage3_text/reports/experiments_summary.json"
+   ],
+   "training_status": "trained",
+   "evaluation_status": "evaluated",
+   "inference_status": "implemented_unusable",
+   "offline_usable": false,
+   "online_usable": false,
+   "model_status": "experimental",
+   "blocking_reasons": [
+    "scaler_missing",
+    "target_encoder_missing"
+   ],
+   "known_limitations": [
+    "scaler 未保存 → 不可推理",
+    "MAE 0.4794（Test）"
+   ],
+   "eval_protocol": "stage1_book_split_test",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/book_quality__mlp_e1_strict/v1.0.0-stage3.json",
+   "source_evidence": [
+    "P4-0 §5",
+    "experiments_summary.json"
+   ]
+  },
+  {
+   "model_id": "book_quality.ridge_e2_tfidf",
+   "model_name": "E2 Ridge+TF-IDF（阶段三最佳）",
+   "aliases": [],
+   "model_family": "Ridge",
+   "stage": "stage3_text",
+   "algorithm": "Ridge",
+   "task_type": "book_quality_regression",
+   "artifact_type": "model_checkpoint",
+   "version": "v1.0.0-stage3",
+   "artifact_status": "incomplete",
+   "checkpoint_path": null,
+   "checkpoint_sha256": null,
+   "artifact_paths": [
+    "项目代码/model_datasets/stage3_text/tfidf_features/tfidf_config.json",
+    "项目代码/model_datasets/stage3_text/tfidf_features/tfidf_vectorizer.joblib",
+    "项目代码/model_datasets/stage3_text/reports/experiments_summary.json",
+    "项目代码/model_datasets/stage3_text/predictions/E2_ridge_tfidf.csv"
+   ],
+   "artifact_sha256": {
+    "项目代码/model_datasets/stage3_text/tfidf_features/tfidf_config.json": "99a7af6e9bf4c3d659e48555411ff2fe948f2398f3b9345108319e16974edd3f",
+    "项目代码/model_datasets/stage3_text/tfidf_features/tfidf_vectorizer.joblib": "bc9a9f9f92beb010457f02551daf72ccdc0e742c17166b4d3723c01d8fa539a6",
+    "项目代码/model_datasets/stage3_text/reports/experiments_summary.json": "82d3b433a775981fc65de1fd74402d5f48f640767897d2fad62c47c2ae1e4203",
+    "项目代码/model_datasets/stage3_text/predictions/E2_ridge_tfidf.csv": "09cbb19671f41bb0f9339744ed310d4edb6094d671038843139993b298d17928"
+   },
+   "config_path": "项目代码/model_datasets/stage3_text/tfidf_features/tfidf_config.json",
+   "config_sha256": null,
+   "mapping_paths": [],
+   "mapping_sha256": {},
+   "training_data_version": {
+    "split": "阶段一口碑 split（by book）"
+   },
+   "feature_version": {
+    "name": "22 维 + TF-IDF(uni+bi,min_df=5,vocab=12359)",
+    "tfidf_vectorizer": {
+     "path": "项目代码/model_datasets/stage3_text/tfidf_features/tfidf_vectorizer.joblib",
+     "sha256": "bc9a9f9f92beb010457f02551daf72ccdc0e742c17166b4d3723c01d8fa539a6"
+    },
+    "scaler": "MISSING",
+    "target_encoder": "MISSING"
+   },
+   "id_mapping_version": {
+    "note": "书级模型，无用户映射"
+   },
+   "dependency_versions": {
+    "trained_on": {
+     "python": "3.11.3",
+     "numpy": "2.2.6",
+     "pandas": "2.2.2",
+     "scikit-learn": "1.7.0",
+     "torch": "2.11.0+cu126"
+    }
+   },
+   "device_requirement": "cpu",
+   "input_schema": "book_quality_input.v1",
+   "output_schema": "book_quality_output.v1",
+   "metrics_path": [
+    "项目代码/model_datasets/stage3_text/reports/experiments_summary.json"
+   ],
+   "training_status": "trained",
+   "evaluation_status": "evaluated",
+   "inference_status": "not_implemented",
+   "offline_usable": false,
+   "online_usable": false,
+   "model_status": "unavailable",
+   "blocking_reasons": [
+    "weights_missing",
+    "scaler_missing",
+    "target_encoder_missing"
+   ],
+   "known_limitations": [
+    "**主产物（模型权重）未保存**，仅有预测 CSV；不可推理",
+    "MAE 0.4755 / RMSE 0.6237 / R² 0.2159（Test，阶段三最佳）",
+    "若需可服务模型须另立训练任务，P4-1 禁止重训"
+   ],
+   "eval_protocol": "stage1_book_split_test",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/book_quality__ridge_e2_tfidf/v1.0.0-stage3.json",
+   "source_evidence": [
+    "P4-0 §5（明确记录权重未保存）",
+    "experiments_summary.json"
+   ]
+  },
+  {
+   "model_id": "book_quality.mlp_e2m_tfidf_svd",
+   "model_name": "E2m MLP TF-IDF+SVD128（阶段三附加）",
+   "aliases": [],
+   "model_family": "MLP",
+   "stage": "stage3_text",
+   "algorithm": "MLP",
+   "task_type": "book_quality_regression",
+   "artifact_type": "model_checkpoint",
+   "version": "v1.0.0-stage3",
+   "artifact_status": "incomplete",
+   "checkpoint_path": "项目代码/model_datasets/stage3_text/models/mlp_E2m_tfidf_svd.pt",
+   "checkpoint_sha256": "eb7b0f10064884851dbcfbfcc90340e00da8a52b567a0e72da84a04c58c3c964",
+   "artifact_paths": [
+    "项目代码/model_datasets/stage3_text/models/mlp_E2m_tfidf_svd.pt",
+    "项目代码/model_datasets/stage3_text/reports/experiments_summary.json"
+   ],
+   "artifact_sha256": {
+    "项目代码/model_datasets/stage3_text/models/mlp_E2m_tfidf_svd.pt": "eb7b0f10064884851dbcfbfcc90340e00da8a52b567a0e72da84a04c58c3c964",
+    "项目代码/model_datasets/stage3_text/reports/experiments_summary.json": "82d3b433a775981fc65de1fd74402d5f48f640767897d2fad62c47c2ae1e4203"
+   },
+   "config_path": "项目代码/model_datasets/stage3_text/reports/experiments_summary.json",
+   "config_sha256": null,
+   "mapping_paths": [],
+   "mapping_sha256": {},
+   "training_data_version": {
+    "split": "阶段一口碑 split（by book）"
+   },
+   "feature_version": {
+    "name": "22 维 + TF-IDF-SVD128",
+    "scaler": "MISSING",
+    "svd_transformer": "MISSING",
+    "target_encoder": "MISSING",
+    "tfidf_vectorizer": {
+     "path": "项目代码/model_datasets/stage3_text/tfidf_features/tfidf_vectorizer.joblib",
+     "sha256": "bc9a9f9f92beb010457f02551daf72ccdc0e742c17166b4d3723c01d8fa539a6"
+    }
+   },
+   "id_mapping_version": {
+    "note": "书级模型，无用户映射"
+   },
+   "dependency_versions": {
+    "trained_on": {
+     "python": "3.11.3",
+     "numpy": "2.2.6",
+     "pandas": "2.2.2",
+     "scikit-learn": "1.7.0",
+     "torch": "2.11.0+cu126"
+    }
+   },
+   "device_requirement": "cpu",
+   "input_schema": "book_quality_input.v1",
+   "output_schema": "book_quality_output.v1",
+   "metrics_path": [
+    "项目代码/model_datasets/stage3_text/reports/experiments_summary.json"
+   ],
+   "training_status": "trained",
+   "evaluation_status": "evaluated",
+   "inference_status": "implemented_unusable",
+   "offline_usable": false,
+   "online_usable": false,
+   "model_status": "experimental",
+   "blocking_reasons": [
+    "scaler_missing",
+    "svd_missing",
+    "target_encoder_missing"
+   ],
+   "known_limitations": [
+    "SVD/scaler/目标编码未保存 → 不可推理",
+    "MAE 0.4833（Test）"
+   ],
+   "eval_protocol": "stage1_book_split_test",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/book_quality__mlp_e2m_tfidf_svd/v1.0.0-stage3.json",
+   "source_evidence": [
+    "P4-0 §5",
+    "experiments_summary.json"
+   ]
+  },
+  {
+   "model_id": "rating.bias",
+   "model_name": "Bias Model（阶段四评分预测 λ=5）",
+   "aliases": [
+    "pred.bias_v1（任务书建议 ID）"
+   ],
+   "model_family": "Bias",
+   "stage": "stage4_ncf",
+   "algorithm": "Bias",
+   "task_type": "rating_prediction",
+   "artifact_type": "model_checkpoint",
+   "version": "v1.0.0-stage4",
+   "artifact_status": "incomplete",
+   "checkpoint_path": null,
+   "checkpoint_sha256": null,
+   "artifact_paths": [
+    "项目代码/model_datasets/stage4_ncf/models/baseline_parameters.json",
+    "项目代码/model_datasets/stage4_ncf/reports/metrics_summary.json"
+   ],
+   "artifact_sha256": {
+    "项目代码/model_datasets/stage4_ncf/models/baseline_parameters.json": "04ea62021e79d37b9439a33b8d9f1aae71394e84b3257ca115a39d816eba9b92",
+    "项目代码/model_datasets/stage4_ncf/reports/metrics_summary.json": "d94208ea414ba0900515506fc56f06864c9ec1945588866049517f0391ef0b94"
+   },
+   "config_path": "项目代码/model_datasets/stage4_ncf/models/baseline_parameters.json",
+   "config_sha256": null,
+   "mapping_paths": [
+    "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+    "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json"
+   ],
+   "mapping_sha256": {
+    "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8",
+    "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+   },
+   "training_data_version": {
+    "interactions_train": {
+     "path": "项目代码/model_datasets/stage4_ncf/data/interactions_train.csv",
+     "sha256": "9060572bdd3a425d0f87069b7050b03ad492687e50692da8ef1bc422f12bd00d"
+    }
+   },
+   "feature_version": {
+    "name": "global_mean + user_bias + item_bias（λ=5）",
+    "bias_arrays": "MISSING（user/item 偏置数组未保存）"
+   },
+   "id_mapping_version": {
+    "user_id_map": {
+     "path": "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+     "sha256": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8"
+    },
+    "book_id_map": {
+     "path": "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json",
+     "sha256": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+    }
+   },
+   "dependency_versions": {
+    "trained_on": {
+     "python": "3.11.3",
+     "torch": "2.11.0+cu126",
+     "numpy": "2.2.6"
+    }
+   },
+   "device_requirement": "cpu",
+   "input_schema": "rating_input.v1",
+   "output_schema": "rating_output.v1",
+   "metrics_path": [
+    "项目代码/model_datasets/stage4_ncf/reports/metrics_summary.json"
+   ],
+   "training_status": "trained",
+   "evaluation_status": "evaluated",
+   "inference_status": "not_implemented",
+   "offline_usable": false,
+   "online_usable": false,
+   "model_status": "unavailable",
+   "blocking_reasons": [
+    "bias_arrays_missing"
+   ],
+   "known_limitations": [
+    "**bias 数组未保存**，仅存 global_mean=7.63093667726698 与 bias_lambda=5.0；当前不可还原用户/物品偏置",
+    "阶段四最佳评分预测（Test MAE 1.2703 < NCF 1.3040）；不得宣称 NCF 优于 Bias",
+    "不得从历史 MAE/RMSE 反推参数；若需可服务模型须另立训练任务"
+   ],
+   "eval_protocol": "stage4_leave_one_out_test",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/rating__bias/v1.0.0-stage4.json",
+   "source_evidence": [
+    "P4-0 §5",
+    "baseline_parameters.json",
+    "metrics_summary.json"
+   ]
+  },
+  {
+   "model_id": "rating.ncf_neumf",
+   "model_name": "NCF NeuMF（阶段四评分预测）",
+   "aliases": [
+    "pred.ncf_v1（任务书建议 ID）"
+   ],
+   "model_family": "NeuMF(NCF)",
+   "stage": "stage4_ncf",
+   "algorithm": "NeuMF(NCF)",
+   "task_type": "rating_prediction",
+   "artifact_type": "model_checkpoint",
+   "version": "v1.0.0-stage4",
+   "artifact_status": "complete",
+   "checkpoint_path": "项目代码/model_datasets/stage4_ncf/models/ncf_best.pt",
+   "checkpoint_sha256": "3af4e7ae2d4982b4e2b284e29a6c46c0952e187459d5437d3eb03d68cdecfde4",
+   "artifact_paths": [
+    "项目代码/model_datasets/stage4_ncf/models/ncf_best.pt",
+    "项目代码/model_datasets/stage4_ncf/models/ncf_train_log.json",
+    "项目代码/model_datasets/stage4_ncf/stage4_ncf.py",
+    "项目代码/model_datasets/stage4_ncf/reports/metrics_summary.json"
+   ],
+   "artifact_sha256": {
+    "项目代码/model_datasets/stage4_ncf/models/ncf_best.pt": "3af4e7ae2d4982b4e2b284e29a6c46c0952e187459d5437d3eb03d68cdecfde4",
+    "项目代码/model_datasets/stage4_ncf/models/ncf_train_log.json": "278df4b69ef3fc2b2c5edaaed86ad5cc2bcddc24a5516c40bedb9a4d29d7a3fe",
+    "项目代码/model_datasets/stage4_ncf/stage4_ncf.py": "176e729be889e59ff29b125851311a806b0ea7f19bcedea7fd21de524ae558c3",
+    "项目代码/model_datasets/stage4_ncf/reports/metrics_summary.json": "d94208ea414ba0900515506fc56f06864c9ec1945588866049517f0391ef0b94"
+   },
+   "config_path": "项目代码/model_datasets/stage4_ncf/models/ncf_train_log.json",
+   "config_sha256": null,
+   "mapping_paths": [
+    "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+    "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json"
+   ],
+   "mapping_sha256": {
+    "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8",
+    "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+   },
+   "training_data_version": {
+    "interactions_train": {
+     "path": "项目代码/model_datasets/stage4_ncf/data/interactions_train.csv",
+     "sha256": "9060572bdd3a425d0f87069b7050b03ad492687e50692da8ef1bc422f12bd00d"
+    }
+   },
+   "feature_version": {
+    "name": "GMF+MLP 用户/图书嵌入",
+    "scaler": "none_needed"
+   },
+   "id_mapping_version": {
+    "user_id_map": {
+     "path": "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+     "sha256": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8"
+    },
+    "book_id_map": {
+     "path": "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json",
+     "sha256": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+    }
+   },
+   "dependency_versions": {
+    "trained_on": {
+     "python": "3.11.3",
+     "torch": "2.11.0+cu126",
+     "numpy": "2.2.6"
+    }
+   },
+   "device_requirement": "cpu_or_cuda",
+   "input_schema": "rating_input.v1",
+   "output_schema": "rating_output.v1",
+   "metrics_path": [
+    "项目代码/model_datasets/stage4_ncf/reports/metrics_summary.json"
+   ],
+   "training_status": "trained",
+   "evaluation_status": "evaluated",
+   "inference_status": "smoke_tested",
+   "offline_usable": false,
+   "online_usable": false,
+   "model_status": "registered",
+   "blocking_reasons": [
+    "no_inference_adapter",
+    "worse_than_bias_baseline"
+   ],
+   "known_limitations": [
+    "Test MAE 1.3040 劣于 Bias 1.2703；不得描述为最佳评分模型",
+    "评分预测模型，不参与 Top-K 推荐",
+    "API 容器无 torch；未实现推理接口"
+   ],
+   "eval_protocol": "stage4_leave_one_out_test",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/rating__ncf_neumf/v1.0.0-stage4.json",
+   "source_evidence": [
+    "P4-0 §5",
+    "metrics_summary.json",
+    "P4-1 checkpoint 结构冒烟"
+   ],
+   "p4_1_update_note": "checkpoint CPU 加载成功；无适配器；评分预测模型；劣于 Bias",
+   "p4_1_updated_at": "2026-12-29T07:01:47.609934+00:00"
+  },
+  {
+   "model_id": "strategy.e3_hybrid",
+   "model_name": "E3 混合策略（语义优先 + Popularity 补齐/回退）",
+   "aliases": [],
+   "model_family": "Strategy",
+   "stage": "stage_semantic_p3",
+   "algorithm": "rule_strategy",
+   "task_type": "topk_recommendation",
+   "artifact_type": "strategy",
+   "version": "v1.0.0-p3",
+   "artifact_status": "complete",
+   "checkpoint_path": null,
+   "checkpoint_sha256": null,
+   "artifact_paths": [
+    "项目代码/model_datasets/stage_semantic/p3/results/p3_e3_results.json",
+    "项目代码/model_datasets/stage_semantic/p3/results/p3_e3_per_user_test.csv",
+    "项目代码/model_datasets/stage_semantic/p3/results/p3_metadata.json",
+    "项目代码/model_datasets/stage_semantic/p3/reports/p3_evaluation_report.md"
+   ],
+   "artifact_sha256": {
+    "项目代码/model_datasets/stage_semantic/p3/results/p3_e3_results.json": "b41ea9c9d329d163e248b8006e9f3ed23ae89a7ae6780bed4dac1f55cc94f3e7",
+    "项目代码/model_datasets/stage_semantic/p3/results/p3_e3_per_user_test.csv": "daa3cb896134a5ed94ba31fd19fcba8dc5e48699df14f4e26838ca20e0efb9d5",
+    "项目代码/model_datasets/stage_semantic/p3/results/p3_metadata.json": "2f84d7e8922da0bdf36a7803fcb35f178fb252da09e236755a86fe40fec54df7",
+    "项目代码/model_datasets/stage_semantic/p3/reports/p3_evaluation_report.md": "00ca3700a8a5e9bf98ff5260082708875e4d891f9ac04320bf2bde00e0e9a9ee"
+   },
+   "config_path": "项目代码/model_datasets/stage_semantic/p3/results/p3_metadata.json",
+   "config_sha256": null,
+   "mapping_paths": [
+    "项目代码/model_datasets/stage_semantic/mappings/user_semantic_mapping.csv",
+    "项目代码/model_datasets/stage_semantic/mappings/book_embedding_mapping.csv"
+   ],
+   "mapping_sha256": {
+    "项目代码/model_datasets/stage_semantic/mappings/user_semantic_mapping.csv": "068eabea89a28a62ebd2f6a80d500ac01ec1251f0fb51f047b3a8e945aefbb3a",
+    "项目代码/model_datasets/stage_semantic/mappings/book_embedding_mapping.csv": "fbd65eb427b30c439956195fe2ca917d253fae5d5883365045ab561ccb47ee3c"
+   },
+   "training_data_version": {
+    "note": "规则策略，无训练"
+   },
+   "feature_version": {
+    "name": "semantic_slots + popularity_fill + popularity_fallback"
+   },
+   "id_mapping_version": {
+    "user_semantic_mapping": {
+     "path": "项目代码/model_datasets/stage_semantic/mappings/user_semantic_mapping.csv",
+     "sha256": "068eabea89a28a62ebd2f6a80d500ac01ec1251f0fb51f047b3a8e945aefbb3a"
+    },
+    "book_embedding_mapping": {
+     "path": "项目代码/model_datasets/stage_semantic/mappings/book_embedding_mapping.csv",
+     "sha256": "fbd65eb427b30c439956195fe2ca917d253fae5d5883365045ab561ccb47ee3c"
+    }
+   },
+   "dependency_versions": {
+    "runtime": {
+     "python": "3.11.3",
+     "torch": "2.11.0+cu126",
+     "transformers": "5.8.0",
+     "numpy": "2.2.6",
+     "sentence-transformers": "未安装（直接使用 transformers BertModel）"
+    }
+   },
+   "device_requirement": "cpu（规则）",
+   "input_schema": "recommend_input.v1",
+   "output_schema": "recommend_output.v1",
+   "metrics_path": [
+    "项目代码/model_datasets/stage_semantic/p3/results/p3_e3_results.json"
+   ],
+   "training_status": "planned_not_applicable",
+   "evaluation_status": "evaluated",
+   "inference_status": "not_implemented",
+   "offline_usable": false,
+   "online_usable": false,
+   "model_status": "experimental",
+   "blocking_reasons": [
+    "not_a_model_rule_only"
+   ],
+   "known_limitations": [
+    "策略配置而非模型，不伪装成已训练模型；`strategy.e3_hybrid` 不作为 model_key 参与默认切换",
+    "is_pure_semantic=false、fallback_used=true；e3b 未执行",
+    "Test R@20 0.640911 高于 Popularity 但 N@20/MRR@20 更低"
+   ],
+   "eval_protocol": "p3_e3_100cand_test",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/strategy__e3_hybrid/v1.0.0-p3.json",
+   "source_evidence": [
+    "P3 评估报告",
+    "P4-0 §5"
+   ]
+  }
+ ],
+ "p4_1_status_update_at_utc": "2026-12-29T07:01:47.609934+00:00",
+ "p4_1_status_events": [
+  {
+   "model_id": "rec.popularity",
+   "event_type": "status_change",
+   "from": "registered",
+   "to": "validated",
+   "evidence": "P4-1 冒烟验证",
+   "at_utc": "2026-12-29T07:01:47.609934+00:00"
+  },
+  {
+   "model_id": "rec.lightgcn",
+   "event_type": "status_change",
+   "from": "registered",
+   "to": "validated",
+   "evidence": "P4-1 冒烟验证",
+   "at_utc": "2026-12-29T07:01:47.609934+00:00"
+  },
+  {
+   "model_id": "rec.semantic_p2_top20",
+   "event_type": "status_change",
+   "from": "registered",
+   "to": "validated",
+   "evidence": "P4-1 冒烟验证",
+   "at_utc": "2026-12-29T07:01:47.609934+00:00"
+  }
+ ]
+}

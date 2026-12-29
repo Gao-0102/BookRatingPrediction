@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-12-24T13:42:40",
+  "A_expansion": {
+    "original_books": 2443,
+    "new_books_added": 2597,
+    "total_dedup_books": 5040,
+    "descriptions_ok": 2803,
+    "descriptions_coverage_pct": 55.6
+  },
+  "B_join": {
+    "ol_total_dedup_books": 5040,
+    "with_valid_isbn": 5040,
+    "with_work_key": 5040,
+    "matched_into_bx_books": 737,
+    "matched_with_at_least_1_rating": 735,
+    "matched_with_at_least_5_ratings": 164,
+    "matched_with_at_least_10_ratings": 67,
+    "matched_without_any_bx_rating": 2,
+    "unmatched_into_bx": 4303
+  },
+  "C_quality": {
+    "books_with_description": 2803,
+    "description_coverage_pct": 55.6,
+    "desc_fetch_ok": 2803,
+    "desc_fetch_no_description": 2237,
+    "desc_fetch_http_error": 0,
+    "desc_fetch_not_collected": 0,
+    "avg_desc_length": 643.7,
+    "desc_len_lt_30": 88,
+    "desc_len_lt_100": 292,
+    "duplicate_description_texts": 9,
+    "likely_non_english": 2,
+    "html_markdown_residue": 77
+  },
+  "E_feasibility": {
+    "with_desc_total": 2803,
+    "with_desc_and_bx_ratings": 562,
+    "with_desc_and_ge5_ratings": 145,
+    "with_desc_no_bx_rating_cold_start": 2241
+  }
+}

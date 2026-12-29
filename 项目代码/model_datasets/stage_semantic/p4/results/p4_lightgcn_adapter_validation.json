@@ -1,0 +1,213 @@
+{
+ "schema_version": "p4.lightgcn_adapter_validation.v1",
+ "generated_at_utc": "2026-12-29T06:57:21.593327+00:00",
+ "adapter": {
+  "model_id": "rec.lightgcn",
+  "version": "v1.0.0-stage5",
+  "score_semantics": "graph_final_embedding_inner_product（无界，仅本模型内部可比）",
+  "config": {
+   "dim": 64,
+   "layers": 2,
+   "selected": "emb64_L2_lr1e-3_reg1e-3",
+   "final_retrain_best_epoch": 68
+  }
+ },
+ "asset_load_info": {
+  "n_users_graph": 47020,
+  "n_items_graph": 95591,
+  "n_edges": 213559,
+  "n_users_with_interacted": 68160,
+  "checkpoint_load": {
+   "weights_only": true
+  },
+  "state_dict_keys": [
+   "E0"
+  ],
+  "E0_shape": [
+   142611,
+   64
+  ],
+  "propagation": {
+   "layers": 2,
+   "mean_of": "E0..E2",
+   "E_shape": [
+    142611,
+    64
+   ]
+  },
+  "load_seconds": 5.402
+ },
+ "checks": [
+  {
+   "check": "checkpoint_strict_load",
+   "passed": true,
+   "expected": "torch.load(weights_only=True) 成功；跨版本 Py3.13/torch2.16 → 3.11/2.11 兼容",
+   "actual": {
+    "weights_only": true,
+    "error": null
+   }
+  },
+  {
+   "check": "state_dict_and_shapes",
+   "passed": true,
+   "expected": "state_dict 仅 E0；形状 (47020+95591, 64)=(142611,64)",
+   "actual": {
+    "keys": [
+     "E0"
+    ],
+    "shape": [
+     142611,
+     64
+    ]
+   }
+  },
+  {
+   "check": "graph_rebuild_matches_stage5",
+   "passed": true,
+   "expected": "warm 47,020 × 95,591，正向边 213,559",
+   "actual": {
+    "U": 47020,
+    "I": 95591,
+    "E": 213559
+   }
+  },
+  {
+   "check": "warm_users_top20_generated",
+   "passed": true,
+   "expected": "5/5 warm 用户 Top-20",
+   "actual": [
+    {
+     "bx_user_id": 10146,
+     "returned": 20,
+     "top1_book": "262159",
+     "top1_score": 3.179861,
+     "n_interacted_excluded": 1,
+     "candidates": 95590,
+     "query_seconds": 0.0407
+    },
+    {
+     "bx_user_id": 42694,
+     "returned": 20,
+     "top1_book": "71026",
+     "top1_score": 6.611819,
+     "n_interacted_excluded": 5,
+     "candidates": 95587,
+     "query_seconds": 0.0431
+    },
+    {
+     "bx_user_id": 94174,
+     "returned": 20,
+     "top1_book": "91450",
+     "top1_score": 4.852822,
+     "n_interacted_excluded": 2,
+     "candidates": 95589,
+     "query_seconds": 0.0443
+    },
+    {
+     "bx_user_id": 105829,
+     "returned": 20,
+     "top1_book": "75954",
+     "top1_score": 2.648166,
+     "n_interacted_excluded": 2,
+     "candidates": 95589,
+     "query_seconds": 0.031
+    },
+    {
+     "bx_user_id": 248274,
+     "returned": 20,
+     "top1_book": "264270",
+     "top1_score": 3.076204,
+     "n_interacted_excluded": 19,
+     "candidates": 95581,
+     "query_seconds": 0.0305
+    }
+   ]
+  },
+  {
+   "check": "train_interacted_excluded",
+   "passed": true,
+   "expected": true,
+   "actual": true,
+   "note": "排除训练集全部已交互（任意评分），无命中"
+  },
+  {
+   "check": "scores_finite_and_desc",
+   "passed": true,
+   "expected": true,
+   "actual": true
+  },
+  {
+   "check": "cold_user_explicit_status",
+   "passed": true,
+   "expected": "不在图内用户→UNKNOWN_USER+冷用户说明",
+   "actual": {
+    "status": "UNKNOWN_USER",
+    "error": "bx_user_id 999999999 不在 LightGCN 训练图内（冷用户，按协议回退 Popularity）"
+   }
+  },
+  {
+   "check": "request_exclusion_effective",
+   "passed": true,
+   "expected": "请求排除的两本不在结果中（候选池大，正常补足 20 条）",
+   "actual": {
+    "returned": 20
+   }
+  }
+ ],
+ "per_user": [
+  {
+   "bx_user_id": 10146,
+   "returned": 20,
+   "top1_book": "262159",
+   "top1_score": 3.179861,
+   "n_interacted_excluded": 1,
+   "candidates": 95590,
+   "query_seconds": 0.0407
+  },
+  {
+   "bx_user_id": 42694,
+   "returned": 20,
+   "top1_book": "71026",
+   "top1_score": 6.611819,
+   "n_interacted_excluded": 5,
+   "candidates": 95587,
+   "query_seconds": 0.0431
+  },
+  {
+   "bx_user_id": 94174,
+   "returned": 20,
+   "top1_book": "91450",
+   "top1_score": 4.852822,
+   "n_interacted_excluded": 2,
+   "candidates": 95589,
+   "query_seconds": 0.0443
+  },
+  {
+   "bx_user_id": 105829,
+   "returned": 20,
+   "top1_book": "75954",
+   "top1_score": 2.648166,
+   "n_interacted_excluded": 2,
+   "candidates": 95589,
+   "query_seconds": 0.031
+  },
+  {
+   "bx_user_id": 248274,
+   "returned": 20,
+   "top1_book": "264270",
+   "top1_score": 3.076204,
+   "n_interacted_excluded": 19,
+   "candidates": 95581,
+   "query_seconds": 0.0305
+  }
+ ],
+ "runtime": {
+  "total_seconds": 10.743,
+  "peak_rss_mb": 802.1,
+  "rss_delta_mb": 767.8,
+  "device": "cpu（宿主机 Python 3.11.3 / torch 2.11.0+cu126，仅用 CPU）"
+ },
+ "offline_ready": true,
+ "n_passed": 8,
+ "n_failed": 0
+}

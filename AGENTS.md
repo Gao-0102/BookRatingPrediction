@@ -90,16 +90,35 @@ curl http://127.0.0.1:18000/api/summary     # 后端 FastAPI（/docs 有接口�
 7. **HDFS 两个 /lab**：容器 Linux 的 `/lab`（挂载的 bigdata-lab，只读）≠ HDFS 的 `/lab`（分布式文件系统）。put 命令从前者读、往后者写。
 8. **改动后端 api.py 后**：`docker restart bdprac-20261206-api-1` 即生效（代码是挂载的）；改前端需要宿主机 `npm run build` 后重建 frontend 容器。
 
-## 7. 当前状态与待办（2026-12-22）
+## 7. 当前状态与待办（2026-12-29）
 
-- ✅ 阶段 1~7 全部完成（需求/采集/存储/批处理/Kafka/实时/建模）
-- ✅ 阶段 8 主体完成：FastAPI 约 15 接口 + Vue3 八页面 + 推荐导出链路（当前 method=popularity 基线）
-- 🔜 阶段 9 集成测试与部署：链路联调、异常处理、部署演示
-- 🔜 阶段 10 文档与答辩：项目报告、操作说明
-- 💬 讨论中未定案的模型升级方向：爬虫扩展（按建模书目 ISBN 定点抓简介/封面/获奖）→ sentence-transformers 编码书向量 → 内容双塔 DSSM / DeepFM；备选开源框架 RecBole（多模型统一对比）。**架构已解耦：换模型只需重跑 `export_recommendations.py` 刷新 t_recommendation，接口与前端零改动。**
+- ✅ 阶段 1~8 全部完成（需求/采集/存储/批处理/Kafka/实时/建模/FastAPI+Vue3）
+- ✅ **语义推荐子系统 P1~P4-5 已完成（见 §9）**：MiniLM 书向量 → 用户画像 → 评估 → 模型登记/接入/动态推荐闭环；当前停在 **P4-5 交付待人工验收**（任务书纪律：验收通过才进 P4-6，不得自行推进）
+- 🔜 待办：P4-5 人工验收 → P4-6（认证/部署集成）；阶段 9 集成测试与部署；阶段 10 文档与答辩
+- 💬 评估结论（2026-12-29）：动态语义离线 Hit@20=0.147 低于热门基线 0.300（BX 热门效应强），后续方向是语义分 + 热门先验融合，而非替换
 
 ## 8. 文档与代码同步约定
 
 - 每完成一个阶段：更新 `docs/阶段N_*.md`（含验证命令和结果）+ `README.md` 进度表状态，git commit 并 push 到 `github.com/Gao-0102/BookRatingPrediction`（main 分支）。
 - 数字口径以 MySQL 表和脚本代码为准，文档引用时保持与 §5 一致。
 - 给老师看的正式文档放 `第一阶段_需求分析与设计/` 或 `docs/`；内部讲稿放 `汇报与演示材料/`，不入库。
+
+## 9. 语义推荐子系统（`项目代码/model_datasets/stage_semantic`，接手必读）
+
+**纪律（比代码更重要）**：分阶段推进，每阶段任务书 → 实施 → 测试 → 交付报告 → **停止等人工验收**，验收通过才进下一阶段；任何改动不得破坏历史资产（P1–P3 哈希、P4-3 批次、旧 12 表快照有基线，改动后必须复验）。
+
+| 阶段 | 内容 | 验收报告 |
+|---|---|---|
+| P1 | MiniLM 编码 36,044 本书 → `embeddings/book_embeddings.npy`(384 维) | `stage_semantic/reports/p1_encoding_report.md` |
+| P2 | 用户语义画像（读过的书向量加权均值）→ 全员 Top-20 | `stage_semantic/reports/p2_validation_report.md` |
+| P3 | 语义推荐离线评估（E1/E2/E3，对比 popular/随机） | `stage_semantic/p3_*.md`（评估计划/指标定义/修订报告） |
+| P4-0 | P4 总体设计（10 张新表、10 条 API、P4-1~P4-7 路线） | `p4/p4_0/reports/` |
+| P4-1 | 模型资产登记 `t_model_registry`（19 条，含 adapters） | `p4/registry/` |
+| P4-2 | 10 张新表建表 + 登记初始化 | `p4/p4_2/` |
+| P4-3 | Popularity 批次 940,400 条 + Semantic Static 706,120 条入库 | `p4/p4_3/` |
+| P4-4 | FastAPI 只读推荐接口 5 个（26 项测试） | `p4/p4_4/` |
+| P4-5 | 行为驱动动态推荐闭环（POST /api/events → 兴趣聚合 → Outbox → 宿主机 Worker → 新批次 → API 可查，43/43 测试） | `p4/p4_5/reports/` |
+
+- **关键事实**：动态模型 `rec.semantic_dynamic` 状态 evaluated/registered（离线 Hit@20=0.147 未过热门基线 0.300，不声称优于基线）；search 事件经书名/作者 LOCATE 匹配映射为图书兴趣（不在容器装 MiniLM）；Worker 在宿主机跑 `python p4/p4_5/recommendation_worker.py --loop`（仅 numpy）；MySQL 新增 10 张 `t_*` 表；测试用户 888801–888805/p45_test_platform 为隔离数据。
+- **需求/设计/评估三份正式文档**在 `docs/图书个性化推荐*.md`（V1.1）。
+- `p4/p4_5/test_p4_5.py` 一键回归（43 项，含 P4-4 回归与历史哈希校验）；MySQL 库 `practicum`，凭据 `bigdata-lab/.env`。

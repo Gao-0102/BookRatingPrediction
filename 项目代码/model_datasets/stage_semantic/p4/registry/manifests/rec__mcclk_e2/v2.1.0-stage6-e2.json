@@ -1,0 +1,103 @@
+{
+ "schema_version": "p4.manifest.v1",
+ "model_id": "rec.mcclk_e2",
+ "model_name": "MCCLK v2.1 E2（BPR 全视图）",
+ "aliases": [],
+ "algorithm": "MCCLK",
+ "stage": "stage6_mcclk",
+ "version": "v2.1.0-stage6-e2",
+ "artifact_type": "model_checkpoint",
+ "created_at": "2026-12-29T06:48:41.485929+00:00",
+ "training_data_version": {
+  "train_positive": {
+   "path": "项目代码/model_datasets/stage5_lightgcn/data/train_positive.csv",
+   "sha256": "eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176"
+  },
+  "kNN_view": "top-10,000 item-item（覆盖训练边 48.74%）",
+  "KG_view": "作者关系（E5 无 KG）"
+ },
+ "feature_version": {
+  "name": "multi_view_v2_1",
+  "scaler": "none_needed"
+ },
+ "id_mapping_version": {
+  "user_id_map": {
+   "path": "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+   "sha256": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8"
+  },
+  "book_id_map": {
+   "path": "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json",
+   "sha256": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+  },
+  "local_index_rule": "graph_builder.build_graph.v1"
+ },
+ "dependency_version": {
+  "trained_on": {
+   "python": "3.11.3",
+   "torch": "2.11.0+cu126",
+   "numpy": "2.2.6",
+   "cuda": "12.6"
+  }
+ },
+ "device_requirement": "cuda_6gb（训练/评估均 CUDA 验证；CPU 推理未验证，E5 已做 CPU 加载冒烟，见 checks）",
+ "eval_protocol": "stage6_100cand_test_seed4242_v2_1",
+ "artifacts": [
+  {
+   "role": "checkpoint_best",
+   "path": "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E2_MCCLK_BPR/grid/lr0.001_reg0.001/best_checkpoint.pt",
+   "size_bytes": 49546608,
+   "sha256": "7b74d1b613e7117fb6b4a4c9a21c428bd1a3aa1fea835fb86e61c5421006223f",
+   "exists": true
+  },
+  {
+   "role": "config_used",
+   "path": "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E2_MCCLK_BPR/grid/lr0.001_reg0.001/config_used.json",
+   "size_bytes": 1229,
+   "sha256": "b4b71982cf887576562752f5727c4d94bba3de222d28b12b033182b88ee5076d",
+   "exists": true
+  },
+  {
+   "role": "environment",
+   "path": "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E2_MCCLK_BPR/grid/lr0.001_reg0.001/environment.json",
+   "size_bytes": 3115,
+   "sha256": "fc10817408dd821cfc0fde8aeb559d31ce25626c951ade2e2169ddeef5dad974",
+   "exists": true
+  },
+  {
+   "role": "summary",
+   "path": "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E2_MCCLK_BPR/grid/lr0.001_reg0.001/summary.json",
+   "size_bytes": 6287,
+   "sha256": "94cf5e438d33453a434182e609d8aaaa8052af03b3e2536679bf1134fad7c181",
+   "exists": true
+  },
+  {
+   "role": "model_code",
+   "path": "项目代码/model_datasets/stage6_mcclk/pretrain_review_v2/mcclk_model_v2_1.py",
+   "size_bytes": 16009,
+   "sha256": "adc6585f1e5961f59acc759d72e8adbb68820c07dbc845adb267b6934eb189fc",
+   "exists": true
+  },
+  {
+   "role": "metrics",
+   "path": "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/E2_MCCLK_BPR.json",
+   "size_bytes": 5387,
+   "sha256": "412c69c3b11bd4c776fd7898ffc5f87d751fcbf8e249394fab1f7619e64a0cbd",
+   "exists": true
+  }
+ ],
+ "checkpoint_path": "项目代码/model_datasets/stage6_mcclk/training_v2_1/runs/formal/E2_MCCLK_BPR/grid/lr0.001_reg0.001/best_checkpoint.pt",
+ "checkpoint_sha256": "7b74d1b613e7117fb6b4a4c9a21c428bd1a3aa1fea835fb86e61c5421006223f",
+ "artifact_status": "complete",
+ "status_at_registration": "registered",
+ "known_limitations": [
+  "E2 达 80 epoch 上限（训练预算截断须在评估中注明）",
+  "仅 CUDA 验证；CPU 推理未验证（除 E5 加载冒烟外）",
+  "无适配器；不进入首批候选",
+  "四组均未超过 LightGCN/Popularity"
+ ],
+ "source_evidence": [
+  "P4-0 p4_model_registry_design.md §5",
+  "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/checkpoint_manifest.json",
+  "P4-1 存在性核查"
+ ]
+}

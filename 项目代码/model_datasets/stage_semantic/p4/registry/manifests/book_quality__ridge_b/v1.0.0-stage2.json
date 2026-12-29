@@ -1,0 +1,70 @@
+{
+ "schema_version": "p4.manifest.v1",
+ "model_id": "book_quality.ridge_b",
+ "model_name": "Ridge 方案 B（阶段二口碑）",
+ "aliases": [
+  "pred.book_quality_v1（任务书建议 ID，指向 book_quality.* 家族）"
+ ],
+ "algorithm": "Ridge",
+ "stage": "stage2",
+ "version": "v1.0.0-stage2",
+ "artifact_type": "model_checkpoint",
+ "created_at": "2026-12-29T06:48:41.485929+00:00",
+ "training_data_version": {
+  "split": "阶段一口碑 split（by book）"
+ },
+ "feature_version": {
+  "name": "22 维结构化（OOF 目标编码）",
+  "scaler": "MISSING（StandardScaler 未保存）",
+  "target_encoder": "MISSING（OOF 编码中间产物未保存）"
+ },
+ "id_mapping_version": {
+  "note": "书级模型，无用户映射"
+ },
+ "dependency_version": {
+  "trained_on": {
+   "python": "3.11.3",
+   "numpy": "2.2.6",
+   "pandas": "2.2.2",
+   "scikit-learn": "1.7.0",
+   "torch": "2.11.0+cu126"
+  }
+ },
+ "device_requirement": "cpu",
+ "eval_protocol": "stage1_book_split_test",
+ "artifacts": [
+  {
+   "role": "weights",
+   "path": "项目代码/model_experiments/rating_prediction/ridge/model_schemeB.joblib",
+   "size_bytes": 730,
+   "sha256": "a77fb70843a3720d52f380221cc8f41f1f7c54ac98a4594f07fb403d63b4c6db",
+   "exists": true
+  },
+  {
+   "role": "config",
+   "path": "项目代码/model_experiments/rating_prediction/ridge/config.json",
+   "size_bytes": 4118,
+   "sha256": "437a9095fde412b9cb08381a7810a4133f910ab2cb0c0ef88da0414532c7489f",
+   "exists": true
+  },
+  {
+   "role": "metrics",
+   "path": "项目代码/model_experiments/rating_prediction/ridge/metrics.json",
+   "size_bytes": 682,
+   "sha256": "4bb935a4a778725a6ce852b4421ffd1473c6d53cc189f2c3540dea881b6ab44f",
+   "exists": true
+  }
+ ],
+ "checkpoint_path": "项目代码/model_experiments/rating_prediction/ridge/model_schemeB.joblib",
+ "checkpoint_sha256": "a77fb70843a3720d52f380221cc8f41f1f7c54ac98a4594f07fb403d63b4c6db",
+ "artifact_status": "incomplete",
+ "status_at_registration": "experimental",
+ "known_limitations": [
+  "特征 scaler/目标编码未保存，无法对新输入复现特征 → 不可推理",
+  "MAE 0.4826（Test）"
+ ],
+ "source_evidence": [
+  "P4-0 p4_model_registry_design.md §5",
+  "ridge/metrics.json"
+ ]
+}

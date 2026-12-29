@@ -1,0 +1,6 @@
+{
+  "sentence_transformers": "未安装",
+  "local_model_cache": [],
+  "verdict": "不可用",
+  "blocker": "宿主机未安装 sentence-transformers，且无本地预下载模型缓存。按任务书约束未擅自安装。E3/E4 保留接口：encode_descriptions(texts) -> np.ndarray，接入点已留出。旧 BERT 向量（zhengda）与新 SBERT 向量不同语义空间，未混合。"
+}

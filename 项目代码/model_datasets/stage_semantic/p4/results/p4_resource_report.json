@@ -1,0 +1,62 @@
+{
+ "schema_version": "p4.resource_report.v1",
+ "generated_at_utc": "2026-12-29T07:00:52.077231+00:00",
+ "local_offline_env": {
+  "python": "3.11.3",
+  "python_path": "C:/Users/高静雯/AppData/Local/Programs/Python/Python311/python.exe",
+  "torch": "2.11.0+cu126",
+  "cuda_available": true,
+  "cuda_version": "12.6",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "gpu_total_mem_gb": 6.44,
+  "gpu_mem_free_gb": 5.32,
+  "numpy": "2.2.6",
+  "pandas": "2.2.2",
+  "scipy": "1.15.3",
+  "transformers": "5.8.0",
+  "sentence_transformers": "未安装",
+  "sklearn": "1.7.0",
+  "system_memory_total_gb": 16.91,
+  "system_memory_available_gb": 0.44,
+  "c_disk_free_gb": 25.81,
+  "c_disk_used_pct": 94.0
+ },
+ "api_container_env": {
+  "python": "3.10.22",
+  "torch": "无",
+  "numpy": "无",
+  "pandas": "无",
+  "transformers": "无",
+  "memory_limit": "512 MiB / 0.5 CPU",
+  "source": "P4-0 前置审查实测（compose.yaml/docker/api/Dockerfile），本轮未修改未重启容器",
+  "suitable_for_model_inference": false
+ },
+ "future_worker_env": {
+  "recommendation": "独立离线 worker（宿主机或独立进程），承载 LightGCN/Popularity/语义导入等离线生成；不得放 API 容器",
+  "memory_note": "P4-1 实测：LightGCN 全图传播适配器冒烟峰值 RSS 802 MB；宿主机可用内存常在 0.4–0.8 GB，全量导出需关闭无关程序或分时执行",
+  "disk_note": "C 盘剩余 25.8 GB（已用 94%）；不得清理 Docker 缓存",
+  "device_note": "语义动态适配器/LightGCN 冒烟均只用 CPU；GPU 未使用；MCCLK CPU 前向未验证"
+ },
+ "p4_1_runtime_measurements": {
+  "semantic_static_validation": {
+   "total_seconds": 20.1,
+   "peak_rss_mb": 312.1
+  },
+  "semantic_dynamic_validation": {
+   "query_seconds_per_user_approx": "<0.1s（36,044×384 float32 矩阵乘）"
+  },
+  "lightgcn_adapter_smoke": {
+   "total_seconds": 10.7,
+   "peak_rss_mb": 802.1,
+   "device": "cpu"
+  },
+  "mcclk_checkpoint_loads": {
+   "note": "4 组各 ~48–50 MB 只读加载成功",
+   "device": "cpu"
+  },
+  "popularity_smoke": {
+   "note": "train_positive 213,559 行计数，秒级"
+  }
+ }
+}

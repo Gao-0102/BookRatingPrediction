@@ -1,0 +1,81 @@
+{
+ "schema_version": "p4_3.acceptance.v1",
+ "overall": "passed",
+ "checks": [
+  {
+   "check": "1.two_batches_ready",
+   "passed": true,
+   "detail": "pop=ready, sem=ready"
+  },
+  {
+   "check": "2.popularity_from_train_set",
+   "passed": true,
+   "detail": "sample_user=100002 db_top3=(('38739', Decimal('494.000000'), 1), ('71026', Decimal('359.000000'), 2), ('32512', Decimal('267.000000'), 3)) expect_top3=[('38739', 494), ('71026', 359), ('32512', 267)]"
+  },
+  {
+   "check": "3.semantic_sample_matches_p2",
+   "passed": true,
+   "detail": "checked=600 rows, mismatch=0"
+  },
+  {
+   "check": "4.id_types_correct",
+   "passed": true,
+   "detail": "(('rec.semantic_p2_top20', 'bx_user_id', 'bx_book_id', 706120), ('rec.popularity', 'bx_user_id', 'bx_book_id', 940400))"
+  },
+  {
+   "check": "4b.no_user_id_in_batch_header",
+   "passed": true,
+   "detail": "target_scope=all/user_group 批次头不含具体用户 ID；BX ID 未写入任何 platform 字段"
+  },
+  {
+   "check": "5.popularity_rank_unique_finite",
+   "passed": true,
+   "detail": "bad_users=0 bad_score=0"
+  },
+  {
+   "check": "5.semantic_rank_unique_finite",
+   "passed": true,
+   "detail": "bad_users=0 bad_score=0"
+  },
+  {
+   "check": "6.batch_model_association",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "7.reasons_correct",
+   "passed": true,
+   "detail": "orphan=0; dist=(('rec.semantic_p2_top20', 'semantic_similarity', 706120), ('rec.popularity', 'popular_in_training', 940400))"
+  },
+  {
+   "check": "8.popularity_counts",
+   "passed": true,
+   "detail": "items=940400 batch_item_count=940400 expect=940400 reasons=940400"
+  },
+  {
+   "check": "8b.semantic_counts",
+   "passed": true,
+   "detail": "items=706120 users=35306 batch_item_count=706120"
+  },
+  {
+   "check": "9.db_read_sample_ok",
+   "passed": true,
+   "detail": "已由 2（重算比对）与 3（P2 原文件比对）覆盖"
+  },
+  {
+   "check": "10.rerun_blocked_no_overwrite",
+   "passed": true,
+   "detail": "generate_popularity_batch.py: rc=1 blocked=True; import_semantic_static.py: rc=1 blocked=True; ready_batches=2"
+  },
+  {
+   "check": "11.old_tables_unchanged",
+   "passed": true,
+   "detail": "checked=12 struct_diff=[] row_diff=[]"
+  },
+  {
+   "check": "12.p1p2p3_hashes_unchanged",
+   "passed": true,
+   "detail": "checked=4 diff=[]"
+  }
+ ]
+}

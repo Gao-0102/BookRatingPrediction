@@ -1,0 +1,73 @@
+{
+  "task": "book-level rating_mean regression (BX explicit 1-10 mean)",
+  "seed": 42,
+  "main_threshold": "rating_count>=8",
+  "n_train": 5121,
+  "n_validation": 1097,
+  "n_test": 1099,
+  "dataset_dir": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets",
+  "subjects_note": "覆盖率0.5%，未纳入特征（按任务书要求报告）",
+  "features_A": [
+    "publish_year",
+    "page_count_log1p",
+    "has_description",
+    "description_len_log1p",
+    "src_zhengda_public",
+    "src_openlibrary",
+    "src_none",
+    "lang_chi",
+    "lang_dut",
+    "lang_eng",
+    "lang_fre",
+    "lang_ger",
+    "lang_heb",
+    "lang_ita",
+    "lang_kor",
+    "lang_por",
+    "lang_rus",
+    "lang_spa",
+    "author_freq_log",
+    "publisher_freq_log"
+  ],
+  "features_B": [
+    "publish_year",
+    "page_count_log1p",
+    "has_description",
+    "description_len_log1p",
+    "src_zhengda_public",
+    "src_openlibrary",
+    "src_none",
+    "lang_chi",
+    "lang_dut",
+    "lang_eng",
+    "lang_fre",
+    "lang_ger",
+    "lang_heb",
+    "lang_ita",
+    "lang_kor",
+    "lang_por",
+    "lang_rus",
+    "lang_spa",
+    "author_freq_log",
+    "publisher_freq_log",
+    "author_te_smoothed",
+    "publisher_te_smoothed"
+  ],
+  "env": {
+    "python": "3.13.14",
+    "sklearn": "1.10.0",
+    "torch": "2.16.0+cpu",
+    "os": "Windows-11-10.0.26300-SP0"
+  },
+  "architecture": {
+    "input": "特征维度",
+    "hidden": [
+      128,
+      64
+    ],
+    "dropout": 0.2,
+    "optimizer": "Adam(1e-3)",
+    "batch": 256,
+    "early_stop": "val MSE patience=25"
+  }
+}

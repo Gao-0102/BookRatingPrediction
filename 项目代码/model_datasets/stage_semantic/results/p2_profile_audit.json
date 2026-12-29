@@ -1,0 +1,308 @@
+{
+  "created_at_utc": "2026-12-28T06:37:01.166695+00:00",
+  "inputs": {
+    "p1_embeddings": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\embeddings\\book_embeddings.npy",
+      "sha256": "bfc9fb1138604f1ff922a665c5c60764f06ab7b98164a54417e1252e2fbc0d62"
+    },
+    "p1_mapping": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\mappings\\book_embedding_mapping.csv",
+      "sha256": "fbd65eb427b30c439956195fe2ca917d253fae5d5883365045ab561ccb47ee3c"
+    },
+    "p1_metadata": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\results\\embedding_metadata.json",
+      "sha256": "f0061aab2df3d36083df1abd94398cfeb6f14beb1bec52efa1c6d283989ea7d3"
+    },
+    "p1_manifest": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\results\\file_manifest.json",
+      "sha256": "88f0c7345e41f040eaeffe4cbb2b4056f73012a4f13ac0139e33db1087fad8e7"
+    },
+    "book_id_map": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage4_ncf\\mappings\\book_id_map.json",
+      "sha256": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+    },
+    "user_id_map": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage4_ncf\\mappings\\user_id_map.json",
+      "sha256": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8"
+    },
+    "train_positive": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage5_lightgcn\\data\\train_positive.csv",
+      "sha256": "eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176"
+    },
+    "interactions_train": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage4_ncf\\data\\interactions_train.csv",
+      "sha256": "9060572bdd3a425d0f87069b7050b03ad492687e50692da8ef1bc422f12bd00d"
+    }
+  },
+  "outputs": {
+    "user_embeddings": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\embeddings\\user_semantic_embeddings.npy",
+      "size_bytes": 54230144,
+      "sha256": "48e9d3b74262fa1104397826c4952613fc19df11e2f9654eb13d0abfab0e0d2a",
+      "shape": [
+        35306,
+        384
+      ],
+      "dtype": "float32"
+    },
+    "user_mapping": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\mappings\\user_semantic_mapping.csv",
+      "size_bytes": 3015684,
+      "sha256": "068eabea89a28a62ebd2f6a80d500ac01ec1251f0fb51f047b3a8e945aefbb3a"
+    }
+  },
+  "checks": [
+    {
+      "name": "p1_embedding_sha_matches_p1_manifest",
+      "passed": true,
+      "expected": "bfc9fb1138604f1ff922a665c5c60764f06ab7b98164a54417e1252e2fbc0d62",
+      "actual": "bfc9fb1138604f1ff922a665c5c60764f06ab7b98164a54417e1252e2fbc0d62"
+    },
+    {
+      "name": "p1_mapping_sha_matches_p1_manifest",
+      "passed": true,
+      "expected": "fbd65eb427b30c439956195fe2ca917d253fae5d5883365045ab561ccb47ee3c",
+      "actual": "fbd65eb427b30c439956195fe2ca917d253fae5d5883365045ab561ccb47ee3c"
+    },
+    {
+      "name": "p1_metadata_shape_36044x384",
+      "passed": true,
+      "expected": [
+        36044,
+        384
+      ],
+      "actual": [
+        36044,
+        384
+      ]
+    },
+    {
+      "name": "p1_mapping_header",
+      "passed": true,
+      "expected": [
+        "embedding_index",
+        "bx_book_id",
+        "title_chars",
+        "author_chars",
+        "cleaned_text_chars",
+        "has_title",
+        "has_author",
+        "description_sha256"
+      ],
+      "actual": [
+        "embedding_index",
+        "bx_book_id",
+        "title_chars",
+        "author_chars",
+        "cleaned_text_chars",
+        "has_title",
+        "has_author",
+        "description_sha256"
+      ]
+    },
+    {
+      "name": "p1_semantic_books_36044",
+      "passed": true,
+      "expected": 36044,
+      "actual": 36044
+    },
+    {
+      "name": "p1_embedding_index_contiguous",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "stage4_book_map_149734",
+      "passed": true,
+      "expected": 149734,
+      "actual": 149734
+    },
+    {
+      "name": "stage4_book_index_bijective",
+      "passed": true,
+      "expected": 149734,
+      "actual": 149734
+    },
+    {
+      "name": "stage4_user_map_68160",
+      "passed": true,
+      "expected": 68160,
+      "actual": 68160
+    },
+    {
+      "name": "stage4_user_index_bijective",
+      "passed": true,
+      "expected": 68160,
+      "actual": 68160
+    },
+    {
+      "name": "interactions_train_header",
+      "passed": true,
+      "expected": [
+        "user_index",
+        "book_index",
+        "rating"
+      ],
+      "actual": [
+        "user_index",
+        "book_index",
+        "rating"
+      ]
+    },
+    {
+      "name": "all_train_interactions_365398",
+      "passed": true,
+      "expected": 365398,
+      "actual": 365398
+    },
+    {
+      "name": "all_train_positive_pairs_213559",
+      "passed": true,
+      "expected": 213559,
+      "actual": 213559
+    },
+    {
+      "name": "semantic_train_interactions_224183",
+      "passed": true,
+      "expected": 224183,
+      "actual": 224183
+    },
+    {
+      "name": "train_positive_header",
+      "passed": true,
+      "expected": [
+        "user_index",
+        "book_index",
+        "rating"
+      ],
+      "actual": [
+        "user_index",
+        "book_index",
+        "rating"
+      ]
+    },
+    {
+      "name": "train_positive_rows_213559",
+      "passed": true,
+      "expected": 213559,
+      "actual": 213559
+    },
+    {
+      "name": "train_positive_pairs_equal_interactions_train_ge8",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "train_positive_users_47020",
+      "passed": true,
+      "expected": 47020,
+      "actual": 47020
+    },
+    {
+      "name": "train_positive_books_95591",
+      "passed": true,
+      "expected": 95591,
+      "actual": 95591
+    },
+    {
+      "name": "train_positive_semantic_rows_134664",
+      "passed": true,
+      "expected": 134664,
+      "actual": 134664
+    },
+    {
+      "name": "train_positive_semantic_users_35306",
+      "passed": true,
+      "expected": 35306,
+      "actual": 35306
+    },
+    {
+      "name": "train_positive_semantic_books_28384",
+      "passed": true,
+      "expected": 28384,
+      "actual": 28384
+    },
+    {
+      "name": "no_duplicate_semantic_positive_pairs_per_user",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "profile_users_35306",
+      "passed": true,
+      "expected": 35306,
+      "actual": 35306
+    },
+    {
+      "name": "p1_embedding_array_shape",
+      "passed": true,
+      "expected": [
+        36044,
+        384
+      ],
+      "actual": [
+        36044,
+        384
+      ]
+    },
+    {
+      "name": "p1_embedding_array_dtype",
+      "passed": true,
+      "expected": "float32",
+      "actual": "float32"
+    },
+    {
+      "name": "user_profiles_finite",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "user_profiles_no_zero",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "user_profiles_norm_within_1e-4",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "min": 1.0,
+        "max": 1.00000012,
+        "mean": 1.00000001
+      }
+    },
+    {
+      "name": "mapping_rows_68160",
+      "passed": true,
+      "expected": 68160,
+      "actual": 68160
+    },
+    {
+      "name": "status_has_profile_35306",
+      "passed": true,
+      "expected": 35306,
+      "actual": 35306
+    },
+    {
+      "name": "status_no_semantic_profile_11714",
+      "passed": true,
+      "expected": 11714,
+      "actual": 11714
+    },
+    {
+      "name": "status_no_train_positive_21140",
+      "passed": true,
+      "expected": 21140,
+      "actual": 21140
+    }
+  ],
+  "checks_passed": 33,
+  "checks_failed": 0,
+  "elapsed_sec": 2.655,
+  "max_semantic_books_for_one_user": 2348
+}

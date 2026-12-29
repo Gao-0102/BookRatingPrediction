@@ -1,0 +1,198 @@
+{
+  "generated_at_utc": "2026-12-28T06:29:09.611076+00:00",
+  "root": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic",
+  "excluded": [
+    ".cache/**",
+    "results/file_manifest.json (self)"
+  ],
+  "file_count": 31,
+  "total_size_bytes": 187193308,
+  "files": [
+    {
+      "path": "configs/model_e1_minilm.json",
+      "category": "configs",
+      "size_bytes": 984,
+      "sha256": "225c3da757bca7ee337c4a29d7f634dd537661e70bba895b31d80dae81eea0df"
+    },
+    {
+      "path": "embeddings/book_embeddings.npy",
+      "category": "embeddings",
+      "size_bytes": 55363712,
+      "sha256": "bfc9fb1138604f1ff922a665c5c60764f06ab7b98164a54417e1252e2fbc0d62"
+    },
+    {
+      "path": "embeddings/encoding_corpus.jsonl",
+      "category": "embeddings",
+      "size_bytes": 36854513,
+      "sha256": "8eaff4e44c147a548edc273719ed86dc980d277d7bd53404edfab53ac7fee774"
+    },
+    {
+      "path": "logs/encode_full.log",
+      "category": "logs",
+      "size_bytes": 12966,
+      "sha256": "f13024e71479523001c0453c6d987a707cb9e4c4409e7b8ef945b9eeef975347"
+    },
+    {
+      "path": "logs/smoke_b16.log",
+      "category": "logs",
+      "size_bytes": 437,
+      "sha256": "7785f91ea3a4f355685728ea5751fe54d450a202254f9e802c962d25a87e4106"
+    },
+    {
+      "path": "logs/smoke_b8.log",
+      "category": "logs",
+      "size_bytes": 437,
+      "sha256": "be816cc978b146bb34bce123f1b9ada954fdfbe0d34b8bcbb358ba5f327eceb1"
+    },
+    {
+      "path": "logs/validation.log",
+      "category": "logs",
+      "size_bytes": 34,
+      "sha256": "6a67384a571224f92b94bacd2d199f2293a80ef56aeeae9d1cc4ee533af51269"
+    },
+    {
+      "path": "mappings/book_embedding_mapping.csv",
+      "category": "mappings",
+      "size_bytes": 3286348,
+      "sha256": "fbd65eb427b30c439956195fe2ca917d253fae5d5883365045ab561ccb47ee3c"
+    },
+    {
+      "path": "model/all-MiniLM-L6-v2/1_Pooling/config.json",
+      "category": "model",
+      "size_bytes": 190,
+      "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23"
+    },
+    {
+      "path": "model/all-MiniLM-L6-v2/config.json",
+      "category": "model",
+      "size_bytes": 612,
+      "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41"
+    },
+    {
+      "path": "model/all-MiniLM-L6-v2/model.safetensors",
+      "category": "model",
+      "size_bytes": 90868376,
+      "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+    },
+    {
+      "path": "model/all-MiniLM-L6-v2/modules.json",
+      "category": "model",
+      "size_bytes": 349,
+      "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+    },
+    {
+      "path": "model/all-MiniLM-L6-v2/README.md",
+      "category": "model",
+      "size_bytes": 10502,
+      "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+    },
+    {
+      "path": "model/all-MiniLM-L6-v2/sentence_bert_config.json",
+      "category": "model",
+      "size_bytes": 53,
+      "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7"
+    },
+    {
+      "path": "model/all-MiniLM-L6-v2/special_tokens_map.json",
+      "category": "model",
+      "size_bytes": 112,
+      "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3"
+    },
+    {
+      "path": "model/all-MiniLM-L6-v2/tokenizer.json",
+      "category": "model",
+      "size_bytes": 466247,
+      "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+    },
+    {
+      "path": "model/all-MiniLM-L6-v2/tokenizer_config.json",
+      "category": "model",
+      "size_bytes": 350,
+      "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b"
+    },
+    {
+      "path": "model/all-MiniLM-L6-v2/vocab.txt",
+      "category": "model",
+      "size_bytes": 231508,
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    {
+      "path": "reports/p1_encoding_report.md",
+      "category": "reports",
+      "size_bytes": 19423,
+      "sha256": "722aafeb8a6a47368b10008569f2ad1879762c4355ed0329b3b53bf36553ff1d"
+    },
+    {
+      "path": "results/corpus_alignment_audit.json",
+      "category": "results",
+      "size_bytes": 1124,
+      "sha256": "7467ee7ae07ea612d027fa564012fc76e81a0d4945e6e2e76eaa107106c1d14a"
+    },
+    {
+      "path": "results/coverage_summary.json",
+      "category": "results",
+      "size_bytes": 1027,
+      "sha256": "94fbd644895eae9ef50bb721e137ff5c86f7c5baba2daada6761b8563c70e0a8"
+    },
+    {
+      "path": "results/embedding_metadata.json",
+      "category": "results",
+      "size_bytes": 5279,
+      "sha256": "f0061aab2df3d36083df1abd94398cfeb6f14beb1bec52efa1c6d283989ea7d3"
+    },
+    {
+      "path": "results/model_download_manifest.json",
+      "category": "results",
+      "size_bytes": 2729,
+      "sha256": "2bbcc42011d1c69da4d9338134525821403404dfd841f60e27fa5173b9594e55"
+    },
+    {
+      "path": "results/smoke_test_b16.json",
+      "category": "results",
+      "size_bytes": 4974,
+      "sha256": "cfa2fe0d848bd8dbd082043b33b671abeab727d034d7d0cd540843a7d69a9546"
+    },
+    {
+      "path": "results/smoke_test_b8.json",
+      "category": "results",
+      "size_bytes": 4975,
+      "sha256": "371cf9f20967627684d0a7c548e17b3dfd478bd975270bbe177a3254d2af1521"
+    },
+    {
+      "path": "results/validation_report.json",
+      "category": "results",
+      "size_bytes": 5848,
+      "sha256": "c915a713eae905b238811851b46b824be1993aed75a0c3d325b3258554311b9a"
+    },
+    {
+      "path": "scripts/build_file_manifest.py",
+      "category": "scripts",
+      "size_bytes": 1927,
+      "sha256": "70d35ec194fcd6d4d9060104bcbae827e636ee60dba8701cd2156fe7bce935d6"
+    },
+    {
+      "path": "scripts/download_model.py",
+      "category": "scripts",
+      "size_bytes": 5582,
+      "sha256": "f63990fda79ac66b15719fad19edd5443ffa8548c82d8a6dfefbf2654fa33cd2"
+    },
+    {
+      "path": "scripts/encode_books.py",
+      "category": "scripts",
+      "size_bytes": 21147,
+      "sha256": "0b608f2d6727ef8dfbbcc06b1f8d47e8b4c7aa09455b0b7916c0a00cabc6c7df"
+    },
+    {
+      "path": "scripts/prepare_corpus.py",
+      "category": "scripts",
+      "size_bytes": 7724,
+      "sha256": "524eb5f6eaf37079b0c6c0f50cc0df90a163a97d7651b01f864b88e28c97bab8"
+    },
+    {
+      "path": "scripts/validate_embeddings.py",
+      "category": "scripts",
+      "size_bytes": 13819,
+      "sha256": "3aa2456f963ff9d91f6cde91da5cc37cead803e9073a38817f128b1b00b0f786"
+    }
+  ]
+}

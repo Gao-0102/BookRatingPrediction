@@ -1,0 +1,34 @@
+{
+  "user_counts": {
+    "total_users": 68160,
+    "warm_users_train_positive": 47020,
+    "cold_users_no_train_positive": 21140,
+    "users_with_semantic_profile": 35306,
+    "warm_users_no_semantic_profile": 11714,
+    "all_users_no_semantic_profile": 32854
+  },
+  "coverage_rates": {
+    "semantic_profile_coverage_among_warm_users": 0.750872,
+    "semantic_profile_coverage_among_all_users": 0.517987,
+    "semantic_positive_interaction_coverage": 0.63057,
+    "semantic_positive_book_coverage": 0.296932
+  },
+  "positive_interaction_counts": {
+    "train_positive_interactions": 213559,
+    "semantic_positive_interactions": 134664,
+    "train_positive_unique_books": 95591,
+    "semantic_positive_unique_books": 28384
+  },
+  "profile_book_count_distribution": {
+    "min": 1,
+    "median": 1.0,
+    "mean": 3.8142,
+    "max": 2348
+  },
+  "status_counts": {
+    "has_semantic_profile": 35306,
+    "no_semantic_profile": 11714,
+    "no_train_positive": 21140
+  },
+  "aggregation": "mean of P1 L2-normalized book vectors, then L2 normalization"
+}

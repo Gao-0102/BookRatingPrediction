@@ -1,0 +1,81 @@
+{
+ "schema_version": "p4.manifest.v1",
+ "model_id": "book_quality.ridge_e2_tfidf",
+ "model_name": "E2 Ridge+TF-IDF（阶段三最佳）",
+ "aliases": [],
+ "algorithm": "Ridge",
+ "stage": "stage3_text",
+ "version": "v1.0.0-stage3",
+ "artifact_type": "model_checkpoint",
+ "created_at": "2026-12-29T06:48:41.485929+00:00",
+ "training_data_version": {
+  "split": "阶段一口碑 split（by book）"
+ },
+ "feature_version": {
+  "name": "22 维 + TF-IDF(uni+bi,min_df=5,vocab=12359)",
+  "tfidf_vectorizer": {
+   "path": "项目代码/model_datasets/stage3_text/tfidf_features/tfidf_vectorizer.joblib",
+   "sha256": "bc9a9f9f92beb010457f02551daf72ccdc0e742c17166b4d3723c01d8fa539a6"
+  },
+  "scaler": "MISSING",
+  "target_encoder": "MISSING"
+ },
+ "id_mapping_version": {
+  "note": "书级模型，无用户映射"
+ },
+ "dependency_version": {
+  "trained_on": {
+   "python": "3.11.3",
+   "numpy": "2.2.6",
+   "pandas": "2.2.2",
+   "scikit-learn": "1.7.0",
+   "torch": "2.11.0+cu126"
+  }
+ },
+ "device_requirement": "cpu",
+ "eval_protocol": "stage1_book_split_test",
+ "artifacts": [
+  {
+   "role": "tfidf_config",
+   "path": "项目代码/model_datasets/stage3_text/tfidf_features/tfidf_config.json",
+   "size_bytes": 2133,
+   "sha256": "99a7af6e9bf4c3d659e48555411ff2fe948f2398f3b9345108319e16974edd3f",
+   "exists": true
+  },
+  {
+   "role": "tfidf_vectorizer",
+   "path": "项目代码/model_datasets/stage3_text/tfidf_features/tfidf_vectorizer.joblib",
+   "size_bytes": 472580,
+   "sha256": "bc9a9f9f92beb010457f02551daf72ccdc0e742c17166b4d3723c01d8fa539a6",
+   "exists": true
+  },
+  {
+   "role": "metrics_summary",
+   "path": "项目代码/model_datasets/stage3_text/reports/experiments_summary.json",
+   "size_bytes": 4938,
+   "sha256": "82d3b433a775981fc65de1fd74402d5f48f640767897d2fad62c47c2ae1e4203",
+   "exists": true
+  },
+  {
+   "role": "predictions_only",
+   "path": "项目代码/model_datasets/stage3_text/predictions/E2_ridge_tfidf.csv",
+   "size_bytes": 22464,
+   "sha256": "09cbb19671f41bb0f9339744ed310d4edb6094d671038843139993b298d17928",
+   "exists": true,
+   "note": "仅测试集预测 CSV，非模型权重"
+  }
+ ],
+ "checkpoint_path": null,
+ "checkpoint_sha256": null,
+ "artifact_status": "incomplete",
+ "status_at_registration": "unavailable",
+ "known_limitations": [
+  "**主产物（模型权重）未保存**，仅有预测 CSV；不可推理",
+  "MAE 0.4755 / RMSE 0.6237 / R² 0.2159（Test，阶段三最佳）",
+  "若需可服务模型须另立训练任务，P4-1 禁止重训"
+ ],
+ "source_evidence": [
+  "P4-0 §5（明确记录权重未保存）",
+  "experiments_summary.json"
+ ]
+}

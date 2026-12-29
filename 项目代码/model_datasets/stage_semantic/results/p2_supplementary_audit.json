@@ -1,0 +1,1112 @@
+{
+  "audit": "stage_semantic_p2_supplementary_audit",
+  "created_at_utc": "2026-12-28T06:47:13.567590+00:00",
+  "scope": "read-only supplementary audit of accepted P2 artifacts; no P1/P2 core files modified; no P3 metrics",
+  "audit_script": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\scripts\\p2_supplementary_audit.py",
+  "artifacts_checked": {
+    "p1_embeddings": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\embeddings\\book_embeddings.npy",
+      "sha256": "bfc9fb1138604f1ff922a665c5c60764f06ab7b98164a54417e1252e2fbc0d62"
+    },
+    "p1_book_mapping": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\mappings\\book_embedding_mapping.csv",
+      "sha256": "fbd65eb427b30c439956195fe2ca917d253fae5d5883365045ab561ccb47ee3c"
+    },
+    "user_embeddings": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\embeddings\\user_semantic_embeddings.npy",
+      "sha256": "48e9d3b74262fa1104397826c4952613fc19df11e2f9654eb13d0abfab0e0d2a"
+    },
+    "user_mapping": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\mappings\\user_semantic_mapping.csv",
+      "sha256": "068eabea89a28a62ebd2f6a80d500ac01ec1251f0fb51f047b3a8e945aefbb3a"
+    },
+    "top20_csv": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\predictions\\semantic_recommendations_top20.csv",
+      "sha256": "fd023a5dfab1f4d6f5e6b9521573b32eed70d06eb4f703ce73904d12d25b01bc"
+    },
+    "train_positive": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage5_lightgcn\\data\\train_positive.csv",
+      "sha256": "eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176"
+    },
+    "interactions_train": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage4_ncf\\data\\interactions_train.csv",
+      "sha256": "9060572bdd3a425d0f87069b7050b03ad492687e50692da8ef1bc422f12bd00d"
+    },
+    "validation_csv": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage4_ncf\\data\\validation.csv",
+      "sha256": "13a0c1849cdfdb308f588b3629faa844a753dedf7abc608a6cf22c9650376a49"
+    },
+    "test_csv": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage4_ncf\\data\\test.csv",
+      "sha256": "1aefd2a4d01277a3f873daaf4706cc7b269000f3e578e6cde200db7aa6ac509e"
+    },
+    "cand_validation": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage5_lightgcn\\data\\eval_candidates_validation.pkl",
+      "sha256": "10924cae9124e6cdbe671247dd8de7776d53928ced84b2eee58f990f128e3018"
+    },
+    "cand_test": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage5_lightgcn\\data\\eval_candidates_test.pkl",
+      "sha256": "7fa60511b4fa48ac5446c136b2ffacc5a6cbd975a1b6bf7428962d8a96d7136c"
+    }
+  },
+  "checks_total": 54,
+  "checks_passed": 54,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "name": "p1_manifest_files_unchanged",
+      "passed": true,
+      "expected": 0,
+      "actual": 0,
+      "detail": {
+        "checked": 31,
+        "bad": []
+      }
+    },
+    {
+      "name": "p2_manifest_files_unchanged",
+      "passed": true,
+      "expected": 0,
+      "actual": 0,
+      "detail": {
+        "checked": 23,
+        "bad": []
+      }
+    },
+    {
+      "name": "stage5_candidate_validation_hash_unchanged",
+      "passed": true,
+      "expected": "10924cae9124e6cdbe671247dd8de7776d53928ced84b2eee58f990f128e3018",
+      "actual": "10924cae9124e6cdbe671247dd8de7776d53928ced84b2eee58f990f128e3018"
+    },
+    {
+      "name": "stage5_candidate_test_hash_unchanged",
+      "passed": true,
+      "expected": "7fa60511b4fa48ac5446c136b2ffacc5a6cbd975a1b6bf7428962d8a96d7136c",
+      "actual": "7fa60511b4fa48ac5446c136b2ffacc5a6cbd975a1b6bf7428962d8a96d7136c"
+    },
+    {
+      "name": "p1_mapping_36044_contiguous",
+      "passed": true,
+      "expected": 36044,
+      "actual": 36044
+    },
+    {
+      "name": "stage4_book_map_149734",
+      "passed": true,
+      "expected": 149734,
+      "actual": 149734
+    },
+    {
+      "name": "stage4_user_map_68160",
+      "passed": true,
+      "expected": 68160,
+      "actual": 68160
+    },
+    {
+      "name": "user_mapping_rows_68160",
+      "passed": true,
+      "expected": 68160,
+      "actual": 68160
+    },
+    {
+      "name": "profile_users_35306",
+      "passed": true,
+      "expected": 35306,
+      "actual": 35306
+    },
+    {
+      "name": "p1_embedding_shape_dtype",
+      "passed": true,
+      "expected": [
+        [
+          36044,
+          384
+        ],
+        "float32"
+      ],
+      "actual": [
+        [
+          36044,
+          384
+        ],
+        "float32"
+      ]
+    },
+    {
+      "name": "user_embedding_shape_dtype",
+      "passed": true,
+      "expected": [
+        [
+          35306,
+          384
+        ],
+        "float32"
+      ],
+      "actual": [
+        [
+          35306,
+          384
+        ],
+        "float32"
+      ]
+    },
+    {
+      "name": "book_vectors_l2_normalized",
+      "passed": true,
+      "expected": "<=1e-6",
+      "actual": {
+        "rows": 36044,
+        "norm_min": 0.9999998924,
+        "norm_max": 1.0000001081,
+        "norm_mean": 0.9999999999,
+        "max_abs_dev_from_1": 1.08144e-07,
+        "nonfinite_values": 0,
+        "zero_vectors": 0
+      }
+    },
+    {
+      "name": "user_vectors_l2_normalized",
+      "passed": true,
+      "expected": "<=1e-6",
+      "actual": {
+        "rows": 35306,
+        "norm_min": 0.99999997,
+        "norm_max": 1.0000001096,
+        "norm_mean": 1.0000000137,
+        "max_abs_dev_from_1": 1.09584e-07,
+        "nonfinite_values": 0,
+        "zero_vectors": 0
+      }
+    },
+    {
+      "name": "top20_header",
+      "passed": true,
+      "expected": [
+        "user_index",
+        "bx_user_id",
+        "rank",
+        "bx_book_id",
+        "embedding_index",
+        "cosine_similarity",
+        "in_stage4_book_universe"
+      ],
+      "actual": [
+        "user_index",
+        "bx_user_id",
+        "rank",
+        "bx_book_id",
+        "embedding_index",
+        "cosine_similarity",
+        "in_stage4_book_universe"
+      ]
+    },
+    {
+      "name": "top20_rows_706120",
+      "passed": true,
+      "expected": 706120,
+      "actual": 706120
+    },
+    {
+      "name": "top20_unique_users_35306",
+      "passed": true,
+      "expected": 35306,
+      "actual": 35306
+    },
+    {
+      "name": "top20_all_users_have_20_rows",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "users": 35306,
+        "min_rows": 20,
+        "max_rows": 20
+      }
+    },
+    {
+      "name": "top20_rank_contiguous_per_user",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "top20_scores_finite",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "top20_stage4_flag_consistent",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "cosine_scores_within_1e-6_tolerance",
+      "passed": true,
+      "expected": "excess <= 1e-6 and no score < -1",
+      "actual": {
+        "gt_1": 925,
+        "lt_minus1": 0,
+        "max_excess": 7.152557373046875e-07
+      }
+    },
+    {
+      "name": "cosine_out_of_range_is_float_rounding",
+      "passed": true,
+      "expected": "excess <= 384*eps and f64_max <= vector-norm rounding bound",
+      "actual": {
+        "max_excess": 7.152557373046875e-07,
+        "bound": 4.57763671875e-05,
+        "f64_max": 1.0000001417140596,
+        "f64_max_allowed": 1.000000218728012,
+        "stored_gt_1_rows_f64_le_1": 127,
+        "stored_gt_1_rows_f64_gt_1": 798
+      }
+    },
+    {
+      "name": "top20_stored_order_consistent_with_float64",
+      "passed": true,
+      "expected": "0 adjacent inversions > 1e-6",
+      "actual": {
+        "max_adjacent_increase": 3.633680333292588e-07,
+        "inversions_gt_1e-6": 0
+      }
+    },
+    {
+      "name": "top20_users_equal_profile_users",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "csv_users": 35306,
+        "profile_users": 35306
+      }
+    },
+    {
+      "name": "profile_size_groups_cover_35306",
+      "passed": true,
+      "expected": 35306,
+      "actual": 35306
+    },
+    {
+      "name": "profile_size_groups_rows_706120",
+      "passed": true,
+      "expected": 706120,
+      "actual": 706120
+    },
+    {
+      "name": "interactions_train_header",
+      "passed": true,
+      "expected": [
+        "user_index",
+        "book_index",
+        "rating"
+      ],
+      "actual": [
+        "user_index",
+        "book_index",
+        "rating"
+      ]
+    },
+    {
+      "name": "train_positive_header",
+      "passed": true,
+      "expected": [
+        "user_index",
+        "book_index",
+        "rating"
+      ],
+      "actual": [
+        "user_index",
+        "book_index",
+        "rating"
+      ]
+    },
+    {
+      "name": "train_positive_rows_213559",
+      "passed": true,
+      "expected": 213559,
+      "actual": 213559
+    },
+    {
+      "name": "interactions_train_rows_365398",
+      "passed": true,
+      "expected": 365398,
+      "actual": 365398
+    },
+    {
+      "name": "train_positive_exact_set_equals_interactions_train_rating_ge8",
+      "passed": true,
+      "expected": "set equality",
+      "actual": {
+        "train_positive_unique_pairs": 213559,
+        "interactions_train_ge8_unique_pairs": 213559,
+        "only_in_train_positive": 0,
+        "only_in_ge8": 0
+      }
+    },
+    {
+      "name": "train_positive_all_ratings_ge8",
+      "passed": true,
+      "expected": ">=8",
+      "actual": {
+        "min_rating": 8,
+        "rating_counts": {
+          "8": 87602,
+          "10": 68034,
+          "9": 57923
+        }
+      }
+    },
+    {
+      "name": "train_positive_no_duplicate_pairs",
+      "passed": true,
+      "expected": 213559,
+      "actual": 213559
+    },
+    {
+      "name": "validation_rows_9338_test_rows_9338",
+      "passed": true,
+      "expected": [
+        9338,
+        9338
+      ],
+      "actual": [
+        9338,
+        9338
+      ]
+    },
+    {
+      "name": "validation_test_disjoint_from_train",
+      "passed": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "validation_test_disjoint_from_train_positive",
+      "passed": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "semantic_train_interactions_224183",
+      "passed": true,
+      "expected": 224183,
+      "actual": 224183
+    },
+    {
+      "name": "top20_no_training_interaction_any_rating",
+      "passed": true,
+      "expected": 0,
+      "actual": 0,
+      "detail": {
+        "exclusion_pairs": 224183,
+        "violation_examples": []
+      }
+    },
+    {
+      "name": "exclusion_covers_all_train_positive_semantic",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "train_positive_semantic_pairs": 134664,
+        "covered": 134664
+      }
+    },
+    {
+      "name": "train_positive_semantic_users_35306",
+      "passed": true,
+      "expected": 35306,
+      "actual": 35306
+    },
+    {
+      "name": "profile_recompute_from_train_positive_only",
+      "passed": true,
+      "expected": "max abs diff <= 1e-6",
+      "actual": {
+        "sample_users": 300,
+        "max_abs_diff": 0.0,
+        "within_1e-7": 300
+      }
+    },
+    {
+      "name": "profile_script_no_val_test_data_reference",
+      "passed": true,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "top20_script_no_val_test_data_reference",
+      "passed": true,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "coverage_script_only_writes_coverage_outputs",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "p2_input_hashes_match_metadata",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "p1_embeddings": "bfc9fb113860",
+        "p1_mapping": "fbd65eb427b3",
+        "train_positive": "eb9f8c1f5efe",
+        "interactions_train": "9060572bdd3a",
+        "book_id_map": "47fa254a3eb5",
+        "user_id_map": "188d6620c457"
+      }
+    },
+    {
+      "name": "candidate_validation_users_slots",
+      "passed": true,
+      "expected": [
+        5197,
+        519700
+      ],
+      "actual": [
+        5197,
+        519700
+      ]
+    },
+    {
+      "name": "candidate_test_users_slots",
+      "passed": true,
+      "expected": [
+        5200,
+        520000
+      ],
+      "actual": [
+        5200,
+        520000
+      ]
+    },
+    {
+      "name": "stage5_candidate_books_subset_of_stage4_universe",
+      "passed": true,
+      "expected": true,
+      "actual": 0
+    },
+    {
+      "name": "semantic_outside_stage4_books_2509",
+      "passed": true,
+      "expected": 2509,
+      "actual": 2509
+    },
+    {
+      "name": "semantic_inside_stage4_books_33535",
+      "passed": true,
+      "expected": 33535,
+      "actual": 33535
+    },
+    {
+      "name": "outside_stage4_books_never_in_stage5_candidates",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "top20_outside_stage4_books_subset_of_2509",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "recommended_outside_books": 2139,
+        "expected_set_size": 2509,
+        "subset": true
+      }
+    },
+    {
+      "name": "top20_stage4_flag_counts",
+      "passed": true,
+      "expected": 706120,
+      "actual": {
+        "in_stage4_rows": 677008,
+        "outside_stage4_rows": 29112
+      }
+    },
+    {
+      "name": "top20_recommended_books_all_in_semantic_catalog",
+      "passed": true,
+      "expected": true,
+      "actual": 0
+    }
+  ],
+  "section1_numerical_stability": {
+    "total_scores": 706120,
+    "score_min": 0.2177487314,
+    "score_max": 1.0000007153,
+    "score_mean": 0.557556341,
+    "score_std": 0.1018347053,
+    "score_percentiles": {
+      "p0": 0.21774873,
+      "p1": 0.38780305,
+      "p5": 0.42884331,
+      "p25": 0.49006462,
+      "p50": 0.54005989,
+      "p75": 0.60501254,
+      "p95": 0.7503596,
+      "p99": 0.93616857,
+      "p100": 1.00000072
+    },
+    "nonfinite_scores": 0,
+    "scores_gt_1": 925,
+    "scores_lt_minus1": 0,
+    "scores_gt_1_rate": 0.00130998,
+    "max_excess_above_1": 7.152557373046875e-07,
+    "max_excess_above_1_in_float32_ulps": 6.0,
+    "max_deficit_below_minus1": 0.0,
+    "float32_eps": 1.1920928955078125e-07,
+    "theoretical_abs_bound_dim_x_eps": 4.5776e-05,
+    "float64_recompute": {
+      "rows_checked": 706120,
+      "max_abs_diff_vs_stored": 1.0238560116393458e-06,
+      "rows_with_diff_gt_1e-6": 2,
+      "recomputed_min": 0.2177487559766691,
+      "recomputed_max": 1.0000001417140596,
+      "recomputed_gt_1": 1521,
+      "stored_gt_1_rows_f64_le_1": 127,
+      "stored_gt_1_rows_f64_gt_1": 798,
+      "f64_max_allowed_from_vector_norm_rounding": 1.000000218728,
+      "max_adjacent_score_increase_in_stored_order": 3.633680333292588e-07,
+      "adjacent_order_inversions_gt_1e-6": 0,
+      "over_1_examples": [
+        {
+          "user_index": 236,
+          "embedding_index": 28280,
+          "stored_float32_score": 1.0000001192092896,
+          "recomputed_float64_dot": 1.0000000001934706,
+          "excess_over_1": 1.1920928955078125e-07
+        },
+        {
+          "user_index": 267,
+          "embedding_index": 10391,
+          "stored_float32_score": 1.0000001192092896,
+          "recomputed_float64_dot": 1.0000000743211945,
+          "excess_over_1": 1.1920928955078125e-07
+        },
+        {
+          "user_index": 267,
+          "embedding_index": 27318,
+          "stored_float32_score": 1.0000001192092896,
+          "recomputed_float64_dot": 1.0000000743211945,
+          "excess_over_1": 1.1920928955078125e-07
+        },
+        {
+          "user_index": 308,
+          "embedding_index": 12289,
+          "stored_float32_score": 1.0000001192092896,
+          "recomputed_float64_dot": 1.0000000534850289,
+          "excess_over_1": 1.1920928955078125e-07
+        },
+        {
+          "user_index": 407,
+          "embedding_index": 32223,
+          "stored_float32_score": 1.0000003576278687,
+          "recomputed_float64_dot": 0.999999960955273,
+          "excess_over_1": 3.5762786865234375e-07
+        },
+        {
+          "user_index": 546,
+          "embedding_index": 3681,
+          "stored_float32_score": 1.0000004768371582,
+          "recomputed_float64_dot": 0.9999999517691129,
+          "excess_over_1": 4.76837158203125e-07
+        },
+        {
+          "user_index": 546,
+          "embedding_index": 25116,
+          "stored_float32_score": 1.0000003576278687,
+          "recomputed_float64_dot": 0.9999999484263751,
+          "excess_over_1": 3.5762786865234375e-07
+        },
+        {
+          "user_index": 728,
+          "embedding_index": 9839,
+          "stored_float32_score": 1.0000004768371582,
+          "recomputed_float64_dot": 1.0000000056548175,
+          "excess_over_1": 4.76837158203125e-07
+        },
+        {
+          "user_index": 764,
+          "embedding_index": 27597,
+          "stored_float32_score": 1.000000238418579,
+          "recomputed_float64_dot": 1.0000000056439686,
+          "excess_over_1": 2.384185791015625e-07
+        },
+        {
+          "user_index": 935,
+          "embedding_index": 24225,
+          "stored_float32_score": 1.0000001192092896,
+          "recomputed_float64_dot": 1.0000000338783088,
+          "excess_over_1": 1.1920928955078125e-07
+        }
+      ]
+    },
+    "book_vector_norms": {
+      "rows": 36044,
+      "norm_min": 0.9999998924,
+      "norm_max": 1.0000001081,
+      "norm_mean": 0.9999999999,
+      "max_abs_dev_from_1": 1.08144e-07,
+      "nonfinite_values": 0,
+      "zero_vectors": 0
+    },
+    "user_vector_norms": {
+      "rows": 35306,
+      "norm_min": 0.99999997,
+      "norm_max": 1.0000001096,
+      "norm_mean": 1.0000000137,
+      "max_abs_dev_from_1": 1.09584e-07,
+      "nonfinite_values": 0,
+      "zero_vectors": 0
+    },
+    "explanation": "Cosine scores are float32 dot products of L2-normalized 384-dim vectors. Stored float32 vectors have norms within 1 +/- max_abs_dev (book dev 1.081e-07, user dev 1.096e-07), so even an exact float64 dot of stored vectors can reach (1+dev_b)*(1+dev_u) = 1.0000002187. Additionally the float32 dot product itself rounds to a few ULPs (eps=1.192e-7). Max observed stored excess is 7.153e-07 (~6.0 ULPs), far below the conservative 384*eps bound. Float64 recomputation max is 1.0000001417 (allowed 1.0000002187); this is pure floating-point/normalization rounding, not a data or logic error.",
+    "recommendation": "For P3 evaluation, clip cosine scores to [-1, 1] (np.clip / torch.clamp) before ranking-metric computation or thresholding; do NOT overwrite the accepted P2 Top-20 CSV."
+  },
+  "section2_profile_size_groups": {
+    "grouping_variable": "num_semantic_positive_books (from user_semantic_mapping.csv)",
+    "total_profile_users": 35306,
+    "groups": {
+      "1": {
+        "range": "1",
+        "users": 21579,
+        "share_of_profile_users": 0.611199,
+        "num_semantic_positive_books": {
+          "min": 1,
+          "max": 1,
+          "mean": 1.0,
+          "median": 1.0,
+          "sum": 21579
+        },
+        "recommendation_rows": 431580,
+        "users_with_20_recs": 21579,
+        "all_recs_generated": true,
+        "per_user_mean_cosine": {
+          "min": 0.24882361,
+          "max": 0.88758915,
+          "mean": 0.53988209,
+          "std": 0.06959727,
+          "percentiles": {
+            "p0": 0.24882361,
+            "p1": 0.39720387,
+            "p5": 0.43823575,
+            "p25": 0.49412241,
+            "p50": 0.536515,
+            "p75": 0.57623234,
+            "p95": 0.66005916,
+            "p99": 0.76664937,
+            "p100": 0.88758915
+          }
+        },
+        "score_distribution_all_recs": {
+          "count": 431580,
+          "mean": 0.53988209,
+          "std": 0.11404307,
+          "min": 0.21774873,
+          "max": 1.00000072,
+          "percentiles": {
+            "p0": 0.21774873,
+            "p1": 0.37671826,
+            "p5": 0.41586366,
+            "p25": 0.47076444,
+            "p50": 0.51215735,
+            "p75": 0.56854224,
+            "p95": 0.7937026,
+            "p99": 0.98460754,
+            "p100": 1.00000072
+          }
+        }
+      },
+      "2-5": {
+        "range": "2-5",
+        "users": 9867,
+        "share_of_profile_users": 0.279471,
+        "num_semantic_positive_books": {
+          "min": 2,
+          "max": 5,
+          "mean": 2.7975,
+          "median": 2.0,
+          "sum": 27603
+        },
+        "recommendation_rows": 197340,
+        "users_with_20_recs": 9867,
+        "all_recs_generated": true,
+        "per_user_mean_cosine": {
+          "min": 0.38704297,
+          "max": 0.86769357,
+          "mean": 0.56981814,
+          "std": 0.05210463,
+          "percentiles": {
+            "p0": 0.38704297,
+            "p1": 0.4529611,
+            "p5": 0.48944263,
+            "p25": 0.53538518,
+            "p50": 0.56873427,
+            "p75": 0.60149305,
+            "p95": 0.65356822,
+            "p99": 0.71373643,
+            "p100": 0.86769357
+          }
+        },
+        "score_distribution_all_recs": {
+          "count": 197340,
+          "mean": 0.56981814,
+          "std": 0.07222071,
+          "min": 0.32844952,
+          "max": 0.9824478,
+          "percentiles": {
+            "p0": 0.32844952,
+            "p1": 0.43453945,
+            "p5": 0.47023088,
+            "p25": 0.52191396,
+            "p50": 0.56065345,
+            "p75": 0.60507818,
+            "p95": 0.70916524,
+            "p99": 0.79498665,
+            "p100": 0.9824478
+          }
+        }
+      },
+      "6-20": {
+        "range": "6-20",
+        "users": 2812,
+        "share_of_profile_users": 0.079647,
+        "num_semantic_positive_books": {
+          "min": 6,
+          "max": 20,
+          "mean": 10.319,
+          "median": 9.0,
+          "sum": 29017
+        },
+        "recommendation_rows": 56240,
+        "users_with_20_recs": 2812,
+        "all_recs_generated": true,
+        "per_user_mean_cosine": {
+          "min": 0.47197267,
+          "max": 0.78905804,
+          "mean": 0.61477937,
+          "std": 0.03988651,
+          "percentiles": {
+            "p0": 0.47197267,
+            "p1": 0.52310188,
+            "p5": 0.55169273,
+            "p25": 0.58788194,
+            "p50": 0.61401453,
+            "p75": 0.64108452,
+            "p95": 0.68038048,
+            "p99": 0.71431028,
+            "p100": 0.78905804
+          }
+        },
+        "score_distribution_all_recs": {
+          "count": 56240,
+          "mean": 0.61477937,
+          "std": 0.04624002,
+          "min": 0.35129079,
+          "max": 0.94648749,
+          "percentiles": {
+            "p0": 0.35129079,
+            "p1": 0.51259099,
+            "p5": 0.54383424,
+            "p25": 0.58468486,
+            "p50": 0.61304513,
+            "p75": 0.64242852,
+            "p95": 0.69047919,
+            "p99": 0.7450442,
+            "p100": 0.94648749
+          }
+        }
+      },
+      "21-50": {
+        "range": "21-50",
+        "users": 728,
+        "share_of_profile_users": 0.02062,
+        "num_semantic_positive_books": {
+          "min": 21,
+          "max": 50,
+          "mean": 30.9725,
+          "median": 29.0,
+          "sum": 22548
+        },
+        "recommendation_rows": 14560,
+        "users_with_20_recs": 728,
+        "all_recs_generated": true,
+        "per_user_mean_cosine": {
+          "min": 0.54046367,
+          "max": 0.73231954,
+          "mean": 0.64778654,
+          "std": 0.02943232,
+          "percentiles": {
+            "p0": 0.54046367,
+            "p1": 0.58273551,
+            "p5": 0.59936503,
+            "p25": 0.62735856,
+            "p50": 0.64614622,
+            "p75": 0.6712182,
+            "p95": 0.69195194,
+            "p99": 0.709839,
+            "p100": 0.73231954
+          }
+        },
+        "score_distribution_all_recs": {
+          "count": 14560,
+          "mean": 0.64778654,
+          "std": 0.03339513,
+          "min": 0.52756083,
+          "max": 0.8375479,
+          "percentiles": {
+            "p0": 0.52756083,
+            "p1": 0.57533948,
+            "p5": 0.59446588,
+            "p25": 0.62435915,
+            "p50": 0.64738724,
+            "p75": 0.67102535,
+            "p95": 0.70209357,
+            "p99": 0.72767437,
+            "p100": 0.8375479
+          }
+        }
+      },
+      "51+": {
+        "range": "51+",
+        "users": 320,
+        "share_of_profile_users": 0.009064,
+        "num_semantic_positive_books": {
+          "min": 51,
+          "max": 2348,
+          "mean": 105.9906,
+          "median": 73.0,
+          "sum": 33917
+        },
+        "recommendation_rows": 6400,
+        "users_with_20_recs": 320,
+        "all_recs_generated": true,
+        "per_user_mean_cosine": {
+          "min": 0.58933719,
+          "max": 0.71728587,
+          "mean": 0.66320249,
+          "std": 0.02522764,
+          "percentiles": {
+            "p0": 0.58933719,
+            "p1": 0.60851991,
+            "p5": 0.61926295,
+            "p25": 0.64582167,
+            "p50": 0.66463362,
+            "p75": 0.68306999,
+            "p95": 0.70000874,
+            "p99": 0.70878446,
+            "p100": 0.71728587
+          }
+        },
+        "score_distribution_all_recs": {
+          "count": 6400,
+          "mean": 0.66320249,
+          "std": 0.02860153,
+          "min": 0.56710744,
+          "max": 0.76664293,
+          "percentiles": {
+            "p0": 0.56710744,
+            "p1": 0.59962389,
+            "p5": 0.61553274,
+            "p25": 0.6424481,
+            "p50": 0.66382113,
+            "p75": 0.68375278,
+            "p95": 0.7085632,
+            "p99": 0.72766598,
+            "p100": 0.76664293
+          }
+        }
+      }
+    }
+  },
+  "section3_data_isolation": {
+    "train_positive_equals_interactions_train_ge8": {
+      "train_positive_rows": 213559,
+      "train_positive_unique_pairs": 213559,
+      "interactions_train_rows": 365398,
+      "interactions_train_ge8_unique_pairs": 213559,
+      "set_equal": true,
+      "min_rating_in_train_positive": 8,
+      "rating_distribution_train_positive": {
+        "8": 87602,
+        "10": 68034,
+        "9": 57923
+      }
+    },
+    "validation_test_isolation": {
+      "validation_rows": 9338,
+      "test_rows": 9338,
+      "validation_overlap_with_interactions_train": 0,
+      "test_overlap_with_interactions_train": 0,
+      "validation_overlap_with_train_positive": 0,
+      "test_overlap_with_train_positive": 0
+    },
+    "exclusion": {
+      "source": "stage4_ncf/data/interactions_train.csv (all ratings)",
+      "semantic_training_pairs_excluded": 224183,
+      "distinct_user_embedding_pairs": 224183,
+      "violations_in_top20": 0,
+      "rating_distribution_of_semantic_training_interactions": {
+        "1": 777,
+        "2": 1298,
+        "3": 2817,
+        "4": 4235,
+        "5": 23356,
+        "6": 18093,
+        "7": 38943,
+        "8": 56102,
+        "9": 37576,
+        "10": 40986
+      }
+    },
+    "profile_recompute_sample": {
+      "users": 300,
+      "max_abs_diff": 0.0,
+      "within_1e-7": 300
+    },
+    "static_script_audit": {
+      "build_user_profiles.py": {
+        "mentions_validation_or_test": 1,
+        "lines": [
+          {
+            "line": 7,
+            "text": "No validation/test interactions are used for profile construction."
+          }
+        ]
+      },
+      "generate_semantic_top20.py": {
+        "mentions_validation_or_test": 0,
+        "lines": []
+      },
+      "analyze_candidate_coverage.py": {
+        "mentions_validation_or_test": 5,
+        "lines": [
+          {
+            "line": 4,
+            "text": "Reads the existing validation/test candidate pickles without modifying them."
+          },
+          {
+            "line": 62,
+            "text": "ap.add_argument(\"--cand-validation\", required=True)"
+          },
+          {
+            "line": 127,
+            "text": "for split, path in [(\"validation\", args.cand_validation), (\"test\", args.cand_test)]:"
+          },
+          {
+            "line": 130,
+            "text": "expected_users = 5197 if split == \"validation\" else 5200"
+          },
+          {
+            "line": 242,
+            "text": "\"val_lt20\", split_stats[\"validation\"][\"all_users\"][\"users_with_less_than_20_semantic_candidates\"],"
+          }
+        ]
+      },
+      "validate_p2.py": {
+        "mentions_validation_or_test": 3,
+        "lines": [
+          {
+            "line": 2,
+            "text": "\"\"\"Independent P2 validation: profiles, Top-20 output, coverage, P1 immutability.\"\"\""
+          },
+          {
+            "line": 415,
+            "text": "val = cov[\"fixed_stage5_candidate_sets\"][\"validation\"]"
+          },
+          {
+            "line": 475,
+            "text": "print(\"P2_VALIDATION\", report[\"status\"], \"passed\", report[\"checks_passed\"], \"/\", len(checks))"
+          }
+        ]
+      }
+    },
+    "input_hashes_current": {
+      "p1_embeddings": {
+        "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\embeddings\\book_embeddings.npy",
+        "sha256": "bfc9fb1138604f1ff922a665c5c60764f06ab7b98164a54417e1252e2fbc0d62"
+      },
+      "p1_mapping": {
+        "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\mappings\\book_embedding_mapping.csv",
+        "sha256": "fbd65eb427b30c439956195fe2ca917d253fae5d5883365045ab561ccb47ee3c"
+      },
+      "train_positive": {
+        "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage5_lightgcn\\data\\train_positive.csv",
+        "sha256": "eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176"
+      },
+      "interactions_train": {
+        "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage4_ncf\\data\\interactions_train.csv",
+        "sha256": "9060572bdd3a425d0f87069b7050b03ad492687e50692da8ef1bc422f12bd00d"
+      },
+      "book_id_map": {
+        "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage4_ncf\\mappings\\book_id_map.json",
+        "sha256": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+      },
+      "user_id_map": {
+        "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage4_ncf\\mappings\\user_id_map.json",
+        "sha256": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8"
+      }
+    }
+  },
+  "section4_candidate_boundaries": {
+    "sets": {
+      "A_p2_semantic_catalog": 36044,
+      "B_stage4_rated_books": 149734,
+      "C_val_stage5_fixed_candidates_unique_books": 145093,
+      "C_test_stage5_fixed_candidates_unique_books": 144951,
+      "C_union_stage5_fixed_candidates_unique_books": 149589
+    },
+    "pairwise": {
+      "A_intersect_B": 33535,
+      "A_minus_B": 2509,
+      "B_minus_A": 116199,
+      "A_intersect_C_val": 32581,
+      "A_minus_C_val": 3463,
+      "C_val_minus_A": 112512,
+      "A_intersect_C_test": 32540,
+      "A_minus_C_test": 3504,
+      "C_test_minus_A": 112411,
+      "A_intersect_C_union": 33507,
+      "A_minus_C_union": 2537,
+      "C_union_minus_A": 116082,
+      "B_intersect_C_union": 149589,
+      "C_union_minus_B": 0,
+      "C_val_intersect_C_test": 140455
+    },
+    "A_minus_B_2509_handling": {
+      "in_p2_candidate_universe": true,
+      "eligible_for_all_35306_profile_users": true,
+      "can_enter_top20": true,
+      "top20_rows_from_2509": 29112,
+      "top20_rows_share": 0.041228,
+      "top20_distinct_books_from_2509": 2139,
+      "top20_books_from_2509_subset_of_set": true,
+      "in_stage5_fixed_candidates": 0,
+      "excluded_by_train_interactions": false,
+      "note": "The 2,509 semantic books outside the stage4 rated universe are included in the P2 candidate universe (all 36,044 P1 semantic books), excluded only if the user has a training interaction with them (impossible here since they have no stage4 rating), and can therefore appear in Top-20. They cannot appear in the stage5 fixed 100-candidate sets because those are subsets of the stage4 book universe. This candidate-universe difference must be disclosed in P3 cross-model comparison."
+    },
+    "top20_recommended_books": {
+      "distinct_books_recommended": 32950,
+      "distinct_books_in_A": 32950,
+      "distinct_books_in_B": 30811,
+      "distinct_books_in_C_union": 30784,
+      "distinct_books_outside_B": 2139
+    }
+  },
+  "elapsed_sec": 11.308
+}

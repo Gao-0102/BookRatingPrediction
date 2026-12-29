@@ -1,0 +1,29 @@
+{
+  "unified_rows_total": 270997,
+  "unified_duplicate_ids": 0,
+  "unified_description_nonempty": 36044,
+  "cleaned_lines_total": 36186,
+  "cleaned_empty_text_rows": 5,
+  "cleaned_nonempty_rows": 36181,
+  "cleaned_unique_nonempty_ids": 36044,
+  "cleaned_duplicate_nonempty_rows": 137,
+  "cleaned_ids_with_duplicate_variants": 137,
+  "duplicate_resolution": "select cleaned_text whose SHA256 equals unified_books.description SHA256",
+  "matched_books": 36044,
+  "missing_after_hash_match": 0,
+  "extra_after_hash_match": 0,
+  "hash_mismatch_ids_count": 0,
+  "order_rule": "ascending numeric bx_book_id",
+  "embedding_index_range": [
+    0,
+    36043
+  ],
+  "books_with_title": 36044,
+  "books_with_author": 36044,
+  "cleaned_text_chars_min": 1,
+  "cleaned_text_chars_median": 578,
+  "cleaned_text_chars_max": 9870,
+  "output_corpus": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\embeddings\\encoding_corpus.jsonl",
+  "output_corpus_bytes": 36854513,
+  "output_corpus_sha256": "8eaff4e44c147a548edc273719ed86dc980d277d7bd53404edfab53ac7fee774"
+}

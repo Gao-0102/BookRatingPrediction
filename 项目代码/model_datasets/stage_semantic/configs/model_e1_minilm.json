@@ -1,0 +1,33 @@
+{
+  "experiment": "stage_semantic_p1_e1_minilm",
+  "repo_id": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_family": "sentence-bert",
+  "embedding_dim": 384,
+  "max_seq_length": 256,
+  "pooling": "masked_mean_over_attention_mask",
+  "normalization": "l2",
+  "output_dtype": "float32",
+  "device": "cuda",
+  "text_fields": [
+    "title",
+    "author",
+    "cleaned_text"
+  ],
+  "text_join": "\n",
+  "missing_field_policy": "缺失字段按空字符串处理，拼接后去除首尾空白；不加入 ISBN、bx_book_id 等标识符",
+  "description_source": "model_datasets/processed/cleaned_descriptions.jsonl",
+  "book_metadata_source": "model_datasets/processed/unified_books.csv",
+  "expected_books": 36044,
+  "allow_patterns": [
+    "config.json",
+    "model.safetensors",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "special_tokens_map.json",
+    "vocab.txt",
+    "modules.json",
+    "sentence_bert_config.json",
+    "1_Pooling/config.json",
+    "README.md"
+  ]
+}

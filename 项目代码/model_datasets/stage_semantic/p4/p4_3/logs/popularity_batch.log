@@ -1,0 +1,84 @@
+2026-12-29 15:50:32,192 INFO 校验输入文件哈希 ...
+2026-12-29 15:50:32,196 INFO 输入 SHA256 校验通过：eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176
+2026-12-29 15:51:00,921 INFO 校验输入文件哈希 ...
+2026-12-29 15:51:00,927 INFO 输入 SHA256 校验通过：eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176
+2026-12-29 15:51:01,100 INFO 映射加载：users=68160 books=149734
+2026-12-29 15:51:01,429 INFO 训练交互 213559 条；warm 用户 47020；候选图书 95591
+2026-12-29 15:51:01,565 INFO 全局 Top-20：[('38739', 494), ('71026', 359), ('32512', 267), ('125292', 263), ('21446', 235), ('7426', 202), ('94087', 197), ('133438', 181), ('104252', 178), ('91450', 176), ('84705', 165), ('145350', 159), ('23238', 159), ('7528', 159), ('158405', 157), ('83860', 157), ('70528', 155), ('87628', 150), ('170249', 148), ('38902', 147)]
+2026-12-29 15:51:01,651 INFO 批次 1d31f754-1845-4f65-8eaf-68e49c17af89 开始写入（generating）...
+2026-12-29 15:51:03,814 ERROR 写入失败，批次已置 failed：(1452, 'Cannot add or update a child row: a foreign key constraint fails (`practicum`.`t_rec_reason`, CONSTRAINT `fk_reason_item` FOREIGN KEY (`rec_id`) REFERENCES `t_rec_item` (`rec_id`))')
+Traceback (most recent call last):
+  File "C:\Users\高静雯\Desktop\工程项目实习\项目代码\model_datasets\stage_semantic\p4\p4_3\generate_popularity_batch.py", line 137, in main
+    writer.add_item(
+  File "C:\Users\高静雯\Desktop\工程项目实习\项目代码\model_datasets\stage_semantic\p4\p4_3\p4_3_common.py", line 132, in add_item
+    self.flush()
+  File "C:\Users\高静雯\Desktop\工程项目实习\项目代码\model_datasets\stage_semantic\p4\p4_3\p4_3_common.py", line 153, in flush
+    self.cur.executemany(self.REASON_SQL, reason_rows)
+  File "C:\Users\高静雯\AppData\Local\Programs\Python\Python311\Lib\site-packages\pymysql\cursors.py", line 182, in executemany
+    return self._do_execute_many(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\高静雯\AppData\Local\Programs\Python\Python311\Lib\site-packages\pymysql\cursors.py", line 215, in _do_execute_many
+    rows += self.execute(sql + postfix)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\高静雯\AppData\Local\Programs\Python\Python311\Lib\site-packages\pymysql\cursors.py", line 153, in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\高静雯\AppData\Local\Programs\Python\Python311\Lib\site-packages\pymysql\cursors.py", line 322, in _query
+    conn.query(q)
+  File "C:\Users\高静雯\AppData\Local\Programs\Python\Python311\Lib\site-packages\pymysql\connections.py", line 563, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\高静雯\AppData\Local\Programs\Python\Python311\Lib\site-packages\pymysql\connections.py", line 825, in _read_query_result
+    result.read()
+  File "C:\Users\高静雯\AppData\Local\Programs\Python\Python311\Lib\site-packages\pymysql\connections.py", line 1199, in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\高静雯\AppData\Local\Programs\Python\Python311\Lib\site-packages\pymysql\connections.py", line 775, in _read_packet
+    packet.raise_for_error()
+  File "C:\Users\高静雯\AppData\Local\Programs\Python\Python311\Lib\site-packages\pymysql\protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+  File "C:\Users\高静雯\AppData\Local\Programs\Python\Python311\Lib\site-packages\pymysql\err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+pymysql.err.IntegrityError: (1452, 'Cannot add or update a child row: a foreign key constraint fails (`practicum`.`t_rec_reason`, CONSTRAINT `fk_reason_item` FOREIGN KEY (`rec_id`) REFERENCES `t_rec_item` (`rec_id`))')
+2026-12-29 15:52:56,714 INFO 校验输入文件哈希 ...
+2026-12-29 15:52:56,718 INFO 输入 SHA256 校验通过：eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176
+2026-12-29 15:52:56,877 INFO 映射加载：users=68160 books=149734
+2026-12-29 15:52:57,172 INFO 训练交互 213559 条；warm 用户 47020；候选图书 95591
+2026-12-29 15:52:57,332 INFO 全局 Top-20：[('38739', 494), ('71026', 359), ('32512', 267), ('125292', 263), ('21446', 235), ('7426', 202), ('94087', 197), ('133438', 181), ('104252', 178), ('91450', 176), ('84705', 165), ('145350', 159), ('23238', 159), ('7528', 159), ('158405', 157), ('83860', 157), ('70528', 155), ('87628', 150), ('170249', 148), ('38902', 147)]
+2026-12-29 15:52:57,370 INFO 批次 bfdfa719-7389-486d-9f58-86fe6233f2f0 开始写入（generating）...
+2026-12-29 15:54:59,140 INFO 写入完成：{'batch_id': 'bfdfa719-7389-486d-9f58-86fe6233f2f0', 'item_count': 940400, 'db_count': 940400}
+2026-12-29 15:54:59,154 INFO 统计已写入 C:\Users\高静雯\Desktop\工程项目实习\项目代码\model_datasets\stage_semantic\p4\p4_3\results\popularity_batch_stats.json
+2026-12-29 16:00:17,198 INFO 校验输入文件哈希 ...
+2026-12-29 16:00:17,205 INFO 输入 SHA256 校验通过：eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176
+2026-12-29 16:00:17,367 INFO 映射加载：users=68160 books=149734
+2026-12-29 16:00:17,654 INFO 训练交互 213559 条；warm 用户 47020；候选图书 95591
+2026-12-29 16:00:17,756 INFO 全局 Top-20：[('38739', 494), ('71026', 359), ('32512', 267), ('125292', 263), ('21446', 235), ('7426', 202), ('94087', 197), ('133438', 181), ('104252', 178), ('91450', 176), ('84705', 165), ('7528', 159), ('23238', 159), ('145350', 159), ('83860', 157), ('158405', 157), ('70528', 155), ('87628', 150), ('170249', 148), ('38902', 147)]
+2026-12-29 16:00:17,803 INFO 批次 3f031fe4-f877-41f3-b766-d9f57b8cd782 开始写入（generating）...
+2026-12-29 16:03:09,401 INFO 写入完成：{'batch_id': '3f031fe4-f877-41f3-b766-d9f57b8cd782', 'item_count': 940400, 'db_count': 940400}
+2026-12-29 16:03:09,411 INFO 统计已写入 C:\Users\高静雯\Desktop\工程项目实习\项目代码\model_datasets\stage_semantic\p4\p4_3\results\popularity_batch_stats.json
+2026-12-29 16:03:31,262 INFO 校验输入文件哈希 ...
+2026-12-29 16:03:31,267 INFO 输入 SHA256 校验通过：eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176
+2026-12-29 16:03:31,410 INFO 映射加载：users=68160 books=149734
+2026-12-29 16:03:31,685 INFO 训练交互 213559 条；warm 用户 47020；候选图书 95591
+2026-12-29 16:03:31,796 INFO 全局 Top-20：[('38739', 494), ('71026', 359), ('32512', 267), ('125292', 263), ('21446', 235), ('7426', 202), ('94087', 197), ('133438', 181), ('104252', 178), ('91450', 176), ('84705', 165), ('7528', 159), ('23238', 159), ('145350', 159), ('83860', 157), ('158405', 157), ('70528', 155), ('87628', 150), ('170249', 148), ('38902', 147)]
+2026-12-29 16:03:31,816 ERROR 写入失败，批次已置 failed：幂等拦截：request_id=p4_3_popularity_global_top20_v1 已存在 batch_id=3f031fe4-f877-41f3-b766-d9f57b8cd782 status=ready；不得重复写入，如需重新生成请更换 request_id
+Traceback (most recent call last):
+  File "C:\Users\高静雯\Desktop\工程项目实习\项目代码\model_datasets\stage_semantic\p4\p4_3\generate_popularity_batch.py", line 131, in main
+    writer = BatchWriter(conn, batch_meta)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\高静雯\Desktop\工程项目实习\项目代码\model_datasets\stage_semantic\p4\p4_3\p4_3_common.py", line 99, in __init__
+    raise RuntimeError(
+RuntimeError: 幂等拦截：request_id=p4_3_popularity_global_top20_v1 已存在 batch_id=3f031fe4-f877-41f3-b766-d9f57b8cd782 status=ready；不得重复写入，如需重新生成请更换 request_id
+2026-12-29 16:04:18,764 INFO 校验输入文件哈希 ...
+2026-12-29 16:04:18,768 INFO 输入 SHA256 校验通过：eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176
+2026-12-29 16:04:18,938 INFO 映射加载：users=68160 books=149734
+2026-12-29 16:04:19,239 INFO 训练交互 213559 条；warm 用户 47020；候选图书 95591
+2026-12-29 16:04:19,346 INFO 全局 Top-20：[('38739', 494), ('71026', 359), ('32512', 267), ('125292', 263), ('21446', 235), ('7426', 202), ('94087', 197), ('133438', 181), ('104252', 178), ('91450', 176), ('84705', 165), ('7528', 159), ('23238', 159), ('145350', 159), ('83860', 157), ('158405', 157), ('70528', 155), ('87628', 150), ('170249', 148), ('38902', 147)]
+2026-12-29 16:04:19,384 ERROR 写入失败，批次已置 failed：幂等拦截：request_id=p4_3_popularity_global_top20_v1 已存在 batch_id=3f031fe4-f877-41f3-b766-d9f57b8cd782 status=ready；不得重复写入，如需重新生成请更换 request_id
+Traceback (most recent call last):
+  File "C:\Users\高静雯\Desktop\工程项目实习\项目代码\model_datasets\stage_semantic\p4\p4_3\generate_popularity_batch.py", line 131, in main
+    writer = BatchWriter(conn, batch_meta)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\高静雯\Desktop\工程项目实习\项目代码\model_datasets\stage_semantic\p4\p4_3\p4_3_common.py", line 99, in __init__
+    raise RuntimeError(
+RuntimeError: 幂等拦截：request_id=p4_3_popularity_global_top20_v1 已存在 batch_id=3f031fe4-f877-41f3-b766-d9f57b8cd782 status=ready；不得重复写入，如需重新生成请更换 request_id

@@ -1,0 +1,82 @@
+{
+ "schema_version": "p4.manifest.v1",
+ "model_id": "rec.bpr_mf",
+ "model_name": "BPR-MF（阶段五基线）",
+ "aliases": [],
+ "algorithm": "BPR-MF",
+ "stage": "stage5_lightgcn",
+ "version": "v1.0.0-stage5",
+ "artifact_type": "model_checkpoint",
+ "created_at": "2026-12-29T06:48:41.485929+00:00",
+ "training_data_version": {
+  "train_positive": {
+   "path": "项目代码/model_datasets/stage5_lightgcn/data/train_positive.csv",
+   "sha256": "eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176"
+  }
+ },
+ "feature_version": {
+  "name": "graph_implicit_rating>=8",
+  "scaler": "none_needed"
+ },
+ "id_mapping_version": {
+  "user_id_map": {
+   "path": "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+   "sha256": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8"
+  },
+  "book_id_map": {
+   "path": "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json",
+   "sha256": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+  }
+ },
+ "dependency_version": {
+  "trained_on": {
+   "python": "3.13.14",
+   "torch": "2.16.0+cpu",
+   "numpy": "2.5.5"
+  }
+ },
+ "device_requirement": "cpu",
+ "eval_protocol": "stage5_100cand_test_seed4242",
+ "artifacts": [
+  {
+   "role": "checkpoint_final",
+   "path": "项目代码/model_datasets/stage5_lightgcn/checkpoints/bpr_mf_final.pt",
+   "size_bytes": 18256037,
+   "sha256": "aa916b18c20d8d3b7327a29f5a266cfee476b2243b0b94850d2a538ed6757dc9",
+   "exists": true
+  },
+  {
+   "role": "checkpoint_best_val",
+   "path": "项目代码/model_datasets/stage5_lightgcn/checkpoints/bpr_mf_best_val.pt",
+   "size_bytes": 18256037,
+   "sha256": "7467096141ba812d16faff69886d492d5c2d12127fe841e80dfa3c218a2362e0",
+   "exists": true
+  },
+  {
+   "role": "model_code",
+   "path": "项目代码/model_datasets/stage5_lightgcn/models/bpr_mf.py",
+   "size_bytes": 3561,
+   "sha256": "c18065493e3a2bd01980b957696a017fc4e019b089964e01c6e415b66ff0cb63",
+   "exists": true
+  },
+  {
+   "role": "metrics",
+   "path": "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json",
+   "size_bytes": 8259,
+   "sha256": "4efcad8b15dca952a10b4ded2d45307c4dee2fae8f3d6ea265a7b22936b9cb66",
+   "exists": true
+  }
+ ],
+ "checkpoint_path": "项目代码/model_datasets/stage5_lightgcn/checkpoints/bpr_mf_final.pt",
+ "checkpoint_sha256": "aa916b18c20d8d3b7327a29f5a266cfee476b2243b0b94850d2a538ed6757dc9",
+ "artifact_status": "complete",
+ "status_at_registration": "registered",
+ "known_limitations": [
+  "仅基线对照（Test R@20 0.4130 低于 LightGCN/Popularity）",
+  "P4-1 未实现适配器（不进入首批候选）"
+ ],
+ "source_evidence": [
+  "P4-0 p4_model_registry_design.md §5",
+  "stage5 metrics_summary.json"
+ ]
+}

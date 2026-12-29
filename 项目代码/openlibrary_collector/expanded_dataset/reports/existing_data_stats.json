@@ -1,0 +1,42 @@
+{
+  "ol": {
+    "raw_records": 2443,
+    "unique_by_isbn": 2443,
+    "duplicate_isbn_records": 0,
+    "valid_isbn": 2443,
+    "valid_work_key": 2443,
+    "has_description_field": 0,
+    "fields_present": [
+      "authors",
+      "average_rating",
+      "collected_at",
+      "first_publish_year",
+      "isbn",
+      "isbn_all",
+      "languages",
+      "license_note",
+      "pages_median",
+      "publishers",
+      "ratings_count",
+      "source_url",
+      "subjects",
+      "title",
+      "work_key"
+    ]
+  },
+  "bx": {
+    "books_rows_with_valid_isbn": 270928,
+    "ratings_rows_total": 1139073,
+    "isbn_with_at_least_1_rating": 331689,
+    "isbn_with_at_least_5_ratings": 43706,
+    "isbn_with_at_least_10_ratings": 18312
+  },
+  "join": {
+    "ol_matched_by_primary_isbn": 0,
+    "ol_matched_by_any_edition_isbn": 387,
+    "matched_with_at_least_1_rating": 386,
+    "matched_with_at_least_5_ratings": 86,
+    "matched_with_at_least_10_ratings": 32,
+    "matched_no_ratings_in_bx": 1
+  }
+}

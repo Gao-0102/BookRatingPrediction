@@ -1,0 +1,16 @@
+{
+ "batch_id": "c2c1dc74-bd4e-4983-be9d-f800b296fe0b",
+ "request_id": "p4_3_semantic_static_p2_top20_v1",
+ "model_id": "rec.semantic_p2_top20",
+ "model_version": "v1.0.0-p2",
+ "source_file": "项目代码/model_datasets/stage_semantic/predictions/semantic_recommendations_top20.csv",
+ "source_sha256": "fd023a5dfab1f4d6f5e6b9521573b32eed70d06eb4f703ce73904d12d25b01bc",
+ "imported_users": 35306,
+ "imported_rows": 706120,
+ "reasons_written": 706120,
+ "score_min": 0.217749,
+ "score_max": 1.000001,
+ "rows_outside_stage4_universe": 29112,
+ "db_count": 706120,
+ "finished_at_utc": "2026-12-29T07:56:10.060351Z"
+}

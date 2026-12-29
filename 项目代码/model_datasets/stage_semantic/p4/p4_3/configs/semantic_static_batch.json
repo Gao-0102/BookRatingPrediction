@@ -1,0 +1,20 @@
+{
+  "batch_name": "semantic_static_p2_top20",
+  "request_id": "p4_3_semantic_static_p2_top20_v1",
+  "model_id": "rec.semantic_p2_top20",
+  "model_version": "v1.0.0-p2",
+  "target_scope": "user_group",
+  "user_id_type": "bx_user_id",
+  "book_id_type": "bx_book_id",
+  "candidate_source": "semantic_static",
+  "recommendation_type": "semantic_static_top20",
+  "top_k": 20,
+  "source_file": "项目代码/model_datasets/stage_semantic/predictions/semantic_recommendations_top20.csv",
+  "expected_source_sha256": "fd023a5dfab1f4d6f5e6b9521573b32eed70d06eb4f703ce73904d12d25b01bc",
+  "expected_users": 35306,
+  "expected_items": 706120,
+  "score_type": "semantic_cosine",
+  "score_decimal_places": 6,
+  "reason_code": "semantic_similarity",
+  "note": "只读导入 P2 已验证 Top-20，保留原始用户/图书/分数/rank/顺序；不重算 cosine、不改画像、无画像用户不伪造"
+}

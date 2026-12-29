@@ -1,0 +1,220 @@
+{
+ "schema_version": "p4.popularity_rating_check.v1",
+ "generated_at_utc": "2026-12-29T06:59:48.188882+00:00",
+ "popularity_smoke": {
+  "source": "stage5_lightgcn/data/train_positive.csv（训练正向交互，rating>=8；已批准口径）",
+  "n_interactions": 213559,
+  "n_books_with_positive": 95591,
+  "runtime_seconds": 0.536,
+  "top20_sample": [
+   {
+    "rank": 1,
+    "bx_book_id": 38739,
+    "count": 494
+   },
+   {
+    "rank": 2,
+    "bx_book_id": 71026,
+    "count": 359
+   },
+   {
+    "rank": 3,
+    "bx_book_id": 32512,
+    "count": 267
+   },
+   {
+    "rank": 4,
+    "bx_book_id": 125292,
+    "count": 263
+   },
+   {
+    "rank": 5,
+    "bx_book_id": 21446,
+    "count": 235
+   },
+   {
+    "rank": 6,
+    "bx_book_id": 7426,
+    "count": 202
+   },
+   {
+    "rank": 7,
+    "bx_book_id": 94087,
+    "count": 197
+   },
+   {
+    "rank": 8,
+    "bx_book_id": 133438,
+    "count": 181
+   },
+   {
+    "rank": 9,
+    "bx_book_id": 104252,
+    "count": 178
+   },
+   {
+    "rank": 10,
+    "bx_book_id": 91450,
+    "count": 176
+   },
+   {
+    "rank": 11,
+    "bx_book_id": 84705,
+    "count": 165
+   },
+   {
+    "rank": 12,
+    "bx_book_id": 145350,
+    "count": 159
+   },
+   {
+    "rank": 13,
+    "bx_book_id": 23238,
+    "count": 159
+   },
+   {
+    "rank": 14,
+    "bx_book_id": 7528,
+    "count": 159
+   },
+   {
+    "rank": 15,
+    "bx_book_id": 158405,
+    "count": 157
+   },
+   {
+    "rank": 16,
+    "bx_book_id": 83860,
+    "count": 157
+   },
+   {
+    "rank": 17,
+    "bx_book_id": 70528,
+    "count": 155
+   },
+   {
+    "rank": 18,
+    "bx_book_id": 87628,
+    "count": 150
+   },
+   {
+    "rank": 19,
+    "bx_book_id": 170249,
+    "count": 148
+   },
+   {
+    "rank": 20,
+    "bx_book_id": 38902,
+    "count": 147
+   }
+  ],
+  "top300_pool_size": 300,
+  "deterministic": true,
+  "tie_break": "count 降序，同计数 bx_book_id 升序",
+  "notes": [
+   "此冒烟只证明'新批次热度生成能力'（P4-3 将按统一 300 本候选池写 t_rec_batch）",
+   "与旧链路 t_recommendation 口径（全部评分人数>=25 前 300 本）不同，不得混用",
+   "未读取任何验证/测试集交互"
+  ]
+ },
+ "rating_bias": {
+  "baseline_parameters_content": {
+   "global_mean": 7.63093667726698,
+   "bias_lambda": 5.0,
+   "note": "user/item bias 数组随模型脚本可由 fit_bias 复现；未保存到 JSON 以避免巨型文件"
+  },
+  "user_bias_array_exists": false,
+  "item_bias_array_exists": false,
+  "verdict": "blocked_inference",
+  "blocking_reasons": [
+   "user/item 偏置数组未保存，仅存 global_mean 与 bias_lambda",
+   "不得从历史 MAE/RMSE 反推参数；不得自动重训",
+   "阶段四最佳评分预测（Test MAE 1.2703）优于 NCF（1.3040）"
+  ],
+  "sha256_baseline_parameters": "04ea62021e79d37b9439a33b8d9f1aae71394e84b3257ca115a39d816eba9b92"
+ },
+ "rating_ncf": {
+  "checkpoint_sha256": "3af4e7ae2d4982b4e2b284e29a6c46c0952e187459d5437d3eb03d68cdecfde4",
+  "size": 27969221,
+  "cpu_load_weights_only": true,
+  "top_level_keys": [
+   "state_dict",
+   "config"
+  ],
+  "state_dict_keys": [
+   "eu.weight",
+   "ei.weight",
+   "mlp.0.weight",
+   "mlp.0.bias",
+   "mlp.3.weight",
+   "mlp.3.bias",
+   "mlp.6.weight",
+   "mlp.6.bias",
+   "out.weight",
+   "out.bias"
+  ],
+  "users_count": null,
+  "items_count": null,
+  "inference_feasibility": "checkpoint 完整且 CPU torch2.11 可加载（state_dict=GMF/MLP 嵌入与 MLP 层 + 内嵌 config）；推理需 stage4 映射与模型类；未实现适配器；评分预测模型不参与 Top-K；劣于 Bias",
+  "checkpoint_content": {
+   "top_level_keys": [
+    "state_dict",
+    "config"
+   ],
+   "state_dict_keys": [
+    "eu.weight",
+    "ei.weight",
+    "mlp.0.weight",
+    "mlp.0.bias",
+    "mlp.3.weight",
+    "mlp.3.bias",
+    "mlp.6.weight",
+    "mlp.6.bias",
+    "out.weight",
+    "out.bias"
+   ],
+   "note": "checkpoint 内嵌 config；不内嵌 users/items 映射（映射在 stage4_ncf/mappings/，已单独登记哈希）"
+  }
+ },
+ "book_quality": {
+  "stage2_ridge_B": {
+   "exists": true,
+   "size": 730,
+   "sha256": "a77fb70843a3720d52f380221cc8f41f1f7c54ac98a4594f07fb403d63b4c6db"
+  },
+  "stage2_mlp_B": {
+   "exists": true,
+   "size": 47893,
+   "sha256": "04d371e9e9abf65bfc0ee5a4d110b098f0697d81a3006a48bf465c0c4afe64eb"
+  },
+  "stage3_ridge_E1": {
+   "exists": true,
+   "size": 730,
+   "sha256": "96afb4bbe17a4248fd5f44c501bf4597813b391d29823e88508a3095fab934cc"
+  },
+  "stage3_mlp_E1": {
+   "exists": true,
+   "size": 47893,
+   "sha256": "3ae9c6a327e740e0ff48a5f8dfaa4b6540eebd49e9f71e34697b718b33653de9"
+  },
+  "stage3_mlp_E2m": {
+   "exists": true,
+   "size": 113429,
+   "sha256": "eb7b0f10064884851dbcfbfcc90340e00da8a52b567a0e72da84a04c58c3c964"
+  },
+  "stage3_E2_ridge_weights": {
+   "exists": false,
+   "note": "E2 Ridge 权重历史确认未保存（仅 predictions/E2_ridge_tfidf.csv）"
+  },
+  "scaler_target_encoder_svd_files_found": [
+   "项目代码\\model_datasets\\stage3_text\\models\\mlp_E2m_tfidf_svd.pt",
+   "项目代码\\model_datasets\\stage3_text\\predictions\\E2m_mlp_tfidf_svd.csv"
+  ],
+  "verdict": "blocked_inference_all",
+  "blocking_reasons": [
+   "StandardScaler / OOF 目标编码 / SVD 变换均未保存，无法对新输入复现特征",
+   "阶段三最佳 E2 Ridge 模型权重未保存（仅测试集预测 CSV）",
+   "不得擅自训练新 scaler 或重训；若需可服务口碑模型须另立训练任务并重新验收"
+  ]
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "schema_version": "p4.manifest.v1",
+ "model_id": "rec.lightgcn",
+ "model_name": "LightGCN（阶段五）",
+ "aliases": [
+  "rec.lightgcn（任务书建议同名）"
+ ],
+ "algorithm": "LightGCN",
+ "stage": "stage5_lightgcn",
+ "version": "v1.0.0-stage5",
+ "artifact_type": "model_checkpoint",
+ "created_at": "2026-12-29T06:48:41.485929+00:00",
+ "training_data_version": {
+  "train_positive": {
+   "path": "项目代码/model_datasets/stage5_lightgcn/data/train_positive.csv",
+   "sha256": "eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176"
+  }
+ },
+ "feature_version": {
+  "name": "graph_implicit_rating>=8",
+  "scaler": "none_needed"
+ },
+ "id_mapping_version": {
+  "user_id_map": {
+   "path": "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+   "sha256": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8"
+  },
+  "book_id_map": {
+   "path": "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json",
+   "sha256": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+  },
+  "local_index_rule": "graph_builder.build_graph.v1（warm user/book 升序重编号 0..N-1）"
+ },
+ "dependency_version": {
+  "trained_on": {
+   "python": "3.13.14",
+   "torch": "2.16.0+cpu",
+   "numpy": "2.5.5"
+  },
+  "host_smoke_env": {
+   "python": "3.11.3",
+   "torch": "2.11.0+cu126",
+   "numpy": "2.2.6"
+  }
+ },
+ "device_requirement": "cpu_or_cuda",
+ "eval_protocol": "stage5_100cand_test_seed4242",
+ "artifacts": [
+  {
+   "role": "checkpoint_final",
+   "path": "项目代码/model_datasets/stage5_lightgcn/checkpoints/lightgcn_final.pt",
+   "size_bytes": 36510057,
+   "sha256": "787b35f23458520086d92f12a089e2fdeea45b9f0480dc5af752e513be48d0ea",
+   "exists": true
+  },
+  {
+   "role": "checkpoint_best_val",
+   "path": "项目代码/model_datasets/stage5_lightgcn/checkpoints/lightgcn_best_val.pt",
+   "size_bytes": 36510057,
+   "sha256": "41664558322818d6d478a7b6c54b4731b74b4df226dc39b076555f5c7af97264",
+   "exists": true
+  },
+  {
+   "role": "model_code",
+   "path": "项目代码/model_datasets/stage5_lightgcn/models/lightgcn.py",
+   "size_bytes": 4219,
+   "sha256": "9b189d77d107b47002213a2436af2584817ee806eb9b2e283e020f8bd018a2e0",
+   "exists": true
+  },
+  {
+   "role": "graph_builder",
+   "path": "项目代码/model_datasets/stage5_lightgcn/graph_builder.py",
+   "size_bytes": 2654,
+   "sha256": "4df9c8f46c6a3458fdfda688f946f9af7eddb05b36eb8dd948f6d7ef7fdbaa7a",
+   "exists": true
+  },
+  {
+   "role": "metrics",
+   "path": "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json",
+   "size_bytes": 8259,
+   "sha256": "4efcad8b15dca952a10b4ded2d45307c4dee2fae8f3d6ea265a7b22936b9cb66",
+   "exists": true
+  }
+ ],
+ "checkpoint_path": "项目代码/model_datasets/stage5_lightgcn/checkpoints/lightgcn_final.pt",
+ "checkpoint_sha256": "787b35f23458520086d92f12a089e2fdeea45b9f0480dc5af752e513be48d0ea",
+ "artifact_status": "complete",
+ "status_at_registration": "registered",
+ "known_limitations": [
+  "仅覆盖图内 47,020 warm 用户 × 95,591 图书",
+  "冷用户/冷图书需回退 Popularity",
+  "训练环境 Py3.13/torch2.16 与宿主机 2.11 跨版本加载需冒烟（P4-1 已做，见 checks）",
+  "无在线服务；API 容器无 torch"
+ ],
+ "source_evidence": [
+  "P4-0 p4_model_registry_design.md §5",
+  "stage5 metrics_summary.json",
+  "P4-1 加载冒烟"
+ ]
+}

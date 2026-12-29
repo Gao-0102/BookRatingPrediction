@@ -1,0 +1,44 @@
+{
+  "total_samples": 7317,
+  "per_split": {
+    "train": {
+      "n": 5121,
+      "with_desc": 4998,
+      "without_desc": 123
+    },
+    "validation": {
+      "n": 1097,
+      "with_desc": 1082,
+      "without_desc": 15
+    },
+    "test": {
+      "n": 1099,
+      "with_desc": 1080,
+      "without_desc": 19
+    }
+  },
+  "desc_source_dist": {
+    "zhengda_public": 7161,
+    "none": 155,
+    "openlibrary": 1
+  },
+  "desc_language_dist": {
+    "en": 7027,
+    "unknown": 155,
+    "es": 27,
+    "too_short": 20,
+    "de": 48,
+    "fr": 33,
+    "it": 5,
+    "vi": 1,
+    "hu": 1
+  },
+  "len_class_dist": {
+    "ok": 7132,
+    "no_desc": 155,
+    "short": 30
+  },
+  "duplicate_desc_samples": 781,
+  "splits_vs_unified_primary_desc_mismatch": 0,
+  "priority_rule": "zhengda_public > openlibrary（沿用阶段一），来源字段保留，无虚构补文本"
+}

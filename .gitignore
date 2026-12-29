@@ -34,3 +34,17 @@ bigdata-lab/logs/commands-*.log
 # ===== 前端构建产物 =====
 bigdata-lab/web/node_modules/
 bigdata-lab/web/dist/
+
+# ===== 语义阶段重型模型资产（体积超限，仅本地保留；接手机器需随项目文件夹拷贝） =====
+项目代码/model_datasets/stage6_mcclk/
+项目代码/model_datasets/processed/
+项目代码/model_datasets/stage5_lightgcn/
+项目代码/model_datasets/stage4_ncf/
+项目代码/model_datasets/splits/
+项目代码/model_datasets/stage_semantic/embeddings/
+项目代码/model_datasets/stage_semantic/model/
+项目代码/model_datasets/stage_semantic/predictions/
+项目代码/model_datasets/stage_semantic/p3/
+项目代码/bookcrossing_zhengda/
+bigdata-lab/test.txt
+bigdata-lab/test1.txt

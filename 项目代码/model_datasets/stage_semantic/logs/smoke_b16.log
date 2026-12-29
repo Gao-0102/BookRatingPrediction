@@ -1,0 +1,3 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 6588.38it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (342 > 256). Running this sequence through the model will result in indexing errors
+SMOKE_OK 32 books batch 16 gpu_peak_alloc_gb 0.159 host_ram_min_gb 0.46 elapsed_sec 0.414

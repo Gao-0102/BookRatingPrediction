@@ -1,0 +1,111 @@
+{
+  "created_at_utc": "2026-12-28T06:37:59.775349+00:00",
+  "run_mode": "full",
+  "candidate_universe": {
+    "name": "all_p1_semantic_books",
+    "size": 36044,
+    "in_stage4_book_universe": 33535,
+    "outside_stage4_book_universe": 2509,
+    "note": "无语义图书不进入语义候选集；未声称覆盖全库 270,997 或阶段四 149,734 完整候选空间"
+  },
+  "exclusion": {
+    "source": "stage4_ncf/data/interactions_train.csv",
+    "train_interactions_total": 365398,
+    "semantic_train_interactions": 224183,
+    "rule": "exclude all training interactions (any rating) that have a P1 semantic vector"
+  },
+  "users": {
+    "profile_users": 35306,
+    "top20_users": 35306,
+    "users_with_less_than_20": 0,
+    "short_users": [],
+    "available_semantic_candidates_min": 31895,
+    "available_semantic_candidates_median": 36042.0,
+    "available_semantic_candidates_mean": 36038.247,
+    "available_semantic_candidates_max": 36043,
+    "top20_success_rate": 1.0
+  },
+  "recommendations": {
+    "top_k": 20,
+    "rows_written": 706120,
+    "unique_users_in_csv": 35306,
+    "score_min": 0.21774873,
+    "score_max": 1.00000072,
+    "score_mean": 0.55755634,
+    "nonfinite_scores": 0,
+    "tie_break": "torch.sort(stable=True, descending=True) keeps embedding_index ascending; P1 embedding_index order equals numeric bx_book_id ascending"
+  },
+  "timing": {
+    "setup_before_encoding_sec": 1.311,
+    "encoding_sec": 5.806,
+    "total_run_sec": 7.139,
+    "avg_ms_per_user": 0.164
+  },
+  "memory": {
+    "gpu_before_load": {
+      "free_bytes": 5321523200,
+      "total_bytes": 6438780928,
+      "free_gb": 4.956,
+      "total_gb": 5.997,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0,
+      "allocated_gb": 0.0,
+      "reserved_gb": 0.0
+    },
+    "gpu_after_load": {
+      "free_bytes": 5264900096,
+      "total_bytes": 6438780928,
+      "free_gb": 4.903,
+      "total_gb": 5.997,
+      "allocated_bytes": 55363584,
+      "reserved_bytes": 56623104,
+      "allocated_gb": 0.052,
+      "reserved_gb": 0.053
+    },
+    "gpu_peak_allocated_bytes": 248721408,
+    "gpu_peak_reserved_bytes": 297795584,
+    "gpu_peak_allocated_gb": 0.232,
+    "gpu_peak_reserved_gb": 0.277,
+    "gpu_after": {
+      "free_bytes": 5000658944,
+      "total_bytes": 6438780928,
+      "free_gb": 4.657,
+      "total_gb": 5.997,
+      "allocated_bytes": 63883776,
+      "reserved_bytes": 297795584,
+      "allocated_gb": 0.059,
+      "reserved_gb": 0.277
+    },
+    "host_ram_before": {
+      "total_gb": 15.746,
+      "available_gb": 0.866,
+      "used_gb": 14.88,
+      "process_rss_gb": 0.581
+    },
+    "host_ram_after_load": {
+      "total_gb": 15.746,
+      "available_gb": 0.714,
+      "used_gb": 15.032,
+      "process_rss_gb": 0.75
+    },
+    "host_ram_after": {
+      "total_gb": 15.746,
+      "available_gb": 0.567,
+      "used_gb": 15.179,
+      "process_rss_gb": 0.951
+    },
+    "host_ram_available_min_sampled_gb": 0.567,
+    "process_rss_peak_sampled_gb": 0.951
+  },
+  "config": {
+    "batch_size": 128,
+    "device": "cuda",
+    "similarity": "cosine (dot product of L2-normalized vectors)",
+    "top_k": 20
+  },
+  "output": {
+    "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\predictions\\semantic_recommendations_top20.csv",
+    "size_bytes": 33973556,
+    "sha256": "fd023a5dfab1f4d6f5e6b9521573b32eed70d06eb4f703ce73904d12d25b01bc"
+  }
+}

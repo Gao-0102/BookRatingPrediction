@@ -1,0 +1,245 @@
+{
+  "status": "passed",
+  "created_at_utc": "2026-12-28T06:28:08.543566+00:00",
+  "checks_total": 28,
+  "checks_passed": 28,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "name": "embeddings_ndim_2",
+      "passed": true,
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "name": "embedding_dim_384",
+      "passed": true,
+      "expected": 384,
+      "actual": 384
+    },
+    {
+      "name": "embedding_rows_36044",
+      "passed": true,
+      "expected": 36044,
+      "actual": 36044
+    },
+    {
+      "name": "embedding_dtype_float32",
+      "passed": true,
+      "expected": "float32",
+      "actual": "float32"
+    },
+    {
+      "name": "metadata_encoded_books",
+      "passed": true,
+      "expected": 36044,
+      "actual": 36044
+    },
+    {
+      "name": "metadata_commit_matches_manifest",
+      "passed": true,
+      "expected": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "actual": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    {
+      "name": "mapping_header",
+      "passed": true,
+      "expected": [
+        "embedding_index",
+        "bx_book_id",
+        "title_chars",
+        "author_chars",
+        "cleaned_text_chars",
+        "has_title",
+        "has_author",
+        "description_sha256"
+      ],
+      "actual": [
+        "embedding_index",
+        "bx_book_id",
+        "title_chars",
+        "author_chars",
+        "cleaned_text_chars",
+        "has_title",
+        "has_author",
+        "description_sha256"
+      ]
+    },
+    {
+      "name": "mapping_rows_36044",
+      "passed": true,
+      "expected": 36044,
+      "actual": 36044
+    },
+    {
+      "name": "mapping_rows_equal_embedding_rows",
+      "passed": true,
+      "expected": 36044,
+      "actual": 36044
+    },
+    {
+      "name": "embedding_index_contiguous_0_to_n_minus_1",
+      "passed": true,
+      "expected": "0..36043",
+      "actual": {
+        "min": 0,
+        "max": 36043,
+        "unique": 36044
+      }
+    },
+    {
+      "name": "bx_book_id_unique",
+      "passed": true,
+      "expected": 36044,
+      "actual": 36044
+    },
+    {
+      "name": "bx_book_id_all_numeric",
+      "passed": true,
+      "expected": true,
+      "actual": 0
+    },
+    {
+      "name": "bx_book_id_order_ascending_numeric",
+      "passed": true,
+      "expected": "ascending numeric",
+      "actual": {
+        "first": "99",
+        "last": "270861"
+      }
+    },
+    {
+      "name": "corpus_rows_36044",
+      "passed": true,
+      "expected": 36044,
+      "actual": 36044
+    },
+    {
+      "name": "corpus_mapping_order_identical",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "corpus_mapping_description_hash_identical",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "no_nan_or_inf",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "no_zero_vectors",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "l2_norm_within_1e-4_of_1",
+      "passed": true,
+      "expected": 0,
+      "actual": 0,
+      "detail": {
+        "min": 0.99999988,
+        "max": 1.00000012,
+        "mean": 1.0,
+        "max_abs_deviation": 1.2e-07
+      }
+    },
+    {
+      "name": "bx_book_id_lookup_sample",
+      "passed": true,
+      "expected": true,
+      "actual": true,
+      "detail": {
+        "samples": 204,
+        "failures": []
+      }
+    },
+    {
+      "name": "unified_description_count",
+      "passed": true,
+      "expected": 36044,
+      "actual": 36044
+    },
+    {
+      "name": "embedding_ids_equal_unified_description_ids",
+      "passed": true,
+      "expected": 36044,
+      "actual": 36044
+    },
+    {
+      "name": "stage5_train_unique_books_95591",
+      "passed": true,
+      "expected": 95591,
+      "actual": 95591
+    },
+    {
+      "name": "stage5_train_books_with_desc_28384",
+      "passed": true,
+      "expected": 28384,
+      "actual": 28384
+    },
+    {
+      "name": "stage5_train_books_with_desc_all_matched_to_embedding",
+      "passed": true,
+      "expected": 28384,
+      "actual": 28384
+    },
+    {
+      "name": "rated_books_with_description_33535",
+      "passed": true,
+      "expected": 33535,
+      "actual": 33535
+    },
+    {
+      "name": "train_positive_with_description_134664",
+      "passed": true,
+      "expected": 134664,
+      "actual": 134664
+    },
+    {
+      "name": "test_positive_with_description_3517",
+      "passed": true,
+      "expected": 3517,
+      "actual": 3517
+    }
+  ],
+  "coverage": {
+    "embedding_space": {
+      "books": 36044,
+      "dimension": 384,
+      "dtype": "float32",
+      "file_bytes": 55363712,
+      "file_sha256": "bfc9fb1138604f1ff922a665c5c60764f06ab7b98164a54417e1252e2fbc0d62"
+    },
+    "source_universe": {
+      "unified_books_total": 270997,
+      "books_with_valid_description": 36044,
+      "description_coverage_rate": 0.133005
+    },
+    "rated_universe": {
+      "stage4_rated_books": 149734,
+      "rated_books_with_description": 33535,
+      "description_coverage_rate": 0.223964
+    },
+    "stage5_training": {
+      "unique_train_books": 95591,
+      "train_books_with_description": 28384,
+      "train_books_with_description_matched_to_embedding": 28384,
+      "description_coverage_rate": 0.296932
+    },
+    "stage5_interactions": {
+      "train_positive_total": 213559,
+      "train_positive_with_description": 134664,
+      "description_coverage_rate": 0.63057,
+      "test_positive_total": 5200,
+      "test_positive_with_description": 3517,
+      "test_description_coverage_rate": 0.676346
+    }
+  }
+}

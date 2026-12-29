@@ -1,0 +1,32 @@
+[2026-12-24T11:44:02] existing OL isbn-variants=13403 works=2443; new_saved=0 pages_done=0 target_total=5000
+[2026-12-24T11:44:02] current dedup total estimate = 2443
+[2026-12-24T11:44:06] PAGE_DONE art 1 docs=100 added=87 new_total=2530
+[2026-12-24T11:44:10] PAGE_DONE art 2 docs=100 added=93 new_total=2623
+[2026-12-24T11:44:16] PAGE_DONE music 1 docs=100 added=94 new_total=2717
+[2026-12-24T11:44:21] PAGE_DONE music 2 docs=100 added=91 new_total=2808
+[2026-12-24T11:44:27] PAGE_DONE science 1 docs=100 added=87 new_total=2895
+[2026-12-24T11:44:33] PAGE_DONE science 2 docs=100 added=80 new_total=2975
+[2026-12-24T11:44:36] PAGE_DONE medicine 1 docs=100 added=91 new_total=3066
+[2026-12-24T11:44:40] PAGE_DONE medicine 2 docs=100 added=89 new_total=3155
+[2026-12-24T11:44:44] PAGE_DONE law 1 docs=100 added=76 new_total=3231
+[2026-12-24T11:44:48] PAGE_DONE law 2 docs=100 added=75 new_total=3306
+[2026-12-24T11:44:53] PAGE_DONE travel 1 docs=100 added=95 new_total=3401
+[2026-12-24T11:44:57] PAGE_DONE travel 2 docs=100 added=93 new_total=3494
+[2026-12-24T11:45:01] PAGE_DONE cooking 1 docs=100 added=95 new_total=3589
+[2026-12-24T11:45:05] PAGE_DONE cooking 2 docs=100 added=93 new_total=3682
+[2026-12-24T11:45:08] PAGE_DONE sports 1 docs=100 added=95 new_total=3777
+[2026-12-24T11:45:11] PAGE_DONE sports 2 docs=100 added=99 new_total=3876
+[2026-12-24T11:45:15] PAGE_DONE mathematics 1 docs=100 added=93 new_total=3969
+[2026-12-24T11:45:26] PAGE_DONE mathematics 2 docs=100 added=99 new_total=4068
+[2026-12-24T11:45:30] PAGE_DONE physics 1 docs=100 added=86 new_total=4154
+[2026-12-24T11:45:34] PAGE_DONE physics 2 docs=100 added=92 new_total=4246
+[2026-12-24T11:45:38] PAGE_DONE biology 1 docs=100 added=92 new_total=4338
+[2026-12-24T11:45:41] PAGE_DONE biology 2 docs=100 added=97 new_total=4435
+[2026-12-24T11:45:44] PAGE_DONE chemistry 1 docs=100 added=87 new_total=4522
+[2026-12-24T11:45:48] PAGE_DONE chemistry 2 docs=100 added=82 new_total=4604
+[2026-12-24T11:45:52] PAGE_DONE astronomy 1 docs=100 added=91 new_total=4695
+[2026-12-24T11:45:55] PAGE_DONE astronomy 2 docs=100 added=91 new_total=4786
+[2026-12-24T11:45:59] PAGE_DONE geology 1 docs=100 added=83 new_total=4869
+[2026-12-24T11:46:02] PAGE_DONE geology 2 docs=100 added=78 new_total=4947
+[2026-12-24T11:46:06] PAGE_DONE psychology 1 docs=100 added=93 new_total=5040
+[2026-12-24T11:46:07] FINISHED pages_fetched=29 new_added=2597 dup_skipped=147 no_isbn=156 new_dedup_total=2597 grand_total=5040

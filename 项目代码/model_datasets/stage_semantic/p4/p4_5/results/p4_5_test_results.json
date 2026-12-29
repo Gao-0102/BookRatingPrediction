@@ -1,0 +1,223 @@
+{
+ "schema_version": "p4_5.tests.v1",
+ "generated_at": "2026-12-29T09:21:38.632339+00:00",
+ "passed": 43,
+ "failed": 0,
+ "checks": [
+  {
+   "check": "A1.view_write",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "A2.rating_write",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "A3.favorite_write",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "A4.unfavorite_processed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "A4b.processed_status",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "A5.search_write",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "A12.search_write_ud",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "A13.search_maps_to_books",
+   "passed": true,
+   "detail": "weights=5 matched=5"
+  },
+  {
+   "check": "A14.search_nomatch_no_weight",
+   "passed": true,
+   "detail": "UC weights={}"
+  },
+  {
+   "check": "A6.duplicate_no_double_write",
+   "passed": true,
+   "detail": "before=4 dup=True"
+  },
+  {
+   "check": "A7.invalid_rating_rejected",
+   "passed": true,
+   "detail": "st=400"
+  },
+  {
+   "check": "A8.invalid_user_type_rejected",
+   "passed": true,
+   "detail": "st=400"
+  },
+  {
+   "check": "A9.platform_event_ok",
+   "passed": true,
+   "detail": "st=200"
+  },
+  {
+   "check": "A9b.bx_user_not_in_platform_space",
+   "passed": true,
+   "detail": "st=404"
+  },
+  {
+   "check": "A10.b_rating9_write",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "A11.b_rating2_write",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "B1.view_changed_interest",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "B2.favorite_positive",
+   "passed": true,
+   "detail": "weight(A1)=1.1"
+  },
+  {
+   "check": "B3.unfavorite_reverts",
+   "passed": true,
+   "detail": "weight(A2)=None"
+  },
+  {
+   "check": "B4.rating_differs",
+   "passed": true,
+   "detail": "B weights={'86047': 0.8, '170590': -0.6}"
+  },
+  {
+   "check": "B5.duplicate_no_reaccumulate",
+   "passed": true,
+   "detail": "st=200 w=1.1 v=4"
+  },
+  {
+   "check": "B6.version_increments",
+   "passed": true,
+   "detail": "A version=4 (view+rating+favorite+unfavorite)"
+  },
+  {
+   "check": "C1.pending_tasks_created",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "C2.worker_claims_and_succeeds",
+   "passed": true,
+   "detail": "statuses={'p45t_a1': 'success', 'p45t_a2': 'success', 'p45t_a3': 'success', 'p45t_a4': 'success', 'p45t_a5': 'success', 'p45t_a12': 'success', 'p45t_a9p': 'success', 'p45t_b1': 'success', 'p45t_b2': 'success'}"
+  },
+  {
+   "check": "C3a.two_pending",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "C3b.merged_to_newest",
+   "passed": true,
+   "detail": "merged_into=rec_p45t_c3b"
+  },
+  {
+   "check": "C4.failure_retries_then_failed",
+   "passed": true,
+   "detail": "status=failed retries=3 err=KeyError: 'payload missing user_id/user_id_type'"
+  },
+  {
+   "check": "C5.stale_processing_requeued",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "D1.independent_batches",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "D2.new_behavior_affects_results",
+   "passed": true,
+   "detail": "A top1=1038"
+  },
+  {
+   "check": "D3.different_interests_differ",
+   "passed": true,
+   "detail": "overlap=0/20"
+  },
+  {
+   "check": "D4.excluded_books_absent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "D5.reason_consistent",
+   "passed": true,
+   "detail": "semantic=20 fallback=0"
+  },
+  {
+   "check": "D6.cold_user_popular_fallback",
+   "passed": true,
+   "detail": "top1=38739"
+  },
+  {
+   "check": "D7.task_endpoint_and_api_query",
+   "passed": true,
+   "detail": "task=success batch=31c0b900"
+  },
+  {
+   "check": "D8.search_driven_semantic_recommendation",
+   "passed": true,
+   "detail": "UD semantic=20/20 UC fallback=20"
+  },
+  {
+   "check": "E1.p4_4_regression_26",
+   "passed": true,
+   "detail": "== 26 passed / 0 failed =="
+  },
+  {
+   "check": "E2.old_api_ok",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "E3.p4_3_batches_unchanged",
+   "passed": true,
+   "detail": "{'3f031fe4-f877-41f3-b766-d9f57b8cd782': (940400, 47020), 'c2c1dc74-bd4e-4983-be9d-f800b296fe0b': (706120, 35306)}"
+  },
+  {
+   "check": "E4.old_12_tables_unchanged",
+   "passed": true,
+   "detail": "diff=[]"
+  },
+  {
+   "check": "E5.p1p2p3_hashes_unchanged",
+   "passed": true,
+   "detail": "changed=[]"
+  },
+  {
+   "check": "E6.api_container_up",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "E7.worker_independent",
+   "passed": true,
+   "detail": "worker rounds=6（独立进程 start/exit 正常）"
+  }
+ ]
+}

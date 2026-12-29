@@ -1,0 +1,274 @@
+{
+ "schema_version": "p4.manifest.v1",
+ "model_id": "semantic.encoder_minilm",
+ "model_name": "MiniLM 语义编码器（依赖登记）",
+ "aliases": [
+  "rec.semantic_v1 的编码器依赖"
+ ],
+ "algorithm": "sentence-transformers/all-MiniLM-L6-v2",
+ "stage": "stage_semantic_p1",
+ "version": "v1.0.0-p1",
+ "artifact_type": "encoder",
+ "created_at": "2026-12-29T06:48:41.485929+00:00",
+ "training_data_version": {
+  "encoding_corpus": {
+   "path": "项目代码/model_datasets/stage_semantic/embeddings/encoding_corpus.jsonl",
+   "sha256": "8eaff4e44c147a548edc273719ed86dc980d277d7bd53404edfab53ac7fee774"
+  }
+ },
+ "feature_version": {
+  "name": "title+author+cleaned_text; max_len=256; masked mean pooling; L2",
+  "truncation": "5,882 本（16.3189%）截断"
+ },
+ "id_mapping_version": {
+  "book_embedding_mapping": {
+   "path": "项目代码/model_datasets/stage_semantic/mappings/book_embedding_mapping.csv",
+   "sha256": "fbd65eb427b30c439956195fe2ca917d253fae5d5883365045ab561ccb47ee3c"
+  }
+ },
+ "dependency_version": {
+  "runtime": {
+   "python": "3.11.3",
+   "torch": "2.11.0+cu126",
+   "transformers": "5.8.0",
+   "numpy": "2.2.6",
+   "sentence-transformers": "未安装（直接使用 transformers BertModel）"
+  },
+  "model_commit": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+ },
+ "device_requirement": "cuda_6gb（GPU 编码实测峰值 0.159 GB；CPU 编码未实测）",
+ "eval_protocol": "p1_unsupervised_28checks",
+ "artifacts": [
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/.gitignore",
+   "size_bytes": 1,
+   "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/CACHEDIR.TAG",
+   "size_bytes": 195,
+   "sha256": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/1_Pooling/config.json.lock",
+   "size_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/1_Pooling/config.json.metadata",
+   "size_bytes": 104,
+   "sha256": "c880f20d271a2954bf9767d3b28954ce636587e4a31a66614f1ce78375770d79",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/README.md.lock",
+   "size_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/README.md.metadata",
+   "size_bytes": 103,
+   "sha256": "656ec3bc9dc4e459f1a4ce67eb4892824da943989ec3c1b7dc7448ba6ed6bc1f",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/config.json.metadata",
+   "size_bytes": 104,
+   "sha256": "daa7cecc8521fba5b024002db4528309982a3f73836e44c0b0be4a75d9d5e689",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/model.safetensors.lock",
+   "size_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/model.safetensors.metadata",
+   "size_bytes": 128,
+   "sha256": "0440741184f8532098d80fc6610b3523f7c93b6ff6ea0108a773f3bc1eb95d90",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/modules.json.metadata",
+   "size_bytes": 104,
+   "sha256": "4bd8a3cac9e29ef3aadd3a345ed3d3c13e49940e8f6216249253715ca419eaea",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/sentence_bert_config.json.metadata",
+   "size_bytes": 103,
+   "sha256": "c37173dc2a50ebb64e2e6c57eb81c000296fb733998437a24e40285f376a6971",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/special_tokens_map.json.metadata",
+   "size_bytes": 103,
+   "sha256": "335c31e2b3bd1d92aa534004007c463485d898da33c41f679dcfc826101d7aaf",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/tokenizer.json.metadata",
+   "size_bytes": 104,
+   "sha256": "a3323234c8ba5e0168aeb5fa5f2bcf40dc21f685875a1a8a1cb8cd1bdadf1b75",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/tokenizer_config.json.metadata",
+   "size_bytes": 104,
+   "sha256": "197cbd0ce2c920efa6bb047043b668b95a5a8afcbcbc6bdf4ed84abf64bfad0c",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/.cache/huggingface/download/vocab.txt.metadata",
+   "size_bytes": 104,
+   "sha256": "7a501ee534b7770440ece8956560c8dee28e3ee4eb31558358866d842cf37e0c",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/1_Pooling/config.json",
+   "size_bytes": 190,
+   "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/README.md",
+   "size_bytes": 10502,
+   "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/config.json",
+   "size_bytes": 612,
+   "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/model.safetensors",
+   "size_bytes": 90868376,
+   "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/modules.json",
+   "size_bytes": 349,
+   "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/sentence_bert_config.json",
+   "size_bytes": 53,
+   "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/special_tokens_map.json",
+   "size_bytes": 112,
+   "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/tokenizer.json",
+   "size_bytes": 466247,
+   "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/tokenizer_config.json",
+   "size_bytes": 350,
+   "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+   "exists": true
+  },
+  {
+   "role": "encoder_files",
+   "path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/vocab.txt",
+   "size_bytes": 231508,
+   "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+   "exists": true
+  },
+  {
+   "role": "book_embeddings",
+   "path": "项目代码/model_datasets/stage_semantic/embeddings/book_embeddings.npy",
+   "size_bytes": 55363712,
+   "sha256": "bfc9fb1138604f1ff922a665c5c60764f06ab7b98164a54417e1252e2fbc0d62",
+   "exists": true
+  },
+  {
+   "role": "p1_config",
+   "path": "项目代码/model_datasets/stage_semantic/configs/model_e1_minilm.json",
+   "size_bytes": 984,
+   "sha256": "225c3da757bca7ee337c4a29d7f634dd537661e70bba895b31d80dae81eea0df",
+   "exists": true
+  },
+  {
+   "role": "embedding_metadata",
+   "path": "项目代码/model_datasets/stage_semantic/results/embedding_metadata.json",
+   "size_bytes": 5279,
+   "sha256": "f0061aab2df3d36083df1abd94398cfeb6f14beb1bec52efa1c6d283989ea7d3",
+   "exists": true
+  },
+  {
+   "role": "file_manifest",
+   "path": "项目代码/model_datasets/stage_semantic/results/file_manifest.json",
+   "size_bytes": 6707,
+   "sha256": "88f0c7345e41f040eaeffe4cbb2b4056f73012a4f13ac0139e33db1087fad8e7",
+   "exists": true
+  },
+  {
+   "role": "download_manifest",
+   "path": "项目代码/model_datasets/stage_semantic/results/model_download_manifest.json",
+   "size_bytes": 2729,
+   "sha256": "2bbcc42011d1c69da4d9338134525821403404dfd841f60e27fa5173b9594e55",
+   "exists": true
+  },
+  {
+   "role": "corpus_audit",
+   "path": "项目代码/model_datasets/stage_semantic/results/corpus_alignment_audit.json",
+   "size_bytes": 1124,
+   "sha256": "7467ee7ae07ea612d027fa564012fc76e81a0d4945e6e2e76eaa107106c1d14a",
+   "exists": true
+  }
+ ],
+ "checkpoint_path": "项目代码/model_datasets/stage_semantic/model/all-MiniLM-L6-v2/model.safetensors",
+ "checkpoint_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+ "artifact_status": "complete",
+ "status_at_registration": "registered",
+ "known_limitations": [
+  "P4 阶段仅作依赖登记，不用于在线编码",
+  "API 容器无 transformers/numpy/torch",
+  "sentence-transformers 未安装，P1 直接使用 transformers BertModel"
+ ],
+ "source_evidence": [
+  "P1 编码报告 28/28",
+  "file_manifest.json 31/31",
+  "P4-0 §5"
+ ]
+}

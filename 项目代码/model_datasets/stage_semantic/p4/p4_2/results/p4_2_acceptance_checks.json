@@ -1,0 +1,102 @@
+{
+ "schema_version": "p4_2.acceptance.v1",
+ "generated_at_utc": "2026-12-29T07:15:56.929949+00:00",
+ "overall": "passed",
+ "checks": [
+  {
+   "check": "1.ten_new_tables_exist",
+   "passed": true,
+   "detail": "missing=[]"
+  },
+  {
+   "check": "2.idempotent_rerun",
+   "passed": true,
+   "detail": "err=None; table_count=22"
+  },
+  {
+   "check": "3.old_tables_structure_unchanged",
+   "passed": true,
+   "detail": "checked=12; diff=[]"
+  },
+  {
+   "check": "4.old_tables_rowcount_unchanged",
+   "passed": true,
+   "detail": "diff=[]"
+  },
+  {
+   "check": "5.registry_rows_saved",
+   "passed": true,
+   "detail": "rows=19; missing=[]; lightgcn_sha_ok=True; extra_ok=True"
+  },
+  {
+   "check": "6.registry_status_matches_p4_1",
+   "passed": true,
+   "detail": "mismatch=[]"
+  },
+  {
+   "check": "6b.status_distribution",
+   "passed": true,
+   "detail": "{'experimental': 6, 'unavailable': 2, 'registered': 8, 'validated': 3}"
+  },
+  {
+   "check": "6c.registry_events",
+   "passed": true,
+   "detail": "expect 22 (19 register + 3 status_change)"
+  },
+  {
+   "check": "7.batch_item_support_three_sources",
+   "passed": true,
+   "detail": "('popularity', 3, 'popularity_count,semantic_cosine,lightgcn_score')"
+  },
+  {
+   "check": "7b.reason_join_ok",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "9.basic_crud_select",
+   "passed": true,
+   "detail": "insert+select ok"
+  },
+  {
+   "check": "8a.fk_item_batch_enforced",
+   "passed": true,
+   "detail": "errno=1452"
+  },
+  {
+   "check": "8b.unique_item_rank_enforced",
+   "passed": true,
+   "detail": "no existing batch; covered by txn dup test"
+  },
+  {
+   "check": "8c.check_batch_status_enforced",
+   "passed": true,
+   "detail": "errno=3819"
+  },
+  {
+   "check": "8d.check_registry_status_enforced",
+   "passed": true,
+   "detail": "errno=3819"
+  },
+  {
+   "check": "8e.fk_event_registry_enforced",
+   "passed": true,
+   "detail": "errno=1452"
+  },
+  {
+   "check": "8f.batch_pk_enforced",
+   "passed": true,
+   "detail": "duplicate batch_id rejected in txn"
+  },
+  {
+   "check": "9b.test_data_rolled_back",
+   "passed": true,
+   "detail": "batch=0, item=0, reason=0"
+  },
+  {
+   "check": "9c.registry_persists_after_rollback",
+   "passed": true,
+   "detail": ""
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "schema_version": "p4.manifest.v1",
+ "model_id": "rec.itemknn",
+ "model_name": "ItemKNN（阶段五基线，K=80）",
+ "aliases": [],
+ "algorithm": "ItemKNN",
+ "stage": "stage5_lightgcn",
+ "version": "v1.0.0-stage5",
+ "artifact_type": "model_checkpoint",
+ "created_at": "2026-12-29T06:48:41.485929+00:00",
+ "training_data_version": {
+  "train_positive": {
+   "path": "项目代码/model_datasets/stage5_lightgcn/data/train_positive.csv",
+   "sha256": "eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176"
+  }
+ },
+ "feature_version": {
+  "name": "item-item cosine top-80",
+  "scaler": "none_needed"
+ },
+ "id_mapping_version": {
+  "user_id_map": {
+   "path": "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+   "sha256": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8"
+  },
+  "book_id_map": {
+   "path": "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json",
+   "sha256": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+  }
+ },
+ "dependency_version": {
+  "trained_on": {
+   "python": "3.13.14",
+   "torch": "2.16.0+cpu",
+   "numpy": "2.5.5"
+  }
+ },
+ "device_requirement": "cpu",
+ "eval_protocol": "stage5_100cand_test_seed4242",
+ "artifacts": [
+  {
+   "role": "similarity_npz",
+   "path": "项目代码/model_datasets/stage5_lightgcn/models/itemknn_similarity_top80.npz",
+   "size_bytes": 9518834,
+   "sha256": "adcb4ebcd8134c678959f13d684b62358c34cde69b99a7d01541fb1375230956",
+   "exists": true
+  },
+  {
+   "role": "model_code",
+   "path": "项目代码/model_datasets/stage5_lightgcn/models/itemknn.py",
+   "size_bytes": 4481,
+   "sha256": "b6e5c628d670171ec8325e8fc9aaec2351dddccbd3adf1f1326d8f3289e8f2eb",
+   "exists": true
+  },
+  {
+   "role": "metrics",
+   "path": "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json",
+   "size_bytes": 8259,
+   "sha256": "4efcad8b15dca952a10b4ded2d45307c4dee2fae8f3d6ea265a7b22936b9cb66",
+   "exists": true
+  }
+ ],
+ "checkpoint_path": "项目代码/model_datasets/stage5_lightgcn/models/itemknn_similarity_top80.npz",
+ "checkpoint_sha256": "adcb4ebcd8134c678959f13d684b62358c34cde69b99a7d01541fb1375230956",
+ "artifact_status": "complete",
+ "status_at_registration": "registered",
+ "known_limitations": [
+  "仅基线对照（Test R@20 0.2953）",
+  "冷图书 R@20 0.1848 但整体过低",
+  "P4-1 未实现适配器"
+ ],
+ "source_evidence": [
+  "P4-0 p4_model_registry_design.md §5",
+  "stage5 metrics_summary.json"
+ ]
+}

@@ -1,0 +1,33 @@
+{
+  "embedding_space": {
+    "books": 36044,
+    "dimension": 384,
+    "dtype": "float32",
+    "file_bytes": 55363712,
+    "file_sha256": "bfc9fb1138604f1ff922a665c5c60764f06ab7b98164a54417e1252e2fbc0d62"
+  },
+  "source_universe": {
+    "unified_books_total": 270997,
+    "books_with_valid_description": 36044,
+    "description_coverage_rate": 0.133005
+  },
+  "rated_universe": {
+    "stage4_rated_books": 149734,
+    "rated_books_with_description": 33535,
+    "description_coverage_rate": 0.223964
+  },
+  "stage5_training": {
+    "unique_train_books": 95591,
+    "train_books_with_description": 28384,
+    "train_books_with_description_matched_to_embedding": 28384,
+    "description_coverage_rate": 0.296932
+  },
+  "stage5_interactions": {
+    "train_positive_total": 213559,
+    "train_positive_with_description": 134664,
+    "description_coverage_rate": 0.63057,
+    "test_positive_total": 5200,
+    "test_positive_with_description": 3517,
+    "test_description_coverage_rate": 0.676346
+  }
+}

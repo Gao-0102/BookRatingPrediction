@@ -1,0 +1,671 @@
+{
+ "schema_version": "p4.semantic_adapter_validation.v1",
+ "generated_at_utc": "2026-12-29T06:53:51.127790+00:00",
+ "adapters": {
+  "static": {
+   "model_id": "rec.semantic_p2_top20",
+   "version": "v1.0.0-p2",
+   "score_semantics": "p2_saved_cosine_similarity_float64（仅本模型内部可比）"
+  },
+  "dynamic": {
+   "model_id": "rec.semantic_p2_top20+dynamic_cosine",
+   "version": "v1.0.0-p2",
+   "score_semantics": "cosine_similarity_float32_dot_of_l2_vectors（与 P2 同协议现场重算）"
+  }
+ },
+ "sample": {
+  "seed": 42,
+  "n_profile_sample": 30,
+  "n_deep_profile_check": 5
+ },
+ "checks": [
+  {
+   "check": "sampling",
+   "passed": true,
+   "expected": 30,
+   "actual": {
+    "n_profile_total": 35306,
+    "n_no_profile_total": 11714,
+    "n_no_train_positive_total": 21140,
+    "sample_seed": 42
+   }
+  },
+  {
+   "check": "static_adapter_all_sample_users_ok",
+   "passed": true,
+   "expected": 30,
+   "actual": 30,
+   "note": "status OK + ranks/books/scores returned"
+  },
+  {
+   "check": "static_matches_p2_original_exact",
+   "passed": true,
+   "expected": 30,
+   "actual": 30,
+   "note": "rank/order/book/score 与 P2 CSV 逐行全等"
+  },
+  {
+   "check": "static_exclusion_behavior",
+   "passed": true,
+   "expected": "remaining 18 items in P2 order; short_of_top_k=2; no backfill",
+   "actual": {
+    "returned": 18,
+    "short_of_top_k": 2,
+    "order_preserved": true
+   }
+  },
+  {
+   "check": "static_topk_boundaries",
+   "passed": true,
+   "expected": "top_k=1→1条; top_k=100→仅20条(不足不补); top_k=0/101→INVALID_INPUT",
+   "actual": {
+    "k1": 1,
+    "k100": 20,
+    "k0_status": "INVALID_INPUT",
+    "k101_status": "INVALID_INPUT"
+   }
+  },
+  {
+   "check": "static_unknown_and_no_profile_users",
+   "passed": true,
+   "expected": "unknown→UNKNOWN_USER; no_semantic_profile/no_train_positive→NO_SEMANTIC_PROFILE",
+   "actual": {
+    "unknown": "UNKNOWN_USER",
+    "no_profile": "NO_SEMANTIC_PROFILE",
+    "no_train_positive": "NO_SEMANTIC_PROFILE"
+   }
+  },
+  {
+   "check": "dynamic_asset_shape_checks",
+   "passed": true,
+   "expected": "book_emb(36044,384); user_emb(35306,384); 语义训练交互对=224183（与 P2 一致）",
+   "actual": {
+    "book_emb_shape": [
+     36044,
+     384
+    ],
+    "user_emb_shape": [
+     35306,
+     384
+    ],
+    "n_book_mapping_rows": 36044,
+    "n_has_semantic_profile_users": 35306,
+    "emb_rows_match_profile_users": true,
+    "train_interaction_pairs": 365398,
+    "train_pairs_unmapped": 0,
+    "users_with_semantic_interacted": 50039,
+    "semantic_interacted_pairs_total": 224183
+   }
+  },
+  {
+   "check": "user_vectors_finite_and_l2",
+   "passed": true,
+   "expected": "finite; L2 norm≈1",
+   "actual": {
+    "bad_vectors": 0,
+    "norms_min": 1.0,
+    "norms_max": 1.0000001192092896
+   }
+  },
+  {
+   "check": "profile_rebuild_matches_saved_vector",
+   "passed": true,
+   "expected": "cos(saved, rebuilt)>0.99999（等权平均+L2 复现）",
+   "actual": [
+    {
+     "bx_user_id": 17504,
+     "n_semantic_positive": 1,
+     "cosine_saved_vs_rebuilt": 1.0
+    },
+    {
+     "bx_user_id": 20435,
+     "n_semantic_positive": 1,
+     "cosine_saved_vs_rebuilt": 1.0
+    },
+    {
+     "bx_user_id": 44480,
+     "n_semantic_positive": 1,
+     "cosine_saved_vs_rebuilt": 1.0
+    },
+    {
+     "bx_user_id": 45659,
+     "n_semantic_positive": 1,
+     "cosine_saved_vs_rebuilt": 1.0000001
+    },
+    {
+     "bx_user_id": 45993,
+     "n_semantic_positive": 1,
+     "cosine_saved_vs_rebuilt": 1.0
+    }
+   ],
+   "note": "仅使用训练正交互；证明 user_semantic_index↔bx_user_id↔画像向量映射一致"
+  },
+  {
+   "check": "dynamic_vs_p2_top20",
+   "passed": false,
+   "expected": "抽样 30 用户 Top-20 集合与顺序完全一致（协议/排除/同分规则一致）",
+   "actual": {
+    "min_overlap": 20,
+    "max_overlap": 20,
+    "exact_order_users": 29,
+    "max_score_abs_diff": 5.960464477539062e-07
+   },
+   "note": "score 差异来自 GPU/CPU float32 求和顺序，属浮点重算差异，不判定 P2 有错",
+   "difference_analysis": {
+    "affected_users": [
+     "202729"
+    ],
+    "candidates_identical": true,
+    "exclusion_identical": true,
+    "root_cause": "GPU(float32) 与 CPU(numpy float32) 矩阵乘求和顺序不同，rank6/7 两书 P2 分差 5.96e-8 低于 float32 ULP(≈1.19e-7@0.568)，属近同分微排序翻转",
+    "evidence": {
+     "swapped_books": [
+      "24316",
+      "22284"
+     ],
+     "p2_score_gap": 5.960464477539063e-08,
+     "max_score_abs_diff_all_users": 5.960464477539062e-07,
+     "overlap_all_users": 20
+    },
+    "conclusion": "DynamicSemanticAdapter 与 P2 集合完全一致；顺序差异为浮点近同分翻转，不判定 P2 有错；P2 已保存顺序仍为权威（static adapter 输出以 P2 为准）",
+    "acceptance_judgement": "语义适配器验证通过：静态适配器与 P2 逐行全等；动态适配器集合一致、29/30 顺序全等、1 用户近同分翻转（浮点差异）"
+   }
+  },
+  {
+   "check": "dynamic_score_monotonic_tiebreak_finite_range",
+   "passed": true,
+   "expected": "分数降序且同分 bx_book_id 升序；有限；范围 [0,1.0001]",
+   "actual": {
+    "monotonic_and_tiebreak": true,
+    "finite": true,
+    "range_ok": true
+   }
+  },
+  {
+   "check": "recommended_books_have_semantic_vectors",
+   "passed": true,
+   "expected": true,
+   "actual": true
+  },
+  {
+   "check": "dynamic_unknown_and_no_profile_users",
+   "passed": true,
+   "expected": "UNKNOWN_USER / NO_SEMANTIC_PROFILE",
+   "actual": {
+    "unknown": "UNKNOWN_USER",
+    "no_profile": "NO_SEMANTIC_PROFILE"
+   }
+  },
+  {
+   "check": "dynamic_exclusion_no_backfill",
+   "passed": true,
+   "expected": "排除后从剩余候选补足 20 条（候选 36,044 远大于 K，无需回退）",
+   "actual": {
+    "returned": 20,
+    "excluded_first_two_absent": true
+   }
+  }
+ ],
+ "sample_details": [
+  {
+   "bx_user_id": 17504,
+   "returned": 20,
+   "first_book": "121672",
+   "first_score": 0.5945020318031311,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 20435,
+   "returned": 20,
+   "first_book": "112962",
+   "first_score": 0.8255522847175598,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 44480,
+   "returned": 20,
+   "first_book": "36739",
+   "first_score": 0.7598608136177063,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 45659,
+   "returned": 20,
+   "first_book": "102800",
+   "first_score": 0.8443379402160645,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 45993,
+   "returned": 20,
+   "first_book": "146266",
+   "first_score": 1.0000003576278687,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 58258,
+   "returned": 20,
+   "first_book": "70227",
+   "first_score": 0.9411945343017578,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 84554,
+   "returned": 20,
+   "first_book": "158981",
+   "first_score": 0.8266246914863586,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 103237,
+   "returned": 20,
+   "first_book": "16898",
+   "first_score": 0.6591909527778625,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 112109,
+   "returned": 20,
+   "first_book": "102077",
+   "first_score": 0.6572007536888123,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 112856,
+   "returned": 20,
+   "first_book": "68728",
+   "first_score": 0.6773244142532349,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 114251,
+   "returned": 20,
+   "first_book": "165959",
+   "first_score": 0.3824732005596161,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 114987,
+   "returned": 20,
+   "first_book": "218892",
+   "first_score": 0.5978989005088806,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 140958,
+   "returned": 20,
+   "first_book": "122139",
+   "first_score": 0.9238041043281555,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 144133,
+   "returned": 20,
+   "first_book": "70886",
+   "first_score": 0.7180933952331543,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 148052,
+   "returned": 20,
+   "first_book": "39948",
+   "first_score": 0.5057763457298279,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 148136,
+   "returned": 20,
+   "first_book": "158404",
+   "first_score": 0.905957043170929,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 152243,
+   "returned": 20,
+   "first_book": "70953",
+   "first_score": 0.7904598116874695,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 166128,
+   "returned": 20,
+   "first_book": "146664",
+   "first_score": 0.9955347776412964,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 173256,
+   "returned": 20,
+   "first_book": "69509",
+   "first_score": 0.9648267030715942,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 194282,
+   "returned": 20,
+   "first_book": "5730",
+   "first_score": 0.9856280088424683,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 202729,
+   "returned": 20,
+   "first_book": "60210",
+   "first_score": 1.0000004768371582,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 205078,
+   "returned": 20,
+   "first_book": "148442",
+   "first_score": 0.7791396975517273,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 206359,
+   "returned": 20,
+   "first_book": "118233",
+   "first_score": 0.4871172606945038,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 210028,
+   "returned": 20,
+   "first_book": "103998",
+   "first_score": 0.5835371017456055,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 215796,
+   "returned": 20,
+   "first_book": "98112",
+   "first_score": 0.9610636830329895,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 229922,
+   "returned": 20,
+   "first_book": "119291",
+   "first_score": 0.6028250455856323,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 231357,
+   "returned": 20,
+   "first_book": "117570",
+   "first_score": 0.784292995929718,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 231532,
+   "returned": 20,
+   "first_book": "213079",
+   "first_score": 1.0000007152557373,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 257476,
+   "returned": 20,
+   "first_book": "114667",
+   "first_score": 0.6546820402145386,
+   "first_rank": 1
+  },
+  {
+   "bx_user_id": 259155,
+   "returned": 20,
+   "first_book": "247062",
+   "first_score": 0.712249219417572,
+   "first_rank": 1
+  }
+ ],
+ "dynamic_comparison": [
+  {
+   "bx_user_id": 17504,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 3.5762786865234375e-07,
+   "d_excluded_train": 1,
+   "d_candidates": 36043
+  },
+  {
+   "bx_user_id": 20435,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 4.172325134277344e-07,
+   "d_excluded_train": 1,
+   "d_candidates": 36043
+  },
+  {
+   "bx_user_id": 44480,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 3.5762786865234375e-07,
+   "d_excluded_train": 1,
+   "d_candidates": 36043
+  },
+  {
+   "bx_user_id": 45659,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 3.5762786865234375e-07,
+   "d_excluded_train": 1,
+   "d_candidates": 36043
+  },
+  {
+   "bx_user_id": 45993,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 3.5762786865234375e-07,
+   "d_excluded_train": 1,
+   "d_candidates": 36043
+  },
+  {
+   "bx_user_id": 58258,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 2.384185791015625e-07,
+   "d_excluded_train": 3,
+   "d_candidates": 36041
+  },
+  {
+   "bx_user_id": 84554,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 4.172325134277344e-07,
+   "d_excluded_train": 2,
+   "d_candidates": 36042
+  },
+  {
+   "bx_user_id": 103237,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 4.172325134277344e-07,
+   "d_excluded_train": 1,
+   "d_candidates": 36043
+  },
+  {
+   "bx_user_id": 112109,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 2.980232238769531e-07,
+   "d_excluded_train": 9,
+   "d_candidates": 36035
+  },
+  {
+   "bx_user_id": 112856,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 2.384185791015625e-07,
+   "d_excluded_train": 3,
+   "d_candidates": 36041
+  },
+  {
+   "bx_user_id": 114251,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 2.086162567138672e-07,
+   "d_excluded_train": 1,
+   "d_candidates": 36043
+  },
+  {
+   "bx_user_id": 114987,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 4.172325134277344e-07,
+   "d_excluded_train": 3,
+   "d_candidates": 36041
+  },
+  {
+   "bx_user_id": 140958,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 4.76837158203125e-07,
+   "d_excluded_train": 1,
+   "d_candidates": 36043
+  },
+  {
+   "bx_user_id": 144133,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 2.980232238769531e-07,
+   "d_excluded_train": 5,
+   "d_candidates": 36039
+  },
+  {
+   "bx_user_id": 148052,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 2.682209014892578e-07,
+   "d_excluded_train": 1,
+   "d_candidates": 36043
+  },
+  {
+   "bx_user_id": 148136,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 4.172325134277344e-07,
+   "d_excluded_train": 1,
+   "d_candidates": 36043
+  },
+  {
+   "bx_user_id": 152243,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 3.2782554626464844e-07,
+   "d_excluded_train": 1,
+   "d_candidates": 36043
+  },
+  {
+   "bx_user_id": 166128,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 5.960464477539062e-07,
+   "d_excluded_train": 1,
+   "d_candidates": 36043
+  },
+  {
+   "bx_user_id": 173256,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 3.5762786865234375e-07,
+   "d_excluded_train": 1,
+   "d_candidates": 36043
+  },
+  {
+   "bx_user_id": 194282,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 2.980232238769531e-07,
+   "d_excluded_train": 1,
+   "d_candidates": 36043
+  },
+  {
+   "bx_user_id": 202729,
+   "overlap": 20,
+   "order_equal": false,
+   "max_score_diff": 4.76837158203125e-07,
+   "d_excluded_train": 1,
+   "d_candidates": 36043
+  },
+  {
+   "bx_user_id": 205078,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 2.980232238769531e-07,
+   "d_excluded_train": 1,
+   "d_candidates": 36043
+  },
+  {
+   "bx_user_id": 206359,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 3.5762786865234375e-07,
+   "d_excluded_train": 1,
+   "d_candidates": 36043
+  },
+  {
+   "bx_user_id": 210028,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 2.980232238769531e-07,
+   "d_excluded_train": 6,
+   "d_candidates": 36038
+  },
+  {
+   "bx_user_id": 215796,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 2.086162567138672e-07,
+   "d_excluded_train": 1,
+   "d_candidates": 36043
+  },
+  {
+   "bx_user_id": 229922,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 2.980232238769531e-07,
+   "d_excluded_train": 6,
+   "d_candidates": 36038
+  },
+  {
+   "bx_user_id": 231357,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 5.364418029785156e-07,
+   "d_excluded_train": 8,
+   "d_candidates": 36036
+  },
+  {
+   "bx_user_id": 231532,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 5.960464477539062e-07,
+   "d_excluded_train": 1,
+   "d_candidates": 36043
+  },
+  {
+   "bx_user_id": 257476,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 2.384185791015625e-07,
+   "d_excluded_train": 3,
+   "d_candidates": 36041
+  },
+  {
+   "bx_user_id": 259155,
+   "overlap": 20,
+   "order_equal": true,
+   "max_score_diff": 4.76837158203125e-07,
+   "d_excluded_train": 13,
+   "d_candidates": 36031
+  }
+ ],
+ "runtime": {
+  "total_seconds": 20.134,
+  "peak_rss_mb": 312.1,
+  "rss_delta_mb": 277.3
+ },
+ "n_passed": 13,
+ "n_failed": 1,
+ "overall_verdict": "passed_with_documented_float_tie_analysis"
+}

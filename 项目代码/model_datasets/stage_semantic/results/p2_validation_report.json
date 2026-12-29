@@ -1,0 +1,481 @@
+{
+  "status": "passed",
+  "created_at_utc": "2026-12-28T06:39:38.765846+00:00",
+  "checks_total": 62,
+  "checks_passed": 62,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "name": "p1_manifest_all_files_unchanged",
+      "passed": true,
+      "expected": 0,
+      "actual": 0,
+      "detail": {
+        "checked": 31,
+        "bad": []
+      }
+    },
+    {
+      "name": "p1_embedding_dim_384",
+      "passed": true,
+      "expected": [
+        36044,
+        384
+      ],
+      "actual": [
+        36044,
+        384
+      ]
+    },
+    {
+      "name": "p1_embedding_dtype_float32",
+      "passed": true,
+      "expected": "float32",
+      "actual": "float32"
+    },
+    {
+      "name": "p1_semantic_books_36044",
+      "passed": true,
+      "expected": 36044,
+      "actual": 36044
+    },
+    {
+      "name": "stage4_maps_sizes",
+      "passed": true,
+      "expected": [
+        149734,
+        68160
+      ],
+      "actual": [
+        149734,
+        68160
+      ]
+    },
+    {
+      "name": "user_mapping_header",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "user_mapping_rows_68160",
+      "passed": true,
+      "expected": 68160,
+      "actual": 68160
+    },
+    {
+      "name": "user_mapping_user_index_0_to_68159",
+      "passed": true,
+      "expected": "0..68159",
+      "actual": {
+        "first": 0,
+        "last": 68159,
+        "unique": 68160
+      }
+    },
+    {
+      "name": "user_mapping_bx_user_id_matches_stage4",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "user_mapping_bx_user_id_unique",
+      "passed": true,
+      "expected": 68160,
+      "actual": 68160
+    },
+    {
+      "name": "status_counts",
+      "passed": true,
+      "expected": {
+        "has_semantic_profile": 35306,
+        "no_semantic_profile": 11714,
+        "no_train_positive": 21140
+      },
+      "actual": {
+        "has_semantic_profile": 35306,
+        "no_semantic_profile": 11714,
+        "no_train_positive": 21140
+      }
+    },
+    {
+      "name": "profile_index_contiguous_0_to_35305",
+      "passed": true,
+      "expected": "0..35305",
+      "actual": {
+        "count": 35306,
+        "min": 0,
+        "max": 35305
+      }
+    },
+    {
+      "name": "profile_users_ascending_by_index",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "no_semantic_profile_rows_have_no_index",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "no_train_positive_rows_have_no_index",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "train_positive_rows_213559",
+      "passed": true,
+      "expected": 213559,
+      "actual": 213559
+    },
+    {
+      "name": "train_positive_users_47020",
+      "passed": true,
+      "expected": 47020,
+      "actual": 47020
+    },
+    {
+      "name": "train_positive_semantic_users_35306",
+      "passed": true,
+      "expected": 35306,
+      "actual": 35306
+    },
+    {
+      "name": "mapping_num_train_positive_matches_recompute",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "mapping_num_semantic_positive_matches_recompute",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "profile_users_match_recomputed",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "user_embeddings_shape_35306x384",
+      "passed": true,
+      "expected": [
+        35306,
+        384
+      ],
+      "actual": [
+        35306,
+        384
+      ]
+    },
+    {
+      "name": "user_embeddings_dtype_float32",
+      "passed": true,
+      "expected": "float32",
+      "actual": "float32"
+    },
+    {
+      "name": "user_embeddings_no_nan_inf",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "user_embeddings_no_zero",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "user_embeddings_l2_norm",
+      "passed": true,
+      "expected": "max_abs_dev<=1e-4",
+      "actual": {
+        "min": 0.99999994,
+        "max": 1.00000012,
+        "mean": 1.0,
+        "max_abs_dev": 1.2e-07
+      }
+    },
+    {
+      "name": "profile_vectors_recomputed_from_train_positive_sample",
+      "passed": true,
+      "expected": true,
+      "actual": 0,
+      "detail": {
+        "samples": 104,
+        "max_abs_diff": 0.0,
+        "failures": []
+      }
+    },
+    {
+      "name": "train_interactions_exclusion_counts",
+      "passed": true,
+      "expected": [
+        365398,
+        224183
+      ],
+      "actual": [
+        365398,
+        224183
+      ]
+    },
+    {
+      "name": "top20_header",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "top20_rows_706120",
+      "passed": true,
+      "expected": 706120,
+      "actual": 706120
+    },
+    {
+      "name": "top20_unique_users_35306",
+      "passed": true,
+      "expected": 35306,
+      "actual": 35306
+    },
+    {
+      "name": "top20_user_set_equals_profile_users",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "top20_users_sorted_ascending",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "top20_short_users_0",
+      "passed": true,
+      "expected": 0,
+      "actual": 0,
+      "detail": []
+    },
+    {
+      "name": "top20_no_duplicate_books_per_user",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "top20_no_train_interacted_books",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "top20_ranks_contiguous_1_to_k",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "top20_scores_descending",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "top20_tie_break_bx_book_id_ascending",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "top20_scores_finite",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "top20_scores_in_cosine_range",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "top20_bx_embedding_mapping_consistent",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "top20_in_stage4_flag_consistent",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "top20_sample_gpu_recompute_matches_stored",
+      "passed": true,
+      "expected": true,
+      "actual": true,
+      "detail": {
+        "samples": 104,
+        "failures": [],
+        "max_score_abs_diff": 0.0
+      }
+    },
+    {
+      "name": "top20_gpu_recompute_deterministic_twice",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "gpu_stable_sort_synthetic_tie_rule",
+      "passed": true,
+      "expected": [
+        [
+          3,
+          0,
+          1,
+          2,
+          4
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          0,
+          1,
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "name": "top20_stats_rows_match",
+      "passed": true,
+      "expected": 706120,
+      "actual": 706120
+    },
+    {
+      "name": "top20_stats_success_rate",
+      "passed": true,
+      "expected": 1.0,
+      "actual": 1.0
+    },
+    {
+      "name": "candidate_coverage_metrics_not_computed",
+      "passed": true,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "candidate_protocol_val_100",
+      "passed": true,
+      "expected": [
+        5197,
+        519700
+      ],
+      "actual": [
+        5197,
+        519700
+      ]
+    },
+    {
+      "name": "candidate_protocol_test_100",
+      "passed": true,
+      "expected": [
+        5200,
+        520000
+      ],
+      "actual": [
+        5200,
+        520000
+      ]
+    },
+    {
+      "name": "candidate_coverage_val_118906",
+      "passed": true,
+      "expected": 118906,
+      "actual": 118906
+    },
+    {
+      "name": "candidate_coverage_test_118653",
+      "passed": true,
+      "expected": 118653,
+      "actual": 118653
+    },
+    {
+      "name": "candidate_lt20_val_1056",
+      "passed": true,
+      "expected": 1056,
+      "actual": 1056
+    },
+    {
+      "name": "candidate_lt20_test_1122",
+      "passed": true,
+      "expected": 1122,
+      "actual": 1122
+    },
+    {
+      "name": "candidate_target_sem_val_3513",
+      "passed": true,
+      "expected": 3513,
+      "actual": 3513
+    },
+    {
+      "name": "candidate_target_sem_test_3517",
+      "passed": true,
+      "expected": 3517,
+      "actual": 3517
+    },
+    {
+      "name": "candidate_val_file_hash",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "candidate_test_file_hash",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "candidate_coverage_csv_rows_10397",
+      "passed": true,
+      "expected": 10397,
+      "actual": 10397
+    },
+    {
+      "name": "candidate_coverage_csv_consistent",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "stage4_stage5_p1_inputs_unchanged_vs_p2_audit",
+      "passed": true,
+      "expected": true,
+      "actual": true,
+      "detail": {
+        "bad": []
+      }
+    }
+  ],
+  "top20_summary": {
+    "rows": 706120,
+    "users": 35306,
+    "short_users": 0,
+    "duplicate_book_rows": 0,
+    "excluded_violations": 0,
+    "order_violations": 0,
+    "tie_violations": 0
+  }
+}

@@ -1,0 +1,7 @@
+{"work_key": "/works/OL4088368W", "isbn": "9780283988035", "fetch_status": "http_error", "http_code": 502, "source_url": "https://openlibrary.org/works/OL4088368W.json", "collected_at": "2026-12-24T09:54:06"}
+{"work_key": "/works/OL14924270W", "isbn": "9780853910848", "fetch_status": "http_error", "http_code": 503, "source_url": "https://openlibrary.org/works/OL14924270W.json", "collected_at": "2026-12-24T10:36:25"}
+{"work_key": "/works/OL5195726W", "isbn": "9780856131417", "fetch_status": "http_error", "http_code": "exception:RemoteDisconnected", "source_url": "https://openlibrary.org/works/OL5195726W.json", "collected_at": "2026-12-24T10:37:07"}
+{"work_key": "/works/OL13537898W", "isbn": "9780856360008", "fetch_status": "http_error", "http_code": 502, "source_url": "https://openlibrary.org/works/OL13537898W.json", "collected_at": "2026-12-24T10:37:20"}
+{"work_key": "/works/OL17438904W", "isbn": "9781406261028", "fetch_status": "http_error", "http_code": 503, "source_url": "https://openlibrary.org/works/OL17438904W.json", "collected_at": "2026-12-24T10:49:36"}
+{"work_key": "/works/OL16820830W", "isbn": "9781408851227", "fetch_status": "http_error", "http_code": 503, "source_url": "https://openlibrary.org/works/OL16820830W.json", "collected_at": "2026-12-24T10:55:03"}
+{"work_key": "/works/OL19666939W", "isbn": "9781408889930", "fetch_status": "http_error", "http_code": 503, "source_url": "https://openlibrary.org/works/OL19666939W.json", "collected_at": "2026-12-24T10:55:47"}

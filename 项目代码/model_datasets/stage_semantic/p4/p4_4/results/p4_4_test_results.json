@@ -1,0 +1,143 @@
+{
+ "schema_version": "p4_4.api_tests.v1",
+ "generated_at": "2026-12-29T09:21:34.857438+00:00",
+ "base": "http://127.0.0.1:18000",
+ "popularity_batch_id": "3f031fe4-f877-41f3-b766-d9f57b8cd782",
+ "semantic_batch_id": "c2c1dc74-bd4e-4983-be9d-f800b296fe0b",
+ "popularity_user": "223011",
+ "semantic_user": "26525",
+ "passed": 26,
+ "failed": 0,
+ "checks": [
+  {
+   "check": "1.popularity_query",
+   "passed": true,
+   "detail": "user=223011 st=200"
+  },
+  {
+   "check": "2.semantic_query",
+   "passed": true,
+   "detail": "user=26525 st=200"
+  },
+  {
+   "check": "3.sample_matches_db",
+   "passed": true,
+   "detail": "60 用户抽样 mismatch=0"
+  },
+  {
+   "check": "4.semantic_rank_preserved",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "5.popularity_rank_preserved",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "6.top_k",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "7.exclude_book_ids",
+   "passed": true,
+   "detail": "excluded=38739"
+  },
+  {
+   "check": "7b.exclude_read",
+   "passed": true,
+   "detail": "user=100002 已读 1 本（过滤后 20 条；不足 top_k 已标注）"
+  },
+  {
+   "check": "8.unknown_user_404",
+   "passed": true,
+   "detail": "st=404"
+  },
+  {
+   "check": "9.platform_user_no_leak",
+   "passed": true,
+   "detail": "st=404 body={'detail': '用户不存在或没有推荐记录'}"
+  },
+  {
+   "check": "9b.bad_user_id_type_400",
+   "passed": true,
+   "detail": "st=400"
+  },
+  {
+   "check": "10a.bad_batch_404",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "10b.bad_model_404",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "10c.model_batch_mismatch_404",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "10d.batch_detail_404",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "10e.model_detail_404",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "11.models_with_ready_batches_only",
+   "passed": true,
+   "detail": "models={'rec.popularity', 'rec.semantic_p2_top20', 'rec.semantic_dynamic'} ready={'rec.popularity', 'rec.semantic_p2_top20', 'rec.semantic_dynamic'}"
+  },
+  {
+   "check": "11b.online_usable_not_claimed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "12.regression /api/summary",
+   "passed": true,
+   "detail": "st=200"
+  },
+  {
+   "check": "12.regression /api/books?kw=love&size=5",
+   "passed": true,
+   "detail": "st=200"
+  },
+  {
+   "check": "12.regression /api/model/metrics",
+   "passed": true,
+   "detail": "st=200"
+  },
+  {
+   "check": "12.regression /api/ratings/distribution",
+   "passed": true,
+   "detail": "st=200"
+  },
+  {
+   "check": "12.regression /api/popular?limit=5",
+   "passed": true,
+   "detail": "st=200"
+  },
+  {
+   "check": "12.regression /api/recommend/223011",
+   "passed": true,
+   "detail": "st=200"
+  },
+  {
+   "check": "12.regression /api/recommend/popular",
+   "passed": true,
+   "detail": "st=200"
+  },
+  {
+   "check": "14.db_unchanged_by_queries",
+   "passed": true,
+   "detail": "{'t_rec_batch': 9, 't_rec_item': 1646660, 't_rec_reason': 1646660} -> {'t_rec_batch': 9, 't_rec_item': 1646660, 't_rec_reason': 1646660}"
+  }
+ ]
+}

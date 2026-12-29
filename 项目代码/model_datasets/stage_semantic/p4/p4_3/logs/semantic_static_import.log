@@ -1,0 +1,25 @@
+2026-12-29 15:55:06,259 INFO 校验输入文件哈希 ...
+2026-12-29 15:55:06,292 INFO P2 CSV SHA256 校验通过：fd023a5dfab1f4d6f5e6b9521573b32eed70d06eb4f703ce73904d12d25b01bc
+2026-12-29 15:55:06,331 INFO 批次 c2c1dc74-bd4e-4983-be9d-f800b296fe0b 开始导入（generating）...
+2026-12-29 15:56:10,060 INFO 导入完成：{'batch_id': 'c2c1dc74-bd4e-4983-be9d-f800b296fe0b', 'item_count': 706120, 'db_count': 706120}
+2026-12-29 15:56:10,072 INFO 统计已写入 C:\Users\高静雯\Desktop\工程项目实习\项目代码\model_datasets\stage_semantic\p4\p4_3\results\semantic_static_stats.json
+2026-12-29 16:03:32,165 INFO 校验输入文件哈希 ...
+2026-12-29 16:03:32,198 INFO P2 CSV SHA256 校验通过：fd023a5dfab1f4d6f5e6b9521573b32eed70d06eb4f703ce73904d12d25b01bc
+2026-12-29 16:03:32,211 ERROR 导入失败，批次已置 failed：幂等拦截：request_id=p4_3_semantic_static_p2_top20_v1 已存在 batch_id=c2c1dc74-bd4e-4983-be9d-f800b296fe0b status=ready；不得重复写入，如需重新生成请更换 request_id
+Traceback (most recent call last):
+  File "C:\Users\高静雯\Desktop\工程项目实习\项目代码\model_datasets\stage_semantic\p4\p4_3\import_semantic_static.py", line 77, in main
+    writer = BatchWriter(conn, batch_meta)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\高静雯\Desktop\工程项目实习\项目代码\model_datasets\stage_semantic\p4\p4_3\p4_3_common.py", line 99, in __init__
+    raise RuntimeError(
+RuntimeError: 幂等拦截：request_id=p4_3_semantic_static_p2_top20_v1 已存在 batch_id=c2c1dc74-bd4e-4983-be9d-f800b296fe0b status=ready；不得重复写入，如需重新生成请更换 request_id
+2026-12-29 16:04:19,806 INFO 校验输入文件哈希 ...
+2026-12-29 16:04:19,838 INFO P2 CSV SHA256 校验通过：fd023a5dfab1f4d6f5e6b9521573b32eed70d06eb4f703ce73904d12d25b01bc
+2026-12-29 16:04:19,862 ERROR 导入失败，批次已置 failed：幂等拦截：request_id=p4_3_semantic_static_p2_top20_v1 已存在 batch_id=c2c1dc74-bd4e-4983-be9d-f800b296fe0b status=ready；不得重复写入，如需重新生成请更换 request_id
+Traceback (most recent call last):
+  File "C:\Users\高静雯\Desktop\工程项目实习\项目代码\model_datasets\stage_semantic\p4\p4_3\import_semantic_static.py", line 77, in main
+    writer = BatchWriter(conn, batch_meta)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\高静雯\Desktop\工程项目实习\项目代码\model_datasets\stage_semantic\p4\p4_3\p4_3_common.py", line 99, in __init__
+    raise RuntimeError(
+RuntimeError: 幂等拦截：request_id=p4_3_semantic_static_p2_top20_v1 已存在 batch_id=c2c1dc74-bd4e-4983-be9d-f800b296fe0b status=ready；不得重复写入，如需重新生成请更换 request_id

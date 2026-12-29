@@ -1,0 +1,23 @@
+{
+  "batch_name": "popularity_global_top20",
+  "request_id": "p4_3_popularity_global_top20_v1",
+  "model_id": "rec.popularity",
+  "model_version": "v1.0.0-legacy",
+  "target_scope": "all",
+  "user_id_type": "bx_user_id",
+  "book_id_type": "bx_book_id",
+  "candidate_source": "popularity",
+  "recommendation_type": "global_popularity",
+  "top_k": 20,
+  "source_file": "项目代码/model_datasets/stage5_lightgcn/data/train_positive.csv",
+  "expected_source_sha256": "eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176",
+  "expected_warm_users": 47020,
+  "expected_interactions": 213559,
+  "user_mapping": "项目代码/model_datasets/stage4_ncf/mappings/user_id_map.json",
+  "book_mapping": "项目代码/model_datasets/stage4_ncf/mappings/book_id_map.json",
+  "ranking_rule": "训练正向交互(rating>=8)按图书计数降序",
+  "tie_break": "bx_book_id 升序",
+  "score_type": "popularity_count",
+  "reason_code": "popular_in_training",
+  "note": "全局热门推荐，非个性化；用户已读书籍排除属服务端查询规则（P4-0 设计），批次保存统一全局 Top-20"
+}

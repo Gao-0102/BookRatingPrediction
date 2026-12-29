@@ -1,0 +1,171 @@
+{
+  "experiment": "stage_semantic_p2_e1_minilm",
+  "generated_at_utc": "2026-12-28T06:41:06.273061+00:00",
+  "root": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic",
+  "excluded": [
+    "all P1 manifest paths",
+    "results/file_manifest.json",
+    "results/p2_manifest.json (self)",
+    ".cache/**"
+  ],
+  "p1_dependencies": {
+    "embeddings/book_embeddings.npy": {
+      "size_bytes": 55363712,
+      "sha256": "bfc9fb1138604f1ff922a665c5c60764f06ab7b98164a54417e1252e2fbc0d62"
+    },
+    "mappings/book_embedding_mapping.csv": {
+      "size_bytes": 3286348,
+      "sha256": "fbd65eb427b30c439956195fe2ca917d253fae5d5883365045ab561ccb47ee3c"
+    },
+    "results/embedding_metadata.json": {
+      "size_bytes": 5279,
+      "sha256": "f0061aab2df3d36083df1abd94398cfeb6f14beb1bec52efa1c6d283989ea7d3"
+    },
+    "results/file_manifest.json": {
+      "size_bytes": 6707,
+      "sha256": "88f0c7345e41f040eaeffe4cbb2b4056f73012a4f13ac0139e33db1087fad8e7"
+    }
+  },
+  "file_count": 23,
+  "total_size_bytes": 92011272,
+  "files": [
+    {
+      "path": "configs/p2_config.json",
+      "category": "configs",
+      "size_bytes": 1313,
+      "sha256": "1ffc38a4f9693e36482f8a8bec5cf32795b63e59cc543fe51e471a72251062ee"
+    },
+    {
+      "path": "embeddings/user_semantic_embeddings.npy",
+      "category": "embeddings",
+      "size_bytes": 54230144,
+      "sha256": "48e9d3b74262fa1104397826c4952613fc19df11e2f9654eb13d0abfab0e0d2a"
+    },
+    {
+      "path": "logs/p2_build_user_profiles.log",
+      "category": "logs",
+      "size_bytes": 117,
+      "sha256": "a583330a35612573c79eeb811c621fb3a14e1265d4c40a0bf56a5508b2bedeb3"
+    },
+    {
+      "path": "logs/p2_candidate_coverage.log",
+      "category": "logs",
+      "size_bytes": 63,
+      "sha256": "730271fd8a2529e8db274322c6d21c809dcda5f321ae34a4ebb46f41c818ad43"
+    },
+    {
+      "path": "logs/p2_finalize.log",
+      "category": "logs",
+      "size_bytes": 136,
+      "sha256": "c1db22c02c7e1089c67f71a5854aaeb4a67c35f86fc486bc10cb7ecffe589251"
+    },
+    {
+      "path": "logs/p2_generate_top20.log",
+      "category": "logs",
+      "size_bytes": 2149,
+      "sha256": "6c773970a295bd5c66cff1eb67527786905d84a7851eca37d07e76d6922183bd"
+    },
+    {
+      "path": "logs/p2_validation.log",
+      "category": "logs",
+      "size_bytes": 37,
+      "sha256": "e26dade961792d2201a1844eb1f6dfaf3ff77ca3a27ef2446502ce6f63060f8d"
+    },
+    {
+      "path": "mappings/user_semantic_mapping.csv",
+      "category": "mappings",
+      "size_bytes": 3015684,
+      "sha256": "068eabea89a28a62ebd2f6a80d500ac01ec1251f0fb51f047b3a8e945aefbb3a"
+    },
+    {
+      "path": "predictions/semantic_recommendations_top20.csv",
+      "category": "predictions",
+      "size_bytes": 33973556,
+      "sha256": "fd023a5dfab1f4d6f5e6b9521573b32eed70d06eb4f703ce73904d12d25b01bc"
+    },
+    {
+      "path": "reports/p2_validation_report.md",
+      "category": "reports",
+      "size_bytes": 19544,
+      "sha256": "3797adfcb4d1c308e7694b5a6122326a555275a34898a0b0262d111066e2dbc5"
+    },
+    {
+      "path": "results/p2_metadata.json",
+      "category": "results",
+      "size_bytes": 18669,
+      "sha256": "5834b7fc389ee1de09ad23dd56d4ed35b5b86537d26bc8d11efa09d0e42d298b"
+    },
+    {
+      "path": "results/p2_profile_audit.json",
+      "category": "results",
+      "size_bytes": 8571,
+      "sha256": "256908c59a3462a2a24fe1273efeb30674888d392546d2fa96991ca78c45f04a"
+    },
+    {
+      "path": "results/p2_top20_stats.json",
+      "category": "results",
+      "size_bytes": 3531,
+      "sha256": "38be337a33e045b8b9cdcc391b9828b8476452e7e096dd7be546b89b9fecbbe2"
+    },
+    {
+      "path": "results/p2_validation_report.json",
+      "category": "results",
+      "size_bytes": 10154,
+      "sha256": "1005065b04b7f8308490fc9025211bb54a1369828263c3cf8938b8b38cf51168"
+    },
+    {
+      "path": "results/semantic_candidate_coverage.json",
+      "category": "results",
+      "size_bytes": 6726,
+      "sha256": "5112d1ac300312c8998533a698721fac1359d91e8a6e54eb889bddce790e61ae"
+    },
+    {
+      "path": "results/semantic_eval_candidate_coverage.csv",
+      "category": "results",
+      "size_bytes": 637143,
+      "sha256": "73c5fb5884d197d2989c36b3b40a2f2d9207a4243a188eff4b9833ff28903761"
+    },
+    {
+      "path": "results/semantic_user_coverage.json",
+      "category": "results",
+      "size_bytes": 1082,
+      "sha256": "56aa6e5b99c10d46698734724e464781c7f4a2f557c977a55558e877c23a6ffd"
+    },
+    {
+      "path": "scripts/analyze_candidate_coverage.py",
+      "category": "scripts",
+      "size_bytes": 11132,
+      "sha256": "265dc9de844672935ad825960b588d71f2d466ecc337a8f2e9de58929cd69406"
+    },
+    {
+      "path": "scripts/build_p2_manifest.py",
+      "category": "scripts",
+      "size_bytes": 2775,
+      "sha256": "4828606f0008235dd409bf978d5328822b6036ee99a18887621819234af6036e"
+    },
+    {
+      "path": "scripts/build_user_profiles.py",
+      "category": "scripts",
+      "size_bytes": 18310,
+      "sha256": "53dd21022e2cf660ffaf3a04923891c658ad87bce193c65e1b55c626536f744e"
+    },
+    {
+      "path": "scripts/finalize_p2.py",
+      "category": "scripts",
+      "size_bytes": 7661,
+      "sha256": "ba6a0dc0d2517077da4467b6ee78d110023fc84a25e370abfa78d753e24ed522"
+    },
+    {
+      "path": "scripts/generate_semantic_top20.py",
+      "category": "scripts",
+      "size_bytes": 17586,
+      "sha256": "29d22cf2a4e803bddb73a7cf827c0175e1aeba578329e8937c9adac2a7957098"
+    },
+    {
+      "path": "scripts/validate_p2.py",
+      "category": "scripts",
+      "size_bytes": 25189,
+      "sha256": "a1b890c60604b799ca6b7e69e7ba0c2f948059b3c846b637bbc452962fe8bd68"
+    }
+  ]
+}

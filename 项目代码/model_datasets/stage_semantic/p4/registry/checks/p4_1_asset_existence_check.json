@@ -1,0 +1,20 @@
+{
+ "schema_version": "p4.existence_check.v1",
+ "generated_at_utc": "2026-12-29T06:48:41.485929+00:00",
+ "n_models": 19,
+ "complete": [
+  "rec.popularity",
+  "rec.lightgcn",
+  "rec.bpr_mf",
+  "rec.itemknn",
+  "rec.mcclk_e1",
+  "rec.mcclk_e2",
+  "rec.mcclk_e4",
+  "rec.mcclk_e5",
+  "rec.semantic_p2_top20",
+  "semantic.encoder_minilm",
+  "rating.ncf_neumf",
+  "strategy.e3_hybrid"
+ ],
+ "problems": []
+}

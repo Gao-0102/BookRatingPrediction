@@ -1,0 +1,31 @@
+{
+  "experiment": "stage_semantic_p2_e1_minilm",
+  "p1_experiment": "stage_semantic_p1_e1_minilm",
+  "positive_threshold": 8,
+  "positive_definition_source": "stage5_lightgcn/data_loader.py (THRESHOLD=8)",
+  "positive_interactions_source": "stage5_lightgcn/data/train_positive.csv",
+  "all_training_interactions_source": "stage4_ncf/data/interactions_train.csv",
+  "aggregation": "mean_then_l2",
+  "similarity": "cosine_dot_of_l2_normalized_vectors",
+  "top_k": 20,
+  "candidate_universe": "all_36044_p1_semantic_books",
+  "candidate_exclusion": "all_training_interactions_any_rating",
+  "tie_break": "bx_book_id_numeric_ascending (equals embedding_index ascending)",
+  "profile_status_labels": [
+    "has_semantic_profile",
+    "no_semantic_profile",
+    "no_train_positive"
+  ],
+  "user_id_namespace": "bx_user_id from stage4 user_id_map.json",
+  "book_id_namespace": "bx_book_id from P1 book_embedding_mapping.csv",
+  "no_fuzzy_matching": true,
+  "use_validation_or_test_for_profiles": false,
+  "eval_candidate_sets_reused": [
+    "stage5_lightgcn/data/eval_candidates_validation.pkl",
+    "stage5_lightgcn/data/eval_candidates_test.pkl"
+  ],
+  "eval_candidate_protocol": "1 positive + 99 negatives = 100 candidates; unchanged",
+  "metrics_computed_in_p2": false,
+  "gpu_batch_size": 128,
+  "device": "cuda"
+}

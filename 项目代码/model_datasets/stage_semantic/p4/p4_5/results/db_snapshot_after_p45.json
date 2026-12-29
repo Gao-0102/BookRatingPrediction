@@ -1,0 +1,726 @@
+{
+ "schema_version": "p4_2.db_snapshot.v1",
+ "generated_at_utc": "2026-12-29T09:21:35.979987+00:00",
+ "database": "practicum",
+ "table_count": 22,
+ "tables": {
+  "batch_stats": {
+   "row_count": 3,
+   "create_sql_sha256": "aae9110b7460bb5b15feb3096e64f2aa78ffe5167518f41c4ee00ae557b40bd2",
+   "create_sql": "CREATE TABLE `batch_stats` (\n  `city` varchar(32) NOT NULL,\n  `n` bigint NOT NULL,\n  `total` decimal(12,2) NOT NULL,\n  PRIMARY KEY (`city`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "city"
+    }
+   ]
+  },
+  "bx_books_clean": {
+   "row_count": 270930,
+   "create_sql_sha256": "4adb0c8e42aed9c4754298e14d0aa2dc449e39e2b56cf07efa59f5475e8b0478",
+   "create_sql": "CREATE TABLE `bx_books_clean` (\n  `isbn` varchar(20) NOT NULL,\n  `title` varchar(400) DEFAULT NULL,\n  `author` varchar(200) DEFAULT NULL,\n  `pub_year` int DEFAULT NULL,\n  `publisher` varchar(200) DEFAULT NULL,\n  PRIMARY KEY (`isbn`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "isbn"
+    }
+   ]
+  },
+  "bx_ratings_clean": {
+   "row_count": 383793,
+   "create_sql_sha256": "dbbba72026db04ccac70ed02b53d24c41e379578631fae978abdbff64caa69dc",
+   "create_sql": "CREATE TABLE `bx_ratings_clean` (\n  `user_id` int NOT NULL,\n  `isbn` varchar(20) NOT NULL,\n  `rating` int NOT NULL,\n  PRIMARY KEY (`user_id`,`isbn`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "user_id"
+    },
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 2,
+     "Column_name": "isbn"
+    }
+   ]
+  },
+  "bx_replay_stats": {
+   "row_count": 39,
+   "create_sql_sha256": "41825c04df551afcf3dae0dfa59a32c88fd214453e09b05a397521f08fe661fc",
+   "create_sql": "CREATE TABLE `bx_replay_stats` (\n  `run_id` varchar(64) NOT NULL,\n  `window_start` datetime NOT NULL,\n  `n_ratings` bigint NOT NULL,\n  `avg_rating` double DEFAULT NULL,\n  PRIMARY KEY (`run_id`,`window_start`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "run_id"
+    },
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 2,
+     "Column_name": "window_start"
+    }
+   ]
+  },
+  "bx_users_clean": {
+   "row_count": 278189,
+   "create_sql_sha256": "440f83b6fd1c8f6866a27d3a2409aca7055dfeda2e6d61ec941a98cf6f345ab8",
+   "create_sql": "CREATE TABLE `bx_users_clean` (\n  `user_id` int NOT NULL,\n  `location` varchar(200) DEFAULT NULL,\n  `age` int DEFAULT NULL,\n  PRIMARY KEY (`user_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "user_id"
+    }
+   ]
+  },
+  "etl_metrics": {
+   "row_count": 27,
+   "create_sql_sha256": "b3f1d530f8e127d7a7990b2d27c1bcf7933cf38f1d1b11ac1d9d2fa1359c3a4c",
+   "create_sql": "CREATE TABLE `etl_metrics` (\n  `run_id` varchar(32) NOT NULL,\n  `stage` varchar(32) NOT NULL,\n  `metric_name` varchar(64) NOT NULL,\n  `metric_value` bigint NOT NULL,\n  `created_at` varchar(32) DEFAULT NULL,\n  PRIMARY KEY (`run_id`,`stage`,`metric_name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "run_id"
+    },
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 2,
+     "Column_name": "stage"
+    },
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 3,
+     "Column_name": "metric_name"
+    }
+   ]
+  },
+  "feat_books": {
+   "row_count": 7312,
+   "create_sql_sha256": "4c90050c080ec2cbc77389686d1edc09d1f4b7597ff8f698308ed6ae97ed50b4",
+   "create_sql": "CREATE TABLE `feat_books` (\n  `isbn` varchar(16) NOT NULL,\n  `title` varchar(255) DEFAULT NULL,\n  `author` varchar(255) DEFAULT NULL,\n  `publisher` varchar(255) DEFAULT NULL,\n  `pub_year` int DEFAULT NULL,\n  `n_ratings` int NOT NULL,\n  `avg_rating` decimal(5,3) NOT NULL COMMENT '标签：本书显式评分均值',\n  `author_loo_mean` decimal(5,3) DEFAULT NULL COMMENT '特征：作者历史均分(不含本书)',\n  `author_loo_cnt` int NOT NULL DEFAULT '0',\n  `publisher_loo_mean` decimal(5,3) DEFAULT NULL COMMENT '特征：出版社历史均分(不含本书)',\n  `publisher_loo_cnt` int NOT NULL DEFAULT '0',\n  `ol_pages` int DEFAULT NULL COMMENT 'Open Library 富化：页数',\n  `ol_language` varchar(16) DEFAULT NULL,\n  `ol_subjects` varchar(255) DEFAULT NULL,\n  `ol_enriched` tinyint NOT NULL DEFAULT '0',\n  PRIMARY KEY (`isbn`),\n  KEY `idx_author` (`author`(64)),\n  KEY `idx_publisher` (`publisher`(64)),\n  KEY `idx_nratings` (`n_ratings`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "isbn"
+    },
+    {
+     "Key_name": "idx_author",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "author"
+    },
+    {
+     "Key_name": "idx_publisher",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "publisher"
+    },
+    {
+     "Key_name": "idx_nratings",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "n_ratings"
+    }
+   ]
+  },
+  "model_metrics": {
+   "row_count": 10,
+   "create_sql_sha256": "23992b5cdeb8d1d6cea037b42441343b970972ab823cb8680ccb73aeca780783",
+   "create_sql": "CREATE TABLE `model_metrics` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `run_id` varchar(32) NOT NULL,\n  `model_name` varchar(64) NOT NULL,\n  `model_version` varchar(16) NOT NULL DEFAULT 'v1',\n  `dataset_split` varchar(64) NOT NULL,\n  `ablation_tag` varchar(64) NOT NULL DEFAULT 'full',\n  `mae` decimal(6,4) DEFAULT NULL,\n  `rmse` decimal(6,4) DEFAULT NULL,\n  `recall_at_10` decimal(6,4) DEFAULT NULL,\n  `ndcg_at_10` decimal(6,4) DEFAULT NULL,\n  `hyperparams` json DEFAULT NULL,\n  `trained_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (`id`),\n  KEY `idx_mm_name` (`model_name`),\n  KEY `idx_mm_time` (`trained_at`)\n) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "id"
+    },
+    {
+     "Key_name": "idx_mm_name",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "model_name"
+    },
+    {
+     "Key_name": "idx_mm_time",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "trained_at"
+    }
+   ]
+  },
+  "ol_books_clean": {
+   "row_count": 2443,
+   "create_sql_sha256": "12430b80321139ff463cd2ebae9b39f10a6b267e12db2d79bbef837620a9c39a",
+   "create_sql": "CREATE TABLE `ol_books_clean` (\n  `isbn` varchar(20) NOT NULL,\n  `work_key` varchar(64) DEFAULT NULL,\n  `title` varchar(512) DEFAULT NULL,\n  `authors` varchar(512) DEFAULT NULL,\n  `first_publish_year` int DEFAULT NULL,\n  `publishers` varchar(256) DEFAULT NULL,\n  `subjects` varchar(768) DEFAULT NULL,\n  `language` varchar(16) DEFAULT NULL,\n  `pages_median` int DEFAULT NULL,\n  `ratings_count` int DEFAULT NULL,\n  `average_rating` double DEFAULT NULL,\n  `collected_at` varchar(32) DEFAULT NULL,\n  PRIMARY KEY (`isbn`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "isbn"
+    }
+   ]
+  },
+  "stream_stats": {
+   "row_count": 3,
+   "create_sql_sha256": "2a289e2a35d073bae9b5a99c873dfc439078c23d6eb0db0e4c2341df47ca8f82",
+   "create_sql": "CREATE TABLE `stream_stats` (\n  `run_id` varchar(64) NOT NULL,\n  `window_start` datetime NOT NULL,\n  `city` varchar(32) NOT NULL,\n  `n` bigint NOT NULL,\n  PRIMARY KEY (`run_id`,`window_start`,`city`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "run_id"
+    },
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 2,
+     "Column_name": "window_start"
+    },
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 3,
+     "Column_name": "city"
+    }
+   ]
+  },
+  "t_behavior_event": {
+   "row_count": 13,
+   "create_sql_sha256": "c11ef8991a9d17d3209e6ca51e7848e2a611760bc860e5cd36c0bc48f2052826",
+   "create_sql": "CREATE TABLE `t_behavior_event` (\n  `event_id` varchar(64) NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `user_id_type` varchar(32) NOT NULL,\n  `session_id` varchar(64) DEFAULT NULL,\n  `event_type` varchar(32) NOT NULL,\n  `book_id` varchar(64) DEFAULT NULL,\n  `book_id_type` varchar(16) DEFAULT NULL,\n  `event_time` datetime(6) NOT NULL COMMENT '业务发生时间',\n  `received_at` datetime(6) NOT NULL COMMENT '系统接收时间',\n  `source` varchar(32) NOT NULL COMMENT 'web/api/historical_replay/import',\n  `payload_json` json DEFAULT NULL COMMENT '≤4KB，敏感字段过滤',\n  `processed_status` varchar(16) NOT NULL DEFAULT 'received',\n  `processing_note` varchar(256) DEFAULT NULL,\n  `created_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`event_id`),\n  KEY `idx_event_user_time` (`user_id_type`,`user_id`,`event_time`),\n  KEY `idx_event_processing` (`processed_status`,`received_at`),\n  KEY `idx_event_source_type` (`source`,`event_type`,`received_at`),\n  CONSTRAINT `chk_event_source` CHECK ((`source` in (_utf8mb4'web',_utf8mb4'api',_utf8mb4'historical_replay',_utf8mb4'import'))),\n  CONSTRAINT `chk_event_status` CHECK ((`processed_status` in (_utf8mb4'received',_utf8mb4'processing',_utf8mb4'processed',_utf8mb4'failed',_utf8mb4'skipped')))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='P4 行为事件表（P4-5 启用，P4-2 仅建空表）'",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "event_id"
+    },
+    {
+     "Key_name": "idx_event_user_time",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "user_id_type"
+    },
+    {
+     "Key_name": "idx_event_user_time",
+     "Non_unique": 1,
+     "Seq_in_index": 2,
+     "Column_name": "user_id"
+    },
+    {
+     "Key_name": "idx_event_user_time",
+     "Non_unique": 1,
+     "Seq_in_index": 3,
+     "Column_name": "event_time"
+    },
+    {
+     "Key_name": "idx_event_processing",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "processed_status"
+    },
+    {
+     "Key_name": "idx_event_processing",
+     "Non_unique": 1,
+     "Seq_in_index": 2,
+     "Column_name": "received_at"
+    },
+    {
+     "Key_name": "idx_event_source_type",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "source"
+    },
+    {
+     "Key_name": "idx_event_source_type",
+     "Non_unique": 1,
+     "Seq_in_index": 2,
+     "Column_name": "event_type"
+    },
+    {
+     "Key_name": "idx_event_source_type",
+     "Non_unique": 1,
+     "Seq_in_index": 3,
+     "Column_name": "received_at"
+    }
+   ]
+  },
+  "t_event_outbox": {
+   "row_count": 13,
+   "create_sql_sha256": "6350eee85a111fd84487d002da52ab79068a638259452a65ee5e6b8f58510b62",
+   "create_sql": "CREATE TABLE `t_event_outbox` (\n  `outbox_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `event_id` varchar(64) NOT NULL,\n  `topic` varchar(128) NOT NULL,\n  `payload_json` json NOT NULL,\n  `status` varchar(16) NOT NULL DEFAULT 'pending',\n  `retry_count` int NOT NULL DEFAULT '0',\n  `next_retry_at` datetime(6) DEFAULT NULL,\n  `created_at` datetime(6) NOT NULL,\n  `sent_at` datetime(6) DEFAULT NULL,\n  PRIMARY KEY (`outbox_id`),\n  UNIQUE KEY `uk_outbox_event` (`event_id`),\n  KEY `idx_outbox_status_next` (`status`,`next_retry_at`),\n  CONSTRAINT `fk_outbox_event` FOREIGN KEY (`event_id`) REFERENCES `t_behavior_event` (`event_id`),\n  CONSTRAINT `chk_outbox_status` CHECK ((`status` in (_utf8mb4'pending',_utf8mb4'processing',_utf8mb4'sent',_utf8mb4'success',_utf8mb4'failed',_utf8mb4'dead')))\n) ENGINE=InnoDB AUTO_INCREMENT=77 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='P4 事件 outbox（P4-5 启用，P4-2 仅建空表）'",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "outbox_id"
+    },
+    {
+     "Key_name": "uk_outbox_event",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "event_id"
+    },
+    {
+     "Key_name": "idx_outbox_status_next",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "status"
+    },
+    {
+     "Key_name": "idx_outbox_status_next",
+     "Non_unique": 1,
+     "Seq_in_index": 2,
+     "Column_name": "next_retry_at"
+    }
+   ]
+  },
+  "t_model_deployment": {
+   "row_count": 0,
+   "create_sql_sha256": "e1b8afd52d7ec67751d76dc879992818f0237dcf9a2778993e578acd7db2ea06",
+   "create_sql": "CREATE TABLE `t_model_deployment` (\n  `deployment_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `deployment_version` varchar(32) NOT NULL COMMENT '形如 rel-2026.12.29-01',\n  `scope` varchar(64) NOT NULL COMMENT '业务槽位，如 recommendation.candidate_source',\n  `model_id` varchar(64) NOT NULL,\n  `model_version` varchar(32) NOT NULL,\n  `status` varchar(16) NOT NULL COMMENT 'active/previous/retired',\n  `activated_at` datetime(6) DEFAULT NULL,\n  `deactivated_at` datetime(6) DEFAULT NULL,\n  `config_json` json DEFAULT NULL,\n  `notes` varchar(512) DEFAULT NULL,\n  `created_at` datetime(6) NOT NULL,\n  `updated_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`deployment_id`),\n  UNIQUE KEY `uk_dep_ver` (`deployment_version`,`scope`,`model_id`,`model_version`),\n  KEY `idx_dep_scope_status` (`scope`,`status`),\n  KEY `fk_dep_registry` (`model_id`,`model_version`),\n  CONSTRAINT `fk_dep_registry` FOREIGN KEY (`model_id`, `model_version`) REFERENCES `t_model_registry` (`model_id`, `version`),\n  CONSTRAINT `chk_dep_status` CHECK ((`status` in (_utf8mb4'active',_utf8mb4'previous',_utf8mb4'retired')))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='P4 部署版本表（P4-3/P4-4 使用）'",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "deployment_id"
+    },
+    {
+     "Key_name": "uk_dep_ver",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "deployment_version"
+    },
+    {
+     "Key_name": "uk_dep_ver",
+     "Non_unique": 0,
+     "Seq_in_index": 2,
+     "Column_name": "scope"
+    },
+    {
+     "Key_name": "uk_dep_ver",
+     "Non_unique": 0,
+     "Seq_in_index": 3,
+     "Column_name": "model_id"
+    },
+    {
+     "Key_name": "uk_dep_ver",
+     "Non_unique": 0,
+     "Seq_in_index": 4,
+     "Column_name": "model_version"
+    },
+    {
+     "Key_name": "idx_dep_scope_status",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "scope"
+    },
+    {
+     "Key_name": "idx_dep_scope_status",
+     "Non_unique": 1,
+     "Seq_in_index": 2,
+     "Column_name": "status"
+    },
+    {
+     "Key_name": "fk_dep_registry",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "model_id"
+    },
+    {
+     "Key_name": "fk_dep_registry",
+     "Non_unique": 1,
+     "Seq_in_index": 2,
+     "Column_name": "model_version"
+    }
+   ]
+  },
+  "t_model_registry": {
+   "row_count": 20,
+   "create_sql_sha256": "d76745755ead08ede0ddd4be7e242c0f16398905f5de30ca6818581287873eb7",
+   "create_sql": "CREATE TABLE `t_model_registry` (\n  `model_id` varchar(64) NOT NULL COMMENT '逻辑模型稳定标识，如 rec.lightgcn',\n  `version` varchar(32) NOT NULL COMMENT '实验版本，如 v1.0.0-stage5',\n  `model_name` varchar(128) NOT NULL COMMENT '人类可读名称',\n  `model_family` varchar(64) DEFAULT NULL COMMENT '模型家族',\n  `algorithm` varchar(64) NOT NULL COMMENT '算法族',\n  `stage` varchar(32) NOT NULL COMMENT '来源阶段',\n  `task_type` varchar(32) NOT NULL COMMENT '任务类型',\n  `artifact_type` varchar(32) NOT NULL COMMENT '产物类型 model_checkpoint/encoder/data_product/baseline/strategy',\n  `artifact_status` varchar(16) NOT NULL COMMENT '产物完整性 complete/incomplete/missing/hash_mismatch',\n  `checkpoint_path` varchar(512) DEFAULT NULL COMMENT '主产物路径（相对仓库根）',\n  `checkpoint_sha256` char(64) DEFAULT NULL COMMENT '主产物 SHA256（完整清单在 manifest 与 extra_json）',\n  `config_path` varchar(512) DEFAULT NULL COMMENT '配置路径（或配置内嵌说明）',\n  `config_sha256` char(64) DEFAULT NULL COMMENT '配置 SHA256（可空：配置内嵌 checkpoint/报告）',\n  `metrics_path_json` json DEFAULT NULL COMMENT '评估指标文件路径列表',\n  `training_data_version_json` json DEFAULT NULL COMMENT '训练/拟合数据版本（路径+SHA256 结构化）',\n  `feature_version_json` json DEFAULT NULL COMMENT '特征/预处理版本（scaler 缺失显式记 MISSING）',\n  `id_mapping_version_json` json DEFAULT NULL COMMENT 'ID 映射版本（各映射路径+SHA256）',\n  `dependency_versions_json` json DEFAULT NULL COMMENT '依赖版本快照（python/torch/numpy/transformers 等）',\n  `device_requirement` varchar(64) NOT NULL COMMENT '设备要求 cpu/cpu_or_cuda/cuda_6gb/none_static_import',\n  `input_schema` varchar(64) DEFAULT NULL COMMENT '输入契约版本',\n  `output_schema` varchar(64) DEFAULT NULL COMMENT '输出契约版本',\n  `eval_protocol` varchar(128) DEFAULT NULL COMMENT '指标对应评估协议，防跨协议横比',\n  `training_status` varchar(32) NOT NULL COMMENT '训练状态（P4-1 事实）',\n  `evaluation_status` varchar(32) NOT NULL COMMENT '评估状态（P4-1 事实）',\n  `inference_status` varchar(32) NOT NULL COMMENT '推理状态（P4-1 事实）',\n  `offline_usable` tinyint(1) NOT NULL DEFAULT '0' COMMENT '是否具备离线推理/生成条件（P4-1 事实）',\n  `online_usable` tinyint(1) NOT NULL DEFAULT '0' COMMENT '是否可在线推理（当前全部 0）',\n  `model_status` varchar(16) NOT NULL COMMENT '生命周期状态',\n  `artifact_sha256` char(64) DEFAULT NULL COMMENT '主产物快速校验哈希',\n  `artifact_size_bytes` bigint DEFAULT NULL COMMENT '主产物大小（字节）',\n  `artifact_manifest_path` varchar(512) DEFAULT NULL COMMENT 'P4-1 不可变 manifest 路径',\n  `code_path` varchar(256) DEFAULT NULL COMMENT '训练/导出代码路径',\n  `owner` varchar(64) DEFAULT NULL COMMENT '维护人',\n  `notes` text COMMENT '已知限制与说明',\n  `extra_json` json DEFAULT NULL COMMENT 'P4-1 注册表完整补充信息（不丢失任何登记字段）',\n  `created_at` datetime(6) NOT NULL COMMENT '登记时间（UTC）',\n  `updated_at` datetime(6) NOT NULL COMMENT '最后更新时间（UTC）',\n  PRIMARY KEY (`model_id`,`version`),\n  CONSTRAINT `chk_tmr_artifact_status` CHECK ((`artifact_status` in (_utf8mb4'complete',_utf8mb4'incomplete',_utf8mb4'missing',_utf8mb4'hash_mismatch'))),\n  CONSTRAINT `chk_tmr_artifact_type` CHECK ((`artifact_type` in (_utf8mb4'model_checkpoint',_utf8mb4'encoder',_utf8mb4'data_product',_utf8mb4'baseline',_utf8mb4'strategy'))),\n  CONSTRAINT `chk_tmr_model_status` CHECK ((`model_status` in (_utf8mb4'experimental',_utf8mb4'registered',_utf8mb4'validated',_utf8mb4'deployed',_utf8mb4'deprecated',_utf8mb4'unavailable',_utf8mb4'archived'))),\n  CONSTRAINT `chk_tmr_validated_complete` CHECK (((`model_status` not in (_utf8mb4'validated',_utf8mb4'deployed')) or ((`artifact_status` = _utf8mb4'complete') and ((`checkpoint_sha256` is not null) or (`artifact_sha256` is not null)))))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='P4 模型实验版本登记表（P4-2 建表，数据来自 P4-1 注册表）'",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "model_id"
+    },
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 2,
+     "Column_name": "version"
+    }
+   ]
+  },
+  "t_model_registry_event": {
+   "row_count": 24,
+   "create_sql_sha256": "9ec53e33ced977385cae9f2e92e8005d26d0cb5ea6efc3bfbaf438861de91697",
+   "create_sql": "CREATE TABLE `t_model_registry_event` (\n  `event_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `model_id` varchar(64) NOT NULL,\n  `version` varchar(32) NOT NULL,\n  `event_type` varchar(32) NOT NULL COMMENT 'register/status_change/validate/deploy/rollback/hash_fail',\n  `from_status` varchar(16) DEFAULT NULL,\n  `to_status` varchar(16) DEFAULT NULL,\n  `evidence` varchar(512) DEFAULT NULL COMMENT '证据/原因',\n  `event_detail_json` json DEFAULT NULL,\n  `created_by` varchar(64) DEFAULT NULL,\n  `created_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`event_id`),\n  KEY `idx_mre_model` (`model_id`,`version`,`created_at`),\n  KEY `idx_mre_type` (`event_type`,`created_at`),\n  CONSTRAINT `fk_mre_registry` FOREIGN KEY (`model_id`, `version`) REFERENCES `t_model_registry` (`model_id`, `version`)\n) ENGINE=InnoDB AUTO_INCREMENT=26 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='P4 模型登记审计事件表（只追加）'",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "event_id"
+    },
+    {
+     "Key_name": "idx_mre_model",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "model_id"
+    },
+    {
+     "Key_name": "idx_mre_model",
+     "Non_unique": 1,
+     "Seq_in_index": 2,
+     "Column_name": "version"
+    },
+    {
+     "Key_name": "idx_mre_model",
+     "Non_unique": 1,
+     "Seq_in_index": 3,
+     "Column_name": "created_at"
+    },
+    {
+     "Key_name": "idx_mre_type",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "event_type"
+    },
+    {
+     "Key_name": "idx_mre_type",
+     "Non_unique": 1,
+     "Seq_in_index": 2,
+     "Column_name": "created_at"
+    }
+   ]
+  },
+  "t_platform_user": {
+   "row_count": 1,
+   "create_sql_sha256": "d2b800ef5fc4ad4dfac0348fc2f8fb09c0436c928814955ddfcb76b2c80f0012",
+   "create_sql": "CREATE TABLE `t_platform_user` (\n  `platform_user_id` varchar(64) NOT NULL,\n  `username` varchar(64) NOT NULL,\n  `display_name` varchar(64) DEFAULT NULL,\n  `status` varchar(16) NOT NULL DEFAULT 'active',\n  `legacy_bx_user_id` varchar(64) DEFAULT NULL COMMENT '仅人工显式绑定，唯一；禁止自动映射',\n  `created_at` datetime(6) NOT NULL,\n  `updated_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`platform_user_id`),\n  UNIQUE KEY `uk_pu_username` (`username`),\n  UNIQUE KEY `uk_pu_legacy_bx` (`legacy_bx_user_id`),\n  CONSTRAINT `chk_pu_status` CHECK ((`status` in (_utf8mb4'active',_utf8mb4'disabled')))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='P4 平台用户最小主数据表（认证字段 P4-5 评审；不导入 BX 用户）'",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "platform_user_id"
+    },
+    {
+     "Key_name": "uk_pu_username",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "username"
+    },
+    {
+     "Key_name": "uk_pu_legacy_bx",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "legacy_bx_user_id"
+    }
+   ]
+  },
+  "t_rec_batch": {
+   "row_count": 9,
+   "create_sql_sha256": "291d9d61f3a3a5721d3f1170df88b225af0aab936e7ce679f434ec1be633ef86",
+   "create_sql": "CREATE TABLE `t_rec_batch` (\n  `batch_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT '批次 UUID',\n  `request_id` varchar(64) DEFAULT NULL COMMENT '生成请求幂等键',\n  `target_scope` varchar(16) NOT NULL COMMENT 'all/user_group/single_user 等',\n  `user_id` varchar(64) DEFAULT NULL COMMENT '单用户批次时的用户 ID',\n  `user_id_type` varchar(32) NOT NULL COMMENT 'bx_user / platform_user（ID 空间隔离）',\n  `model_id` varchar(64) NOT NULL,\n  `model_version` varchar(32) NOT NULL,\n  `candidate_source` varchar(32) NOT NULL COMMENT 'popularity / semantic_static / lightgcn 等',\n  `recommendation_type` varchar(32) NOT NULL COMMENT 'personalized / fallback / legacy_popularity 等',\n  `recommendation_status` varchar(16) NOT NULL COMMENT 'pending/generating/ready/failed/superseded',\n  `generated_at` datetime(6) DEFAULT NULL,\n  `recommendation_reason` varchar(256) DEFAULT NULL,\n  `source_data_version` varchar(256) DEFAULT NULL COMMENT '上游数据版本（train_positive SHA 等）',\n  `generation_config_json` json DEFAULT NULL,\n  `model_snapshot_json` json DEFAULT NULL,\n  `item_count` int DEFAULT NULL,\n  `user_count` int DEFAULT NULL,\n  `top_k` smallint DEFAULT NULL,\n  `error_code` varchar(64) DEFAULT NULL,\n  `error_message` varchar(512) DEFAULT NULL,\n  `supersedes_batch_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,\n  `created_by` varchar(64) DEFAULT NULL,\n  `created_at` datetime(6) NOT NULL,\n  `updated_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`batch_id`),\n  UNIQUE KEY `uk_batch_request` (`request_id`),\n  KEY `idx_batch_user_query` (`user_id_type`,`user_id`,`recommendation_status`,`generated_at`),\n  KEY `idx_batch_model_version` (`model_id`,`model_version`,`generated_at`),\n  KEY `idx_batch_status_created` (`recommendation_status`,`created_at`),\n  CONSTRAINT `chk_batch_scope` CHECK ((`target_scope` in (_utf8mb4'all',_utf8mb4'user_group',_utf8mb4'single_user'))),\n  CONSTRAINT `chk_batch_status` CHECK ((`recommendation_status` in (_utf8mb4'pending',_utf8mb4'generating',_utf8mb4'ready',_utf8mb4'failed',_utf8mb4'superseded')))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='P4 推荐批次表（P4-3 写入；首批 popularity + semantic_static，预留 lightgcn）'",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "batch_id"
+    },
+    {
+     "Key_name": "uk_batch_request",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "request_id"
+    },
+    {
+     "Key_name": "idx_batch_user_query",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "user_id_type"
+    },
+    {
+     "Key_name": "idx_batch_user_query",
+     "Non_unique": 1,
+     "Seq_in_index": 2,
+     "Column_name": "user_id"
+    },
+    {
+     "Key_name": "idx_batch_user_query",
+     "Non_unique": 1,
+     "Seq_in_index": 3,
+     "Column_name": "recommendation_status"
+    },
+    {
+     "Key_name": "idx_batch_user_query",
+     "Non_unique": 1,
+     "Seq_in_index": 4,
+     "Column_name": "generated_at"
+    },
+    {
+     "Key_name": "idx_batch_model_version",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "model_id"
+    },
+    {
+     "Key_name": "idx_batch_model_version",
+     "Non_unique": 1,
+     "Seq_in_index": 2,
+     "Column_name": "model_version"
+    },
+    {
+     "Key_name": "idx_batch_model_version",
+     "Non_unique": 1,
+     "Seq_in_index": 3,
+     "Column_name": "generated_at"
+    },
+    {
+     "Key_name": "idx_batch_status_created",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "recommendation_status"
+    },
+    {
+     "Key_name": "idx_batch_status_created",
+     "Non_unique": 1,
+     "Seq_in_index": 2,
+     "Column_name": "created_at"
+    }
+   ]
+  },
+  "t_rec_item": {
+   "row_count": 1646660,
+   "create_sql_sha256": "51b4f4baff6034763ec03aea2d407f3b8afafcf8a754a71c5b853524a9baa5f0",
+   "create_sql": "CREATE TABLE `t_rec_item` (\n  `rec_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `batch_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `user_id_type` varchar(32) NOT NULL,\n  `rank_no` smallint NOT NULL,\n  `book_id` varchar(64) NOT NULL COMMENT '推荐主键统一 bx_book_id',\n  `book_id_type` varchar(16) NOT NULL,\n  `isbn13` varchar(13) DEFAULT NULL COMMENT '辅助展示，须校验映射，不得伪造',\n  `score` decimal(10,6) DEFAULT NULL COMMENT '模型原始分数；不同模型含义不同，不跨模型比较',\n  `score_type` varchar(32) DEFAULT NULL COMMENT 'popularity_count / semantic_cosine / lightgcn_score 等',\n  `source_model_id` varchar(64) NOT NULL,\n  `source_model_version` varchar(32) NOT NULL,\n  `candidate_source` varchar(32) NOT NULL,\n  `recommendation_type` varchar(32) NOT NULL,\n  `is_fallback` tinyint(1) NOT NULL DEFAULT '0',\n  `fallback_reason` varchar(64) DEFAULT NULL,\n  `reason_available` tinyint(1) NOT NULL DEFAULT '0',\n  `source_rank` int DEFAULT NULL COMMENT '来源文件中的原始排名（如 P2 Top-20 序号）',\n  `created_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`rec_id`),\n  UNIQUE KEY `uk_item_batch_user_rank` (`batch_id`,`user_id`,`rank_no`),\n  KEY `idx_item_user_latest` (`user_id_type`,`user_id`,`batch_id`,`rank_no`),\n  KEY `idx_item_source` (`source_model_id`,`source_model_version`),\n  CONSTRAINT `fk_item_batch` FOREIGN KEY (`batch_id`) REFERENCES `t_rec_batch` (`batch_id`)\n) ENGINE=InnoDB AUTO_INCREMENT=2592407 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='P4 推荐明细表（Popularity/Semantic Static/LightGCN 通用）'",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "rec_id"
+    },
+    {
+     "Key_name": "uk_item_batch_user_rank",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "batch_id"
+    },
+    {
+     "Key_name": "uk_item_batch_user_rank",
+     "Non_unique": 0,
+     "Seq_in_index": 2,
+     "Column_name": "user_id"
+    },
+    {
+     "Key_name": "uk_item_batch_user_rank",
+     "Non_unique": 0,
+     "Seq_in_index": 3,
+     "Column_name": "rank_no"
+    },
+    {
+     "Key_name": "idx_item_user_latest",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "user_id_type"
+    },
+    {
+     "Key_name": "idx_item_user_latest",
+     "Non_unique": 1,
+     "Seq_in_index": 2,
+     "Column_name": "user_id"
+    },
+    {
+     "Key_name": "idx_item_user_latest",
+     "Non_unique": 1,
+     "Seq_in_index": 3,
+     "Column_name": "batch_id"
+    },
+    {
+     "Key_name": "idx_item_user_latest",
+     "Non_unique": 1,
+     "Seq_in_index": 4,
+     "Column_name": "rank_no"
+    },
+    {
+     "Key_name": "idx_item_source",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "source_model_id"
+    },
+    {
+     "Key_name": "idx_item_source",
+     "Non_unique": 1,
+     "Seq_in_index": 2,
+     "Column_name": "source_model_version"
+    }
+   ]
+  },
+  "t_rec_reason": {
+   "row_count": 1646660,
+   "create_sql_sha256": "a7941a5f61e9659baebe016c27b3cd2aa5c56090c15237c8e71b4457abbd426c",
+   "create_sql": "CREATE TABLE `t_rec_reason` (\n  `reason_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `rec_id` bigint unsigned NOT NULL,\n  `batch_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `user_id_type` varchar(32) NOT NULL,\n  `rank_no` smallint NOT NULL,\n  `reason_code` varchar(64) NOT NULL,\n  `reason_text` varchar(512) DEFAULT NULL,\n  `reason_source` varchar(32) NOT NULL COMMENT 'template/model/rule/legacy',\n  `evidence_json` json DEFAULT NULL COMMENT '证据（仅存储，不建索引）',\n  `created_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`reason_id`),\n  UNIQUE KEY `uk_reason_rec_code` (`rec_id`,`reason_code`),\n  KEY `idx_reason_batch_user` (`batch_id`,`user_id`,`rank_no`),\n  CONSTRAINT `fk_reason_item` FOREIGN KEY (`rec_id`) REFERENCES `t_rec_item` (`rec_id`)\n) ENGINE=InnoDB AUTO_INCREMENT=2591779 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='P4 推荐理由表（P4-3 写入）'",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "reason_id"
+    },
+    {
+     "Key_name": "uk_reason_rec_code",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "rec_id"
+    },
+    {
+     "Key_name": "uk_reason_rec_code",
+     "Non_unique": 0,
+     "Seq_in_index": 2,
+     "Column_name": "reason_code"
+    },
+    {
+     "Key_name": "idx_reason_batch_user",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "batch_id"
+    },
+    {
+     "Key_name": "idx_reason_batch_user",
+     "Non_unique": 1,
+     "Seq_in_index": 2,
+     "Column_name": "user_id"
+    },
+    {
+     "Key_name": "idx_reason_batch_user",
+     "Non_unique": 1,
+     "Seq_in_index": 3,
+     "Column_name": "rank_no"
+    }
+   ]
+  },
+  "t_recommendation": {
+   "row_count": 33050,
+   "create_sql_sha256": "79a4e7a6c1cc796046f1d9246dd79c5e033571e798081a6b22933c890c40ea45",
+   "create_sql": "CREATE TABLE `t_recommendation` (\n  `user_id` bigint NOT NULL COMMENT 'ç”¨æˆ·ID',\n  `method` varchar(30) NOT NULL COMMENT 'æŽ¨èæ¥æºï¼špopularity/ncf/twotowerâ€¦',\n  `rank_no` smallint NOT NULL COMMENT 'æŽ’å 1..N',\n  `isbn` varchar(20) NOT NULL COMMENT 'ä¹¦ç›®ISBN',\n  `score` decimal(8,4) DEFAULT NULL COMMENT 'æŽ¨èåˆ†ï¼ˆå£å¾„éš method å®šä¹‰ï¼‰',\n  `reason` varchar(200) DEFAULT NULL COMMENT 'æŽ¨èç†ç”±ï¼ˆå¯é€‰ï¼Œå±•ç¤ºç”¨ï¼‰',\n  `generated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (`user_id`,`method`,`rank_no`),\n  KEY `idx_rec_user_method` (`user_id`,`method`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='ä¸ªæ€§åŒ–æŽ¨èç»“æžœï¼ˆç¦»çº¿å¯¼å‡ºï¼Œæ¨¡åž‹æ— å…³ï¼‰'",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "user_id"
+    },
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 2,
+     "Column_name": "method"
+    },
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 3,
+     "Column_name": "rank_no"
+    },
+    {
+     "Key_name": "idx_rec_user_method",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "user_id"
+    },
+    {
+     "Key_name": "idx_rec_user_method",
+     "Non_unique": 1,
+     "Seq_in_index": 2,
+     "Column_name": "method"
+    }
+   ]
+  },
+  "t_user_interest": {
+   "row_count": 6,
+   "create_sql_sha256": "708196859966ce6a7a6081aad05adeafa7a7fe3c508763819353027e90c4f515",
+   "create_sql": "CREATE TABLE `t_user_interest` (\n  `state_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `user_id` varchar(64) NOT NULL,\n  `user_id_type` varchar(32) NOT NULL,\n  `interest_source` varchar(32) NOT NULL COMMENT 'p2_offline_static/online_behavior/none',\n  `semantic_profile_index` int DEFAULT NULL COMMENT 'P2 画像行索引（仅 bx_user，禁止与平台 ID 混用）',\n  `profile_status` varchar(32) DEFAULT NULL COMMENT 'has_semantic_profile/no_semantic_profile/no_train_positive/cold_start',\n  `state_version` int unsigned NOT NULL DEFAULT '1',\n  `last_event_id` varchar(64) DEFAULT NULL,\n  `last_event_time` datetime(6) DEFAULT NULL,\n  `last_recalculated_at` datetime(6) DEFAULT NULL,\n  `is_dirty` tinyint(1) NOT NULL DEFAULT '0',\n  `top_interest_json` json DEFAULT NULL,\n  `updated_at` datetime(6) NOT NULL,\n  `created_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`state_id`),\n  UNIQUE KEY `uk_interest_user` (`user_id_type`,`user_id`),\n  KEY `idx_interest_dirty` (`is_dirty`,`updated_at`),\n  KEY `idx_interest_source` (`interest_source`,`profile_status`)\n) ENGINE=InnoDB AUTO_INCREMENT=74 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='P4 用户兴趣状态表（P4-3/P4-4 导入静态画像；旧 t_user_profile 不动）'",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "state_id"
+    },
+    {
+     "Key_name": "uk_interest_user",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "user_id_type"
+    },
+    {
+     "Key_name": "uk_interest_user",
+     "Non_unique": 0,
+     "Seq_in_index": 2,
+     "Column_name": "user_id"
+    },
+    {
+     "Key_name": "idx_interest_dirty",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "is_dirty"
+    },
+    {
+     "Key_name": "idx_interest_dirty",
+     "Non_unique": 1,
+     "Seq_in_index": 2,
+     "Column_name": "updated_at"
+    },
+    {
+     "Key_name": "idx_interest_source",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "interest_source"
+    },
+    {
+     "Key_name": "idx_interest_source",
+     "Non_unique": 1,
+     "Seq_in_index": 2,
+     "Column_name": "profile_status"
+    }
+   ]
+  },
+  "t_user_profile": {
+   "row_count": 68089,
+   "create_sql_sha256": "b70aed30148256e79360ea802649a6a5ecee47c76f98afb0e86edac6127f0677",
+   "create_sql": "CREATE TABLE `t_user_profile` (\n  `user_id` bigint NOT NULL,\n  `n_ratings` int NOT NULL DEFAULT '0' COMMENT 'è¯„åˆ†æ•°é‡',\n  `avg_rating` decimal(4,2) DEFAULT NULL COMMENT 'å¹³å‡è¯„åˆ†',\n  `location` varchar(200) DEFAULT NULL COMMENT 'ç”¨æˆ·ä½ç½®ï¼ˆä»£è¡¨å€¼ï¼‰',\n  `method` varchar(30) NOT NULL DEFAULT 'sql_agg' COMMENT 'ç”»åƒç”Ÿæˆæ–¹å¼',\n  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  PRIMARY KEY (`user_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='ç”¨æˆ·ç”»åƒï¼ˆé˜¶æ®µ8ï¼‰'",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "user_id"
+    }
+   ]
+  }
+ }
+}

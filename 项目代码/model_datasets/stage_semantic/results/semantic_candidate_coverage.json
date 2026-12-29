@@ -1,0 +1,161 @@
+{
+  "semantic_universe": {
+    "p1_semantic_books": 36044,
+    "in_stage4_rated_book_universe": 33535,
+    "outside_stage4_rated_book_universe": 2509,
+    "full_semantic_catalog": {
+      "profile_users": 35306,
+      "available_semantic_candidates_after_train_exclusion_min": 31895,
+      "available_semantic_candidates_after_train_exclusion_median": 36042.0,
+      "available_semantic_candidates_after_train_exclusion_max": 36043,
+      "users_with_less_than_20_available": 0
+    },
+    "note": "语义候选集仅含 36,044 本 P1 有简介图书；不等于全库 270,997 本，也不等于阶段四 149,734 本完整候选空间。"
+  },
+  "fixed_stage5_candidate_sets": {
+    "validation": {
+      "candidate_file": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage5_lightgcn\\data\\eval_candidates_validation.pkl",
+      "candidate_file_sha256": "10924cae9124e6cdbe671247dd8de7776d53928ced84b2eee58f990f128e3018",
+      "candidate_protocol": "1 target positive + 99 negatives = 100 candidates; unchanged from stage5",
+      "all_users": {
+        "users": 5197,
+        "candidate_slots": 519700,
+        "semantic_candidate_slots": 118906,
+        "semantic_candidate_slot_coverage_rate": 0.228797,
+        "semantic_candidates_per_user_min": 9,
+        "semantic_candidates_per_user_median": 23.0,
+        "semantic_candidates_per_user_mean": 22.8797,
+        "semantic_candidates_per_user_max": 40,
+        "users_with_less_than_20_semantic_candidates": 1056,
+        "users_with_less_than_20_rate": 0.203194,
+        "target_positive_has_semantic_vector": 3513,
+        "target_positive_semantic_rate": 0.675967,
+        "semantic_candidate_count_histogram": {
+          "0_9": 1,
+          "10_19": 1055,
+          "20_29": 3824,
+          "30_39": 316,
+          "40_plus": 1
+        }
+      },
+      "warm_users": {
+        "users": 5142,
+        "candidate_slots": 514200,
+        "semantic_candidate_slots": 117642,
+        "semantic_candidate_slot_coverage_rate": 0.228786,
+        "semantic_candidates_per_user_min": 9,
+        "semantic_candidates_per_user_median": 23.0,
+        "semantic_candidates_per_user_mean": 22.8786,
+        "semantic_candidates_per_user_max": 40,
+        "users_with_less_than_20_semantic_candidates": 1045,
+        "users_with_less_than_20_rate": 0.203228,
+        "target_positive_has_semantic_vector": 3475,
+        "target_positive_semantic_rate": 0.675807,
+        "semantic_candidate_count_histogram": {
+          "0_9": 1,
+          "10_19": 1044,
+          "20_29": 3786,
+          "30_39": 310,
+          "40_plus": 1
+        }
+      },
+      "cold_users": {
+        "users": 55,
+        "candidate_slots": 5500,
+        "semantic_candidate_slots": 1264,
+        "semantic_candidate_slot_coverage_rate": 0.229818,
+        "semantic_candidates_per_user_min": 11,
+        "semantic_candidates_per_user_median": 23.0,
+        "semantic_candidates_per_user_mean": 22.9818,
+        "semantic_candidates_per_user_max": 33,
+        "users_with_less_than_20_semantic_candidates": 11,
+        "users_with_less_than_20_rate": 0.2,
+        "target_positive_has_semantic_vector": 38,
+        "target_positive_semantic_rate": 0.690909,
+        "semantic_candidate_count_histogram": {
+          "0_9": 0,
+          "10_19": 11,
+          "20_29": 38,
+          "30_39": 6,
+          "40_plus": 0
+        }
+      },
+      "users_with_semantic_profile": 4932,
+      "warm_users_with_semantic_profile": 4932,
+      "cold_users_with_semantic_profile": 0
+    },
+    "test": {
+      "candidate_file": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage5_lightgcn\\data\\eval_candidates_test.pkl",
+      "candidate_file_sha256": "7fa60511b4fa48ac5446c136b2ffacc5a6cbd975a1b6bf7428962d8a96d7136c",
+      "candidate_protocol": "1 target positive + 99 negatives = 100 candidates; unchanged from stage5",
+      "all_users": {
+        "users": 5200,
+        "candidate_slots": 520000,
+        "semantic_candidate_slots": 118653,
+        "semantic_candidate_slot_coverage_rate": 0.228179,
+        "semantic_candidates_per_user_min": 9,
+        "semantic_candidates_per_user_median": 23.0,
+        "semantic_candidates_per_user_mean": 22.8179,
+        "semantic_candidates_per_user_max": 39,
+        "users_with_less_than_20_semantic_candidates": 1122,
+        "users_with_less_than_20_rate": 0.215769,
+        "target_positive_has_semantic_vector": 3517,
+        "target_positive_semantic_rate": 0.676346,
+        "semantic_candidate_count_histogram": {
+          "0_9": 2,
+          "10_19": 1120,
+          "20_29": 3758,
+          "30_39": 320,
+          "40_plus": 0
+        }
+      },
+      "warm_users": {
+        "users": 5138,
+        "candidate_slots": 513800,
+        "semantic_candidate_slots": 117246,
+        "semantic_candidate_slot_coverage_rate": 0.228194,
+        "semantic_candidates_per_user_min": 9,
+        "semantic_candidates_per_user_median": 23.0,
+        "semantic_candidates_per_user_mean": 22.8194,
+        "semantic_candidates_per_user_max": 39,
+        "users_with_less_than_20_semantic_candidates": 1111,
+        "users_with_less_than_20_rate": 0.216232,
+        "target_positive_has_semantic_vector": 3471,
+        "target_positive_semantic_rate": 0.675555,
+        "semantic_candidate_count_histogram": {
+          "0_9": 2,
+          "10_19": 1109,
+          "20_29": 3708,
+          "30_39": 319,
+          "40_plus": 0
+        }
+      },
+      "cold_users": {
+        "users": 62,
+        "candidate_slots": 6200,
+        "semantic_candidate_slots": 1407,
+        "semantic_candidate_slot_coverage_rate": 0.226935,
+        "semantic_candidates_per_user_min": 14,
+        "semantic_candidates_per_user_median": 22.0,
+        "semantic_candidates_per_user_mean": 22.6935,
+        "semantic_candidates_per_user_max": 32,
+        "users_with_less_than_20_semantic_candidates": 11,
+        "users_with_less_than_20_rate": 0.177419,
+        "target_positive_has_semantic_vector": 46,
+        "target_positive_semantic_rate": 0.741935,
+        "semantic_candidate_count_histogram": {
+          "0_9": 0,
+          "10_19": 11,
+          "20_29": 50,
+          "30_39": 1,
+          "40_plus": 0
+        }
+      },
+      "users_with_semantic_profile": 4924,
+      "warm_users_with_semantic_profile": 4924,
+      "cold_users_with_semantic_profile": 0
+    }
+  },
+  "metrics_computed": false,
+  "note": "P2 仅统计语义候选覆盖；未重抽负样本、未删除无语义候选、未计算 Recall/NDCG；最终公平评估留 P3。"
+}

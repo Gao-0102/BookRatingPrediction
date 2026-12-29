@@ -1,0 +1,121 @@
+{
+ "schema_version": "p4.asset_manifest.v1",
+ "generated_at_utc": "2026-12-29T06:48:41.485929+00:00",
+ "source_snapshot": "项目代码/model_datasets/stage_semantic/p4/results/p4_1_snapshot_before.json",
+ "models": [
+  {
+   "model_id": "rec.popularity",
+   "version": "v1.0.0-legacy",
+   "artifact_status": "complete",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/rec__popularity/v1.0.0-legacy.json"
+  },
+  {
+   "model_id": "rec.lightgcn",
+   "version": "v1.0.0-stage5",
+   "artifact_status": "complete",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/rec__lightgcn/v1.0.0-stage5.json"
+  },
+  {
+   "model_id": "rec.bpr_mf",
+   "version": "v1.0.0-stage5",
+   "artifact_status": "complete",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/rec__bpr_mf/v1.0.0-stage5.json"
+  },
+  {
+   "model_id": "rec.itemknn",
+   "version": "v1.0.0-stage5",
+   "artifact_status": "complete",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/rec__itemknn/v1.0.0-stage5.json"
+  },
+  {
+   "model_id": "rec.mcclk_e1",
+   "version": "v2.1.0-stage6-e1",
+   "artifact_status": "complete",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/rec__mcclk_e1/v2.1.0-stage6-e1.json"
+  },
+  {
+   "model_id": "rec.mcclk_e2",
+   "version": "v2.1.0-stage6-e2",
+   "artifact_status": "complete",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/rec__mcclk_e2/v2.1.0-stage6-e2.json"
+  },
+  {
+   "model_id": "rec.mcclk_e4",
+   "version": "v2.1.0-stage6-e4",
+   "artifact_status": "complete",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/rec__mcclk_e4/v2.1.0-stage6-e4.json"
+  },
+  {
+   "model_id": "rec.mcclk_e5",
+   "version": "v2.1.0-stage6-e5",
+   "artifact_status": "complete",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/rec__mcclk_e5/v2.1.0-stage6-e5.json"
+  },
+  {
+   "model_id": "rec.semantic_p2_top20",
+   "version": "v1.0.0-p2",
+   "artifact_status": "complete",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/rec__semantic_p2_top20/v1.0.0-p2.json"
+  },
+  {
+   "model_id": "semantic.encoder_minilm",
+   "version": "v1.0.0-p1",
+   "artifact_status": "complete",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/semantic__encoder_minilm/v1.0.0-p1.json"
+  },
+  {
+   "model_id": "book_quality.ridge_b",
+   "version": "v1.0.0-stage2",
+   "artifact_status": "incomplete",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/book_quality__ridge_b/v1.0.0-stage2.json"
+  },
+  {
+   "model_id": "book_quality.mlp_b",
+   "version": "v1.0.0-stage2",
+   "artifact_status": "incomplete",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/book_quality__mlp_b/v1.0.0-stage2.json"
+  },
+  {
+   "model_id": "book_quality.ridge_e1_strict",
+   "version": "v1.0.0-stage3",
+   "artifact_status": "incomplete",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/book_quality__ridge_e1_strict/v1.0.0-stage3.json"
+  },
+  {
+   "model_id": "book_quality.mlp_e1_strict",
+   "version": "v1.0.0-stage3",
+   "artifact_status": "incomplete",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/book_quality__mlp_e1_strict/v1.0.0-stage3.json"
+  },
+  {
+   "model_id": "book_quality.ridge_e2_tfidf",
+   "version": "v1.0.0-stage3",
+   "artifact_status": "incomplete",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/book_quality__ridge_e2_tfidf/v1.0.0-stage3.json"
+  },
+  {
+   "model_id": "book_quality.mlp_e2m_tfidf_svd",
+   "version": "v1.0.0-stage3",
+   "artifact_status": "incomplete",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/book_quality__mlp_e2m_tfidf_svd/v1.0.0-stage3.json"
+  },
+  {
+   "model_id": "rating.bias",
+   "version": "v1.0.0-stage4",
+   "artifact_status": "incomplete",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/rating__bias/v1.0.0-stage4.json"
+  },
+  {
+   "model_id": "rating.ncf_neumf",
+   "version": "v1.0.0-stage4",
+   "artifact_status": "complete",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/rating__ncf_neumf/v1.0.0-stage4.json"
+  },
+  {
+   "model_id": "strategy.e3_hybrid",
+   "version": "v1.0.0-p3",
+   "artifact_status": "complete",
+   "manifest_path": "项目代码/model_datasets/stage_semantic/p4/registry/manifests/strategy__e3_hybrid/v1.0.0-p3.json"
+  }
+ ]
+}

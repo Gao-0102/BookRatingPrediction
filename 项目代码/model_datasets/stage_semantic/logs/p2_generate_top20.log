@@ -1,0 +1,14 @@
+c:\Users\高静雯\Desktop\工程项目实习\项目代码\model_datasets\stage_semantic\scripts\generate_semantic_top20.py:194: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  E = torch.from_numpy(np.asarray(book_mem)).to(device=device, dtype=torch.float32)
+PROGRESS batches=25 users=3200/35306 rows=64000 elapsed=0.7s gpu_alloc=0.130GB gpu_reserved=0.232GB ram_avail=0.599GB
+PROGRESS batches=50 users=6400/35306 rows=128000 elapsed=1.2s gpu_alloc=0.130GB gpu_reserved=0.232GB ram_avail=0.631GB
+PROGRESS batches=75 users=9600/35306 rows=192000 elapsed=1.7s gpu_alloc=0.130GB gpu_reserved=0.232GB ram_avail=0.632GB
+PROGRESS batches=100 users=12800/35306 rows=256000 elapsed=2.2s gpu_alloc=0.130GB gpu_reserved=0.232GB ram_avail=0.615GB
+PROGRESS batches=125 users=16000/35306 rows=320000 elapsed=2.7s gpu_alloc=0.130GB gpu_reserved=0.232GB ram_avail=0.608GB
+PROGRESS batches=150 users=19200/35306 rows=384000 elapsed=3.2s gpu_alloc=0.130GB gpu_reserved=0.232GB ram_avail=0.598GB
+PROGRESS batches=175 users=22400/35306 rows=448000 elapsed=3.7s gpu_alloc=0.130GB gpu_reserved=0.232GB ram_avail=0.609GB
+PROGRESS batches=200 users=25600/35306 rows=512000 elapsed=4.3s gpu_alloc=0.130GB gpu_reserved=0.232GB ram_avail=0.574GB
+PROGRESS batches=225 users=28800/35306 rows=576000 elapsed=4.8s gpu_alloc=0.130GB gpu_reserved=0.232GB ram_avail=0.570GB
+PROGRESS batches=250 users=32000/35306 rows=640000 elapsed=5.3s gpu_alloc=0.130GB gpu_reserved=0.232GB ram_avail=0.593GB
+PROGRESS batches=275 users=35200/35306 rows=704000 elapsed=5.8s gpu_alloc=0.130GB gpu_reserved=0.232GB ram_avail=0.597GB
+TOP20_OK users 35306 rows 706120 short_users 0 gpu_peak_alloc_gb 0.232 gpu_peak_reserved_gb 0.277 host_ram_min_gb 0.567 elapsed_sec 5.806

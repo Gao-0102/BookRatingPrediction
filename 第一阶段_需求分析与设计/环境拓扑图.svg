@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 720" width="100%" role="img">
+<title>实验环境拓扑图</title>
+<desc>单机 Docker Compose 环境下的七个容器：HDFS 一主三从、workspace 计算节点、Kafka 与 MySQL。实线为批处理与服务链路，虚线为流处理链路。</desc>
+<defs>
+<marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#333333" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<style>
+ text { font-family: 'Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif; }
+ .ttl { font-size: 16px; font-weight: 700; fill: #000000; }
+ .sub { font-size: 11px; fill: #555555; }
+ .grp { font-size: 12px; font-weight: 700; fill: #000000; }
+ .bt  { font-size: 13px; font-weight: 600; fill: #000000; }
+ .bs  { font-size: 11px; fill: #555555; }
+ .lg  { font-size: 11px; fill: #333333; }
+</style>
+
+<rect x="20" y="20" width="720" height="670" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+<text x="40" y="50" class="ttl">实验环境拓扑图 · Docker Compose 七容器（单机 127.0.0.1）</text>
+<text x="40" y="70" class="sub">一套本机环境覆盖存储、计算、消息、数据库四类角色；全部端口仅绑定本机回环地址</text>
+
+<!-- 主机边界 -->
+<rect x="30" y="86" width="700" height="430" rx="2" fill="none" stroke="#666666" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="46" y="110" class="sub">Windows 主机 · Docker Desktop（Docker Engine / WSL2）</text>
+
+<!-- HDFS 集群 -->
+<rect x="50" y="126" width="330" height="214" rx="2" fill="#FAFAFA" stroke="#333333" stroke-width="1"/>
+<text x="215" y="148" text-anchor="middle" dominant-baseline="central" class="grp">HDFS 集群 · 一主三从 · 副本数 2</text>
+
+<rect x="66" y="164" width="140" height="74" rx="2" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
+<text x="136" y="188" text-anchor="middle" dominant-baseline="central" class="bt">NameNode ×1</text>
+<text x="136" y="207" text-anchor="middle" dominant-baseline="central" class="bs">主 · 元数据</text>
+<text x="136" y="224" text-anchor="middle" dominant-baseline="central" class="bs">UI : 19870</text>
+
+<rect x="236" y="160" width="130" height="44" rx="2" fill="#FFFFFF" stroke="#333333" stroke-width="1"/>
+<text x="301" y="176" text-anchor="middle" dominant-baseline="central" class="bt">DataNode 1</text>
+<text x="301" y="192" text-anchor="middle" dominant-baseline="central" class="bs">从 · 数据块</text>
+
+<rect x="236" y="214" width="130" height="44" rx="2" fill="#FFFFFF" stroke="#333333" stroke-width="1"/>
+<text x="301" y="230" text-anchor="middle" dominant-baseline="central" class="bt">DataNode 2</text>
+<text x="301" y="246" text-anchor="middle" dominant-baseline="central" class="bs">从 · 数据块</text>
+
+<rect x="236" y="268" width="130" height="44" rx="2" fill="#FFFFFF" stroke="#333333" stroke-width="1"/>
+<text x="301" y="284" text-anchor="middle" dominant-baseline="central" class="bt">DataNode 3</text>
+<text x="301" y="300" text-anchor="middle" dominant-baseline="central" class="bs">从 · 数据块</text>
+
+<path d="M206 200 H222 V182 H236" fill="none" stroke="#333333" stroke-width="1"/>
+<path d="M222 200 V236 H236" fill="none" stroke="#333333" stroke-width="1"/>
+<path d="M222 200 V290 H236" fill="none" stroke="#333333" stroke-width="1"/>
+
+<!-- workspace -->
+<rect x="420" y="140" width="280" height="84" rx="2" fill="#F5F5F5" stroke="#333333" stroke-width="1.2"/>
+<text x="560" y="166" text-anchor="middle" dominant-baseline="central" class="bt">workspace · 计算节点</text>
+<text x="560" y="188" text-anchor="middle" dominant-baseline="central" class="bs">Spark local[2] · PyTorch · Python 3</text>
+<text x="560" y="208" text-anchor="middle" dominant-baseline="central" class="bs">清洗 / 特征 / 建模脚本运行处</text>
+
+<!-- Kafka -->
+<rect x="420" y="264" width="190" height="80" rx="2" fill="#F5F5F5" stroke="#333333" stroke-width="1"/>
+<text x="515" y="290" text-anchor="middle" dominant-baseline="central" class="bt">Kafka ×1（KRaft）</text>
+<text x="515" y="310" text-anchor="middle" dominant-baseline="central" class="bs">评分回放 Topic</text>
+<text x="515" y="328" text-anchor="middle" dominant-baseline="central" class="bs">3 分区 · 383,793 条</text>
+
+<!-- MySQL -->
+<rect x="420" y="384" width="280" height="90" rx="2" fill="#F5F5F5" stroke="#333333" stroke-width="1.2"/>
+<text x="560" y="410" text-anchor="middle" dominant-baseline="central" class="bt">MySQL 8.4</text>
+<text x="560" y="432" text-anchor="middle" dominant-baseline="central" class="bs">库 practicum · 12 张表</text>
+<text x="560" y="452" text-anchor="middle" dominant-baseline="central" class="bs">端口 : 13316</text>
+
+<!-- 链路：实线批处理，虚线流处理 -->
+<path d="M420 182 L388 182" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#ar2)"/>
+<text x="404" y="170" text-anchor="middle" class="bs">读写</text>
+
+<path d="M515 262 L515 228" fill="none" stroke="#333333" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#ar2)"/>
+<text x="526" y="246" class="bs">Streaming 消费 · 10 秒窗口</text>
+
+<path d="M650 224 L650 380" fill="none" stroke="#333333" stroke-width="1.3" marker-end="url(#ar2)"/>
+<text x="660" y="306" class="bs">结果落库</text>
+
+<!-- 编排与凭据 -->
+<rect x="50" y="362" width="330" height="130" rx="2" fill="#FAFAFA" stroke="#999999" stroke-width="1"/>
+<text x="215" y="384" text-anchor="middle" dominant-baseline="central" class="grp">编排与凭据</text>
+<text x="66" y="408" class="bs">compose.yaml + compose.host.yaml 叠加启动</text>
+<text x="66" y="430" class="bs">健康检查约束启动顺序，未通过不启动</text>
+<text x="66" y="452" class="bs">凭据由 .env 注入，仓库不含密码</text>
+<text x="66" y="474" class="bs">数据卷持久化，停止容器不丢数据</text>
+
+<!-- 验收证据 -->
+<rect x="50" y="528" width="660" height="124" rx="2" fill="#F7F7F7" stroke="#333333" stroke-width="1"/>
+<text x="66" y="550" class="grp">验收与实测证据</text>
+<text x="66" y="574" class="bs">容器：7 个全部 healthy —— namenode / datanode ×3 / workspace / kafka / mysql</text>
+<text x="66" y="596" class="bs">存储：Live datanodes (3) ｜ 61 个数据块双副本 ｜ 缺失块、损坏块、丢失块均为 0</text>
+<text x="66" y="618" class="bs">容错：停任一 DataNode，数据照常读写，客户端自动绕开故障节点重写</text>
+<text x="66" y="640" class="bs">验收：SMOKE PASS —— 批处理样例 3 行、流处理样例 3 行均写入 MySQL</text>
+
+<!-- 图例 -->
+<path d="M66 670 L102 670" stroke="#333333" stroke-width="1.3"/>
+<text x="112" y="674" class="lg">批处理与服务链路</text>
+<path d="M246 670 L282 670" stroke="#333333" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="292" y="674" class="lg">流处理链路（历史评分回放 · 模拟时间）</text>
+</svg>

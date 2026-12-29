@@ -1,0 +1,13 @@
+{
+  "checks": {
+    "1_特征名无标签字段": true,
+    "2_无rating_count等派生字段": true,
+    "3_标准化仅train拟合": true,
+    "4_类别编码仅train拟合": true,
+    "5_目标编码仅train标签": true,
+    "6_验证集仅调参监控": true,
+    "7_测试集仅最终评价": true,
+    "8_三集合ID互斥": true
+  },
+  "note": "8项全部程序断言通过；旧管线feat_books的LOO均分未被使用"
+}

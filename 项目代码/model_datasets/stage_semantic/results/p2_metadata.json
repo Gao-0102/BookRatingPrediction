@@ -1,0 +1,445 @@
+{
+  "experiment": "stage_semantic_p2_e1_minilm",
+  "status": "completed_p2_pending_human_acceptance",
+  "created_at_utc": "2026-12-28T06:40:06.741637+00:00",
+  "p1_model": {
+    "repo_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "resolved_commit": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "model_manifest": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\results\\model_download_manifest.json",
+    "p1_embedding_metadata": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\results\\embedding_metadata.json",
+    "p1_book_embeddings": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\embeddings\\book_embeddings.npy",
+    "p1_book_embedding_sha256": "bfc9fb1138604f1ff922a665c5c60764f06ab7b98164a54417e1252e2fbc0d62",
+    "p1_book_mapping_sha256": "fbd65eb427b30c439956195fe2ca917d253fae5d5883365045ab561ccb47ee3c",
+    "p1_manifest_sha256": "88f0c7345e41f040eaeffe4cbb2b4056f73012a4f13ac0139e33db1087fad8e7",
+    "model_commit_from_download_manifest": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  },
+  "config": {
+    "experiment": "stage_semantic_p2_e1_minilm",
+    "p1_experiment": "stage_semantic_p1_e1_minilm",
+    "positive_threshold": 8,
+    "positive_definition_source": "stage5_lightgcn/data_loader.py (THRESHOLD=8)",
+    "positive_interactions_source": "stage5_lightgcn/data/train_positive.csv",
+    "all_training_interactions_source": "stage4_ncf/data/interactions_train.csv",
+    "aggregation": "mean_then_l2",
+    "similarity": "cosine_dot_of_l2_normalized_vectors",
+    "top_k": 20,
+    "candidate_universe": "all_36044_p1_semantic_books",
+    "candidate_exclusion": "all_training_interactions_any_rating",
+    "tie_break": "bx_book_id_numeric_ascending (equals embedding_index ascending)",
+    "profile_status_labels": [
+      "has_semantic_profile",
+      "no_semantic_profile",
+      "no_train_positive"
+    ],
+    "user_id_namespace": "bx_user_id from stage4 user_id_map.json",
+    "book_id_namespace": "bx_book_id from P1 book_embedding_mapping.csv",
+    "no_fuzzy_matching": true,
+    "use_validation_or_test_for_profiles": false,
+    "eval_candidate_sets_reused": [
+      "stage5_lightgcn/data/eval_candidates_validation.pkl",
+      "stage5_lightgcn/data/eval_candidates_test.pkl"
+    ],
+    "eval_candidate_protocol": "1 positive + 99 negatives = 100 candidates; unchanged",
+    "metrics_computed_in_p2": false,
+    "gpu_batch_size": 128,
+    "device": "cuda"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "torch": "2.11.0+cu126",
+    "torch_cuda_version": "12.6",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "numpy": "2.2.6",
+    "host_ram_total_gb": 15.746,
+    "dependencies_changed": false,
+    "new_packages_installed": []
+  },
+  "data_usage": {
+    "profile_build_positive_source": "stage5_lightgcn/data/train_positive.csv (rating>=8)",
+    "profile_build_excludes_validation_test": true,
+    "train_interaction_exclusion_source": "stage4_ncf/data/interactions_train.csv (all ratings)",
+    "validation_test_used_for": "fixed candidate coverage statistics only; not for profiles or metrics",
+    "validation_test_candidates_modified": false,
+    "negative_resampling_performed": false,
+    "ranking_metrics_computed": false
+  },
+  "input_files": {
+    "p1_embeddings": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\embeddings\\book_embeddings.npy",
+      "sha256": "bfc9fb1138604f1ff922a665c5c60764f06ab7b98164a54417e1252e2fbc0d62"
+    },
+    "p1_mapping": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\mappings\\book_embedding_mapping.csv",
+      "sha256": "fbd65eb427b30c439956195fe2ca917d253fae5d5883365045ab561ccb47ee3c"
+    },
+    "p1_metadata": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\results\\embedding_metadata.json",
+      "sha256": "f0061aab2df3d36083df1abd94398cfeb6f14beb1bec52efa1c6d283989ea7d3"
+    },
+    "p1_manifest": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\results\\file_manifest.json",
+      "sha256": "88f0c7345e41f040eaeffe4cbb2b4056f73012a4f13ac0139e33db1087fad8e7"
+    },
+    "book_id_map": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage4_ncf\\mappings\\book_id_map.json",
+      "sha256": "47fa254a3eb51a371d53c1faf09c619235ec6891a183af767cf7044f7e7bfc07"
+    },
+    "user_id_map": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage4_ncf\\mappings\\user_id_map.json",
+      "sha256": "188d6620c4578d7800c1489fe747a0b869d3cd84a07fc614a2a855c69524abc8"
+    },
+    "train_positive": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage5_lightgcn\\data\\train_positive.csv",
+      "sha256": "eb9f8c1f5efe779a1a1b3b35064d98e56f6f0510d841f087c575e4d827a27176"
+    },
+    "interactions_train": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage4_ncf\\data\\interactions_train.csv",
+      "sha256": "9060572bdd3a425d0f87069b7050b03ad492687e50692da8ef1bc422f12bd00d"
+    }
+  },
+  "candidate_files": {
+    "validation": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage5_lightgcn\\data\\eval_candidates_validation.pkl",
+      "sha256": "10924cae9124e6cdbe671247dd8de7776d53928ced84b2eee58f990f128e3018",
+      "protocol": "1 positive + 99 negatives = 100 candidates; unchanged"
+    },
+    "test": {
+      "path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage5_lightgcn\\data\\eval_candidates_test.pkl",
+      "sha256": "7fa60511b4fa48ac5446c136b2ffacc5a6cbd975a1b6bf7428962d8a96d7136c",
+      "protocol": "1 positive + 99 negatives = 100 candidates; unchanged"
+    }
+  },
+  "profile_summary": {
+    "user_counts": {
+      "total_users": 68160,
+      "warm_users_train_positive": 47020,
+      "cold_users_no_train_positive": 21140,
+      "users_with_semantic_profile": 35306,
+      "warm_users_no_semantic_profile": 11714,
+      "all_users_no_semantic_profile": 32854
+    },
+    "coverage_rates": {
+      "semantic_profile_coverage_among_warm_users": 0.750872,
+      "semantic_profile_coverage_among_all_users": 0.517987,
+      "semantic_positive_interaction_coverage": 0.63057,
+      "semantic_positive_book_coverage": 0.296932
+    },
+    "positive_interaction_counts": {
+      "train_positive_interactions": 213559,
+      "semantic_positive_interactions": 134664,
+      "train_positive_unique_books": 95591,
+      "semantic_positive_unique_books": 28384
+    },
+    "profile_book_count_distribution": {
+      "min": 1,
+      "median": 1.0,
+      "mean": 3.8142,
+      "max": 2348
+    },
+    "status_counts": {
+      "has_semantic_profile": 35306,
+      "no_semantic_profile": 11714,
+      "no_train_positive": 21140
+    },
+    "aggregation": "mean of P1 L2-normalized book vectors, then L2 normalization"
+  },
+  "top20_summary": {
+    "candidate_universe": {
+      "name": "all_p1_semantic_books",
+      "size": 36044,
+      "in_stage4_book_universe": 33535,
+      "outside_stage4_book_universe": 2509,
+      "note": "无语义图书不进入语义候选集；未声称覆盖全库 270,997 或阶段四 149,734 完整候选空间"
+    },
+    "exclusion": {
+      "source": "stage4_ncf/data/interactions_train.csv",
+      "train_interactions_total": 365398,
+      "semantic_train_interactions": 224183,
+      "rule": "exclude all training interactions (any rating) that have a P1 semantic vector"
+    },
+    "users": {
+      "profile_users": 35306,
+      "top20_users": 35306,
+      "users_with_less_than_20": 0,
+      "short_users": [],
+      "available_semantic_candidates_min": 31895,
+      "available_semantic_candidates_median": 36042.0,
+      "available_semantic_candidates_mean": 36038.247,
+      "available_semantic_candidates_max": 36043,
+      "top20_success_rate": 1.0
+    },
+    "recommendations": {
+      "top_k": 20,
+      "rows_written": 706120,
+      "unique_users_in_csv": 35306,
+      "score_min": 0.21774873,
+      "score_max": 1.00000072,
+      "score_mean": 0.55755634,
+      "nonfinite_scores": 0,
+      "tie_break": "torch.sort(stable=True, descending=True) keeps embedding_index ascending; P1 embedding_index order equals numeric bx_book_id ascending"
+    },
+    "timing": {
+      "setup_before_encoding_sec": 1.311,
+      "encoding_sec": 5.806,
+      "total_run_sec": 7.139,
+      "avg_ms_per_user": 0.164
+    },
+    "memory": {
+      "gpu_before_load": {
+        "free_bytes": 5321523200,
+        "total_bytes": 6438780928,
+        "free_gb": 4.956,
+        "total_gb": 5.997,
+        "allocated_bytes": 0,
+        "reserved_bytes": 0,
+        "allocated_gb": 0.0,
+        "reserved_gb": 0.0
+      },
+      "gpu_after_load": {
+        "free_bytes": 5264900096,
+        "total_bytes": 6438780928,
+        "free_gb": 4.903,
+        "total_gb": 5.997,
+        "allocated_bytes": 55363584,
+        "reserved_bytes": 56623104,
+        "allocated_gb": 0.052,
+        "reserved_gb": 0.053
+      },
+      "gpu_peak_allocated_bytes": 248721408,
+      "gpu_peak_reserved_bytes": 297795584,
+      "gpu_peak_allocated_gb": 0.232,
+      "gpu_peak_reserved_gb": 0.277,
+      "gpu_after": {
+        "free_bytes": 5000658944,
+        "total_bytes": 6438780928,
+        "free_gb": 4.657,
+        "total_gb": 5.997,
+        "allocated_bytes": 63883776,
+        "reserved_bytes": 297795584,
+        "allocated_gb": 0.059,
+        "reserved_gb": 0.277
+      },
+      "host_ram_before": {
+        "total_gb": 15.746,
+        "available_gb": 0.866,
+        "used_gb": 14.88,
+        "process_rss_gb": 0.581
+      },
+      "host_ram_after_load": {
+        "total_gb": 15.746,
+        "available_gb": 0.714,
+        "used_gb": 15.032,
+        "process_rss_gb": 0.75
+      },
+      "host_ram_after": {
+        "total_gb": 15.746,
+        "available_gb": 0.567,
+        "used_gb": 15.179,
+        "process_rss_gb": 0.951
+      },
+      "host_ram_available_min_sampled_gb": 0.567,
+      "process_rss_peak_sampled_gb": 0.951
+    },
+    "batch_size": 128,
+    "device": "cuda"
+  },
+  "candidate_coverage_summary": {
+    "semantic_universe": {
+      "p1_semantic_books": 36044,
+      "in_stage4_rated_book_universe": 33535,
+      "outside_stage4_rated_book_universe": 2509,
+      "full_semantic_catalog": {
+        "profile_users": 35306,
+        "available_semantic_candidates_after_train_exclusion_min": 31895,
+        "available_semantic_candidates_after_train_exclusion_median": 36042.0,
+        "available_semantic_candidates_after_train_exclusion_max": 36043,
+        "users_with_less_than_20_available": 0
+      },
+      "note": "语义候选集仅含 36,044 本 P1 有简介图书；不等于全库 270,997 本，也不等于阶段四 149,734 本完整候选空间。"
+    },
+    "validation_all_users": {
+      "users": 5197,
+      "candidate_slots": 519700,
+      "semantic_candidate_slots": 118906,
+      "semantic_candidate_slot_coverage_rate": 0.228797,
+      "semantic_candidates_per_user_min": 9,
+      "semantic_candidates_per_user_median": 23.0,
+      "semantic_candidates_per_user_mean": 22.8797,
+      "semantic_candidates_per_user_max": 40,
+      "users_with_less_than_20_semantic_candidates": 1056,
+      "users_with_less_than_20_rate": 0.203194,
+      "target_positive_has_semantic_vector": 3513,
+      "target_positive_semantic_rate": 0.675967,
+      "semantic_candidate_count_histogram": {
+        "0_9": 1,
+        "10_19": 1055,
+        "20_29": 3824,
+        "30_39": 316,
+        "40_plus": 1
+      }
+    },
+    "test_all_users": {
+      "users": 5200,
+      "candidate_slots": 520000,
+      "semantic_candidate_slots": 118653,
+      "semantic_candidate_slot_coverage_rate": 0.228179,
+      "semantic_candidates_per_user_min": 9,
+      "semantic_candidates_per_user_median": 23.0,
+      "semantic_candidates_per_user_mean": 22.8179,
+      "semantic_candidates_per_user_max": 39,
+      "users_with_less_than_20_semantic_candidates": 1122,
+      "users_with_less_than_20_rate": 0.215769,
+      "target_positive_has_semantic_vector": 3517,
+      "target_positive_semantic_rate": 0.676346,
+      "semantic_candidate_count_histogram": {
+        "0_9": 2,
+        "10_19": 1120,
+        "20_29": 3758,
+        "30_39": 320,
+        "40_plus": 0
+      }
+    },
+    "validation_warm_users": {
+      "users": 5142,
+      "candidate_slots": 514200,
+      "semantic_candidate_slots": 117642,
+      "semantic_candidate_slot_coverage_rate": 0.228786,
+      "semantic_candidates_per_user_min": 9,
+      "semantic_candidates_per_user_median": 23.0,
+      "semantic_candidates_per_user_mean": 22.8786,
+      "semantic_candidates_per_user_max": 40,
+      "users_with_less_than_20_semantic_candidates": 1045,
+      "users_with_less_than_20_rate": 0.203228,
+      "target_positive_has_semantic_vector": 3475,
+      "target_positive_semantic_rate": 0.675807,
+      "semantic_candidate_count_histogram": {
+        "0_9": 1,
+        "10_19": 1044,
+        "20_29": 3786,
+        "30_39": 310,
+        "40_plus": 1
+      }
+    },
+    "test_warm_users": {
+      "users": 5138,
+      "candidate_slots": 513800,
+      "semantic_candidate_slots": 117246,
+      "semantic_candidate_slot_coverage_rate": 0.228194,
+      "semantic_candidates_per_user_min": 9,
+      "semantic_candidates_per_user_median": 23.0,
+      "semantic_candidates_per_user_mean": 22.8194,
+      "semantic_candidates_per_user_max": 39,
+      "users_with_less_than_20_semantic_candidates": 1111,
+      "users_with_less_than_20_rate": 0.216232,
+      "target_positive_has_semantic_vector": 3471,
+      "target_positive_semantic_rate": 0.675555,
+      "semantic_candidate_count_histogram": {
+        "0_9": 2,
+        "10_19": 1109,
+        "20_29": 3708,
+        "30_39": 319,
+        "40_plus": 0
+      }
+    },
+    "validation_cold_users": {
+      "users": 55,
+      "candidate_slots": 5500,
+      "semantic_candidate_slots": 1264,
+      "semantic_candidate_slot_coverage_rate": 0.229818,
+      "semantic_candidates_per_user_min": 11,
+      "semantic_candidates_per_user_median": 23.0,
+      "semantic_candidates_per_user_mean": 22.9818,
+      "semantic_candidates_per_user_max": 33,
+      "users_with_less_than_20_semantic_candidates": 11,
+      "users_with_less_than_20_rate": 0.2,
+      "target_positive_has_semantic_vector": 38,
+      "target_positive_semantic_rate": 0.690909,
+      "semantic_candidate_count_histogram": {
+        "0_9": 0,
+        "10_19": 11,
+        "20_29": 38,
+        "30_39": 6,
+        "40_plus": 0
+      }
+    },
+    "test_cold_users": {
+      "users": 62,
+      "candidate_slots": 6200,
+      "semantic_candidate_slots": 1407,
+      "semantic_candidate_slot_coverage_rate": 0.226935,
+      "semantic_candidates_per_user_min": 14,
+      "semantic_candidates_per_user_median": 22.0,
+      "semantic_candidates_per_user_mean": 22.6935,
+      "semantic_candidates_per_user_max": 32,
+      "users_with_less_than_20_semantic_candidates": 11,
+      "users_with_less_than_20_rate": 0.177419,
+      "target_positive_has_semantic_vector": 46,
+      "target_positive_semantic_rate": 0.741935,
+      "semantic_candidate_count_histogram": {
+        "0_9": 0,
+        "10_19": 11,
+        "20_29": 50,
+        "30_39": 1,
+        "40_plus": 0
+      }
+    },
+    "metrics_computed": false
+  },
+  "validation": {
+    "status": "passed",
+    "checks_total": 62,
+    "checks_passed": 62,
+    "checks_failed": 0,
+    "report_path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\results\\p2_validation_report.json"
+  },
+  "outputs": {
+    "configs/p2_config.json": {
+      "size_bytes": 1313,
+      "sha256": "1ffc38a4f9693e36482f8a8bec5cf32795b63e59cc543fe51e471a72251062ee"
+    },
+    "embeddings/user_semantic_embeddings.npy": {
+      "size_bytes": 54230144,
+      "sha256": "48e9d3b74262fa1104397826c4952613fc19df11e2f9654eb13d0abfab0e0d2a"
+    },
+    "mappings/user_semantic_mapping.csv": {
+      "size_bytes": 3015684,
+      "sha256": "068eabea89a28a62ebd2f6a80d500ac01ec1251f0fb51f047b3a8e945aefbb3a"
+    },
+    "predictions/semantic_recommendations_top20.csv": {
+      "size_bytes": 33973556,
+      "sha256": "fd023a5dfab1f4d6f5e6b9521573b32eed70d06eb4f703ce73904d12d25b01bc"
+    },
+    "results/semantic_user_coverage.json": {
+      "size_bytes": 1082,
+      "sha256": "56aa6e5b99c10d46698734724e464781c7f4a2f557c977a55558e877c23a6ffd"
+    },
+    "results/semantic_candidate_coverage.json": {
+      "size_bytes": 6726,
+      "sha256": "5112d1ac300312c8998533a698721fac1359d91e8a6e54eb889bddce790e61ae"
+    },
+    "results/semantic_eval_candidate_coverage.csv": {
+      "size_bytes": 637143,
+      "sha256": "73c5fb5884d197d2989c36b3b40a2f2d9207a4243a188eff4b9833ff28903761"
+    },
+    "results/p2_profile_audit.json": {
+      "size_bytes": 8571,
+      "sha256": "256908c59a3462a2a24fe1273efeb30674888d392546d2fa96991ca78c45f04a"
+    },
+    "results/p2_top20_stats.json": {
+      "size_bytes": 3531,
+      "sha256": "38be337a33e045b8b9cdcc391b9828b8476452e7e096dd7be546b89b9fecbbe2"
+    },
+    "results/p2_validation_report.json": {
+      "size_bytes": 10154,
+      "sha256": "1005065b04b7f8308490fc9025211bb54a1369828263c3cf8938b8b38cf51168"
+    }
+  },
+  "notes": [
+    "语义候选集为 36,044 本 P1 有简介图书，不等于全库 270,997 本，也不等于阶段四 149,734 本完整候选空间。",
+    "全语义目录 Top-20 对 35,306 名有效画像用户全部生成 20 条；阶段五固定 100 候选集中有 1,056/5,197（验证）与 1,122/5,200（测试）名用户可用语义候选不足 20 本。",
+    "P2 未计算 Recall/NDCG，未重抽负样本，未将语义候选与 LightGCN/Popularity 做最终对比；P3 需处理候选语义缺失与公平评估口径。",
+    "未修改阶段一至阶段六、阶段七、数据库、API、前端、Docker 或 cinelab。"
+  ]
+}

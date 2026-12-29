@@ -1,0 +1,171 @@
+{
+  "experiment": "stage_semantic_p1_e1_minilm",
+  "run_mode": "smoke",
+  "created_at_utc": "2026-12-28T06:26:09.558680+00:00",
+  "model": {
+    "repo_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "resolved_commit": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "model_dir": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\model\\all-MiniLM-L6-v2",
+    "model_class": "BertModel",
+    "tokenizer_class": "BertTokenizer",
+    "tokenizer_is_fast": true,
+    "hidden_size": 384,
+    "output_dim": 384,
+    "source_endpoint": "https://hf-mirror.com",
+    "model_manifest": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\results\\model_download_manifest.json"
+  },
+  "environment": {
+    "python": "3.11.3",
+    "torch": "2.11.0+cu126",
+    "torch_cuda_version": "12.6",
+    "transformers": "5.8.0",
+    "numpy": "2.2.6",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "cuda_device_count": 1,
+    "dataloader_workers": 0,
+    "batching": "streaming JSONL, manual batches, no DataLoader multiprocessing"
+  },
+  "encoding": {
+    "text_template": "title + '\\n' + author + '\\n' + cleaned_text",
+    "missing_field_policy": "缺失字段按空字符串处理，拼接后去除首尾空白；不加入 ISBN、bx_book_id 等标识符",
+    "pooling": "masked_mean_over_attention_mask",
+    "normalization": "l2",
+    "max_seq_length": 256,
+    "output_dtype": "float32",
+    "device": "cuda",
+    "batch_size": 8,
+    "model_eval": true,
+    "torch_inference_mode": true,
+    "description_source": "model_datasets/processed/cleaned_descriptions.jsonl",
+    "book_metadata_source": "model_datasets/processed/unified_books.csv"
+  },
+  "dataset": {
+    "corpus_path": "C:\\Users\\高静雯\\Desktop\\工程项目实习\\项目代码\\model_datasets\\stage_semantic\\embeddings\\encoding_corpus.jsonl",
+    "corpus_sha256": "8eaff4e44c147a548edc273719ed86dc980d277d7bd53404edfab53ac7fee774",
+    "corpus_total_rows": 36044,
+    "target_books": 32,
+    "encoded_books": 32,
+    "batches": 4,
+    "first_bx_book_ids": [
+      "99",
+      "134",
+      "284",
+      "298",
+      "299"
+    ],
+    "last_bx_book_ids": [
+      "803",
+      "805",
+      "806",
+      "808",
+      "820"
+    ]
+  },
+  "truncation": {
+    "max_seq_length": 256,
+    "truncated_books": 3,
+    "truncation_rate": 0.09375,
+    "raw_tokens_min": 15,
+    "raw_tokens_max": 509,
+    "raw_tokens_mean": 134.12
+  },
+  "norms": {
+    "min": 0.99999988,
+    "max": 1.0,
+    "mean": 1.0,
+    "max_abs_deviation_from_1": 1.2e-07
+  },
+  "checks": {
+    "finite_all": true,
+    "shape": [
+      32,
+      384
+    ],
+    "encoded_equals_target": true
+  },
+  "memory": {
+    "gpu_before_model_load": {
+      "free_bytes": 5321523200,
+      "total_bytes": 6438780928,
+      "free_gb": 4.956,
+      "total_gb": 5.997,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0,
+      "allocated_gb": 0.0,
+      "reserved_gb": 0.0
+    },
+    "gpu_after_model_load": {
+      "free_bytes": 5212471296,
+      "total_bytes": 6438780928,
+      "free_gb": 4.854,
+      "total_gb": 5.997,
+      "allocated_bytes": 90861056,
+      "reserved_bytes": 109051904,
+      "allocated_gb": 0.085,
+      "reserved_gb": 0.102
+    },
+    "gpu_peak_allocated_bytes": 135605760,
+    "gpu_peak_reserved_bytes": 157286400,
+    "gpu_peak_allocated_gb": 0.126,
+    "gpu_peak_reserved_gb": 0.146,
+    "gpu_after_encoding": {
+      "free_bytes": 5141168128,
+      "total_bytes": 6438780928,
+      "free_gb": 4.788,
+      "total_gb": 5.997,
+      "allocated_bytes": 100429312,
+      "reserved_bytes": 157286400,
+      "allocated_gb": 0.094,
+      "reserved_gb": 0.146
+    },
+    "host_ram_before_model_load": {
+      "total_gb": 15.746,
+      "available_gb": 0.474,
+      "used_gb": 15.272,
+      "process_rss_gb": 0.785
+    },
+    "host_ram_after_model_load": {
+      "total_gb": 15.746,
+      "available_gb": 0.474,
+      "used_gb": 15.272,
+      "process_rss_gb": 0.826
+    },
+    "host_ram_after_encoding": {
+      "total_gb": 15.746,
+      "available_gb": 0.258,
+      "used_gb": 15.488,
+      "process_rss_gb": 0.978
+    },
+    "host_ram_available_min_sampled_gb": 0.258,
+    "process_rss_peak_sampled_gb": 0.978
+  },
+  "timing": {
+    "model_load_sec": 1.344,
+    "encoding_sec": 0.517,
+    "total_run_sec": 1.902,
+    "avg_ms_per_book": 16.171
+  },
+  "smoke": {
+    "limit_requested": 32,
+    "batch_size": 8,
+    "encoded_books": 32,
+    "first_bx_book_ids": [
+      "99",
+      "134",
+      "284",
+      "298",
+      "299"
+    ],
+    "last_bx_book_ids": [
+      "803",
+      "805",
+      "806",
+      "808",
+      "820"
+    ],
+    "gpu_peak_allocated_gb": 0.126,
+    "host_ram_available_min_sampled_gb": 0.258,
+    "elapsed_sec": 0.517
+  }
+}

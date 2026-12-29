@@ -1,0 +1,111 @@
+{
+ "schema_version": "p4.manifest.v1",
+ "model_id": "rec.semantic_p2_top20",
+ "model_name": "P2 用户语义 Top-20（离线静态数据产品）",
+ "aliases": [
+  "rec.semantic_v1（任务书建议 ID，指向本条目 + semantic.encoder_minilm 依赖）"
+ ],
+ "algorithm": "SemanticProfileTop20",
+ "stage": "stage_semantic_p2",
+ "version": "v1.0.0-p2",
+ "artifact_type": "data_product",
+ "created_at": "2026-12-29T06:48:41.485929+00:00",
+ "training_data_version": {
+  "user_profiles_source": "训练正交互（>=8）中具语义向量图书等权平均 + L2 归一化",
+  "profile_audit": {
+   "path": "项目代码/model_datasets/stage_semantic/results/p2_profile_audit.json",
+   "sha256": "256908c59a3462a2a24fe1273efeb30674888d392546d2fa96991ca78c45f04a"
+  }
+ },
+ "feature_version": {
+  "name": "minilm_384_l2_user_mean",
+  "scaler": "none_needed"
+ },
+ "id_mapping_version": {
+  "user_semantic_mapping": {
+   "path": "项目代码/model_datasets/stage_semantic/mappings/user_semantic_mapping.csv",
+   "sha256": "068eabea89a28a62ebd2f6a80d500ac01ec1251f0fb51f047b3a8e945aefbb3a"
+  },
+  "book_embedding_mapping": {
+   "path": "项目代码/model_datasets/stage_semantic/mappings/book_embedding_mapping.csv",
+   "sha256": "fbd65eb427b30c439956195fe2ca917d253fae5d5883365045ab561ccb47ee3c"
+  }
+ },
+ "dependency_version": {
+  "generated_on": {
+   "python": "3.11.3",
+   "torch": "2.11.0+cu126",
+   "transformers": "5.8.0",
+   "numpy": "2.2.6",
+   "sentence-transformers": "未安装（直接使用 transformers BertModel）"
+  }
+ },
+ "device_requirement": "none_static_import",
+ "eval_protocol": "p3_e1a_e1b_e3_100cand_test_plus_p2_static",
+ "artifacts": [
+  {
+   "role": "top20_csv",
+   "path": "项目代码/model_datasets/stage_semantic/predictions/semantic_recommendations_top20.csv",
+   "size_bytes": 33973556,
+   "sha256": "fd023a5dfab1f4d6f5e6b9521573b32eed70d06eb4f703ce73904d12d25b01bc",
+   "exists": true
+  },
+  {
+   "role": "user_embeddings",
+   "path": "项目代码/model_datasets/stage_semantic/embeddings/user_semantic_embeddings.npy",
+   "size_bytes": 54230144,
+   "sha256": "48e9d3b74262fa1104397826c4952613fc19df11e2f9654eb13d0abfab0e0d2a",
+   "exists": true
+  },
+  {
+   "role": "p2_config",
+   "path": "项目代码/model_datasets/stage_semantic/configs/p2_config.json",
+   "size_bytes": 1313,
+   "sha256": "1ffc38a4f9693e36482f8a8bec5cf32795b63e59cc543fe51e471a72251062ee",
+   "exists": true
+  },
+  {
+   "role": "p2_stats",
+   "path": "项目代码/model_datasets/stage_semantic/results/p2_top20_stats.json",
+   "size_bytes": 3531,
+   "sha256": "38be337a33e045b8b9cdcc391b9828b8476452e7e096dd7be546b89b9fecbbe2",
+   "exists": true
+  },
+  {
+   "role": "p2_validation",
+   "path": "项目代码/model_datasets/stage_semantic/results/p2_validation_report.json",
+   "size_bytes": 10154,
+   "sha256": "1005065b04b7f8308490fc9025211bb54a1369828263c3cf8938b8b38cf51168",
+   "exists": true
+  },
+  {
+   "role": "p2_metadata",
+   "path": "项目代码/model_datasets/stage_semantic/results/p2_metadata.json",
+   "size_bytes": 18669,
+   "sha256": "5834b7fc389ee1de09ad23dd56d4ed35b5b86537d26bc8d11efa09d0e42d298b",
+   "exists": true
+  },
+  {
+   "role": "p2_manifest",
+   "path": "项目代码/model_datasets/stage_semantic/results/p2_manifest.json",
+   "size_bytes": 5854,
+   "sha256": "3eb189c58c283de48c72f7e636106787e925b0b8615282950bcee29aaa9b5433",
+   "exists": true
+  }
+ ],
+ "checkpoint_path": "项目代码/model_datasets/stage_semantic/predictions/semantic_recommendations_top20.csv",
+ "checkpoint_sha256": "fd023a5dfab1f4d6f5e6b9521573b32eed70d06eb4f703ce73904d12d25b01bc",
+ "artifact_status": "complete",
+ "status_at_registration": "registered",
+ "known_limitations": [
+  "离线静态结果（706,120 行 = 35,306 用户 × Top-20），非动态在线画像",
+  "仅覆盖 35,306 有画像用户；no_semantic_profile 11,714 / no_train_positive 21,140 走 Popularity 回退",
+  "仅覆盖 36,044 本有简介图书（全库 13.3005%）",
+  "依赖 semantic.encoder_minilm（仅登记，不用于在线编码）"
+ ],
+ "source_evidence": [
+  "P2 校验报告 62/62",
+  "P4-0 p4_model_registry_design.md §5",
+  "P4-1 StaticSemanticAdapter/DynamicSemanticAdapter 验证"
+ ]
+}

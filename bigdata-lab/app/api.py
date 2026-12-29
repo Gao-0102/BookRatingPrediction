@@ -14,8 +14,15 @@ import pymysql.cursors
 from fastapi import FastAPI, HTTPException, Query
 
 from .db import connect
+from .recommendations import router as recommendations_router
+from .events_api import router as events_router
 
 app = FastAPI(title="开放图书评分预测与个性化推荐系统 API", version="1.0.0")
+
+# P4-4：只读推荐查询（t_rec_batch/t_rec_item/t_rec_reason，已生成批次，不跑模型）
+app.include_router(recommendations_router)
+# P4-5：行为采集 / 兴趣状态 / 任务状态（动态推荐由独立 Worker 生成，API 不算模型）
+app.include_router(events_router)
 
 
 @contextmanager
@@ -220,15 +227,15 @@ def _popular_fallback(user_id: int | None, limit: int = 10):
     return items
 
 
+@app.get("/api/recommend/popular")
+def recommend_popular(limit: int = Query(10, le=50)):
+    return {"user_id": None, "items": _popular_fallback(None, limit)}
+
+
 @app.get("/api/recommend/{user_id}")
 def recommend(user_id: int, limit: int = Query(10, le=50)):
     items = _join_books(user_id, None, limit) or _popular_fallback(user_id, limit)
     return {"user_id": user_id, "items": items}
-
-
-@app.get("/api/recommend/popular")
-def recommend_popular(limit: int = Query(10, le=50)):
-    return {"user_id": None, "items": _popular_fallback(None, limit)}
 
 
 # ---------------------------------------------------------------- 预测排序（基线）

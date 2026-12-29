@@ -1,0 +1,14 @@
+{
+  "books_with_description": 2803,
+  "description_coverage_pct": 55.6,
+  "desc_fetch_ok": 2803,
+  "desc_fetch_no_description": 2237,
+  "desc_fetch_http_error": 0,
+  "desc_fetch_not_collected": 0,
+  "avg_desc_length": 643.7,
+  "desc_len_lt_30": 88,
+  "desc_len_lt_100": 292,
+  "duplicate_description_texts": 9,
+  "likely_non_english": 2,
+  "html_markdown_residue": 77
+}
