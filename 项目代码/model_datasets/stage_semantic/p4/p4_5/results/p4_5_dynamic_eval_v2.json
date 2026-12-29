@@ -1,0 +1,55 @@
+{
+ "schema_version": "p4_5.dynamic_eval.v2",
+ "generated_at": "2026-12-29T14:38:55.301806",
+ "model_id": "rec.semantic_dynamic",
+ "model_version": "v1.0.0-p4dynamic",
+ "protocol": {
+  "name": "holdout_positive_v2_leak_corrected_proxy",
+  "type": "代理留出协议（非真实时间预测）：无时间戳，ISBN 升序前 4 本仅为兴趣种子切分，不构成时间先后",
+  "eval_users": 300,
+  "user_selection": "sorted by user_id, evenly spaced (deterministic)",
+  "min_mapped_positives": 8,
+  "interest_subset": 4,
+  "interest_weight_rule": "rating>=8: +(r-5)/5 (same as events_api)",
+  "exclude_set": "interest subset only (offline proxy; online also excludes all rated books — no timestamps available)",
+  "ranking": "worker rank_candidates (cosine desc, bx_book_id asc on ties) + popular fill",
+  "baseline_leak_correction": "popularity counts exclude ALL eval users' train_positive rows (v1 included holdout targets -> inflated baseline); popular fill uses the corrected order on both sides",
+  "neg_lambda": 0.5,
+  "top_k": 20,
+  "note": "offline proxy protocol; not real future behavior"
+ },
+ "metric_definitions": {
+  "hit_rate_at_k": "share of users with >=1 hit in Top-K (macro mean of user-level 0/1)",
+  "precision_at_k": "macro mean of (hits in Top-K) / K; equals avg_hits_per_user / K",
+  "recall_at_k": "macro mean of (hits in Top-K) / |user holdout positives|",
+  "mrr_at_k": "macro mean of 1/rank of first hit (0 if no hit)",
+  "avg_hits_per_user": "macro mean of absolute hit count in Top-K"
+ },
+ "metrics": {
+  "dynamic_semantic": {
+   "hit_rate_at_k": 0.14666666666666667,
+   "precision_at_k": 0.010499999999999995,
+   "recall_at_k": 0.018966659512495647,
+   "mrr_at_k": 0.04246546937181612,
+   "avg_hits_per_user": 0.21
+  },
+  "popularity_baseline_leak_corrected": {
+   "hit_rate_at_k": 0.2966666666666667,
+   "precision_at_k": 0.021499999999999964,
+   "recall_at_k": 0.026301065162885422,
+   "mrr_at_k": 0.08700826093124857,
+   "avg_hits_per_user": 0.43
+  },
+  "avg_holdout_positives": 27.263333333333332
+ },
+ "mode_counts": {
+  "semantic_interest": 300,
+  "popular_fallback": 0
+ },
+ "verdict": {
+  "dynamic_ge_popularity_hit_rate": false,
+  "dynamic_ge_popularity_precision": false,
+  "dynamic_ge_popularity_recall": false,
+  "pass": false
+ }
+}

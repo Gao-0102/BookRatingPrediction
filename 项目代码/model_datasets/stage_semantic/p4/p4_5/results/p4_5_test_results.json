@@ -1,6 +1,6 @@
 {
  "schema_version": "p4_5.tests.v1",
- "generated_at": "2026-12-29T09:21:38.632339+00:00",
+ "generated_at": "2026-12-29T14:52:42.729757+00:00",
  "passed": 43,
  "failed": 0,
  "checks": [
@@ -122,7 +122,7 @@
   {
    "check": "C2.worker_claims_and_succeeds",
    "passed": true,
-   "detail": "statuses={'p45t_a1': 'success', 'p45t_a2': 'success', 'p45t_a3': 'success', 'p45t_a4': 'success', 'p45t_a5': 'success', 'p45t_a12': 'success', 'p45t_a9p': 'success', 'p45t_b1': 'success', 'p45t_b2': 'success'}"
+   "detail": "statuses={'p45t_a1': 'merged', 'p45t_a12': 'success', 'p45t_a2': 'merged', 'p45t_a3': 'merged', 'p45t_a4': 'success', 'p45t_a5': 'success', 'p45t_a9p': 'success', 'p45t_b1': 'merged', 'p45t_b2': 'success'}"
   },
   {
    "check": "C3a.two_pending",
@@ -177,7 +177,7 @@
   {
    "check": "D7.task_endpoint_and_api_query",
    "passed": true,
-   "detail": "task=success batch=31c0b900"
+   "detail": "task=success batch=75af3de1"
   },
   {
    "check": "D8.search_driven_semantic_recommendation",

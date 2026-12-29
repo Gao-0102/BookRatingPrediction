@@ -213,11 +213,21 @@ def main():
     # ================= C. 异步任务 =================
     cur.execute("SELECT COUNT(*) FROM t_event_outbox WHERE status='pending'")
     ok("C1.pending_tasks_created", cur.fetchone()[0] > 0)
+    # C2 合并（P4-5.1 起）：同用户较早任务状态应为 merged（含 merged_into），
+    # 最新任务 success；merged 是修复三的正确语义，不再伪装 success
     r = run_worker()
-    stats = dict((e, s) for e, s in _q(cur, "SELECT event_id, status FROM t_event_outbox "
-                                            "WHERE event_id LIKE 'p45t_%'"))
+    cur.execute("SELECT event_id, status, payload_json FROM t_event_outbox "
+                "WHERE event_id LIKE 'p45t_%'")
+    stats = {}
+    merged_ok = True
+    for e, s, pj in cur.fetchall():
+        stats[e] = s
+        if s == "merged" and not json.loads(pj or "{}").get("merged_into"):
+            merged_ok = False
     ok("C2.worker_claims_and_succeeds",
-       r.returncode == 0 and all(v == "success" for v in stats.values()),
+       r.returncode == 0 and stats
+       and all(v in ("success", "merged") for v in stats.values())
+       and merged_ok,
        f"statuses={stats}")
 
     # C3 合并：同用户短时间两个事件

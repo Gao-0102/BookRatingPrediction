@@ -1,33 +1,25 @@
 # -*- coding: utf-8 -*-
-"""P4-5 修复任务：rec.semantic_dynamic 离线评估（留出正反馈协议）。
+"""P4-5.1 修复五：rec.semantic_dynamic 离线评估 v2（泄漏修正 + 指标口径明确）。
 
-背景：P4-5 交付时 rec.semantic_dynamic 为 registered/未评估。本脚本按
-"留出正反馈"代理协议做一次正式离线评估，与全局热门基线对比：
-- 动态在 HitRate@20 与 Precision@20 均不低于热门基线 → 模型登记升级
-  validated（并写登记事件）；
-- 未达标 → 仅将 evaluation_status 升级为 evaluated（"已评估"），
-  model_status 保持 registered（"未通过验证，不声称优于基线"），
-  并写登记事件记录评估证据（P4-1 纪律：不虚报状态）。
---apply-status 控制是否写库；不带参数只评估输出结果。
-
-协议（如实记录，属离线代理，非真实未来行为）：
-1. 用户池：bx_ratings_clean 中显式评分 >=8（正向）且映射到语义目录
-   （book_embedding_mapping，36,044 本）的正反馈图书数 >=8 的用户；
-   确定性抽样：按 user_id 升序等距取 EVAL_USERS 个；
-2. 每用户：正向图书按 isbn 升序排序，前 4 本模拟"行为事件"
-   （权重与 API 口径一致：rating 8/9/10 -> +0.6/+0.8/+1.0），
-   其余作为留出正反馈 H（评估目标）；
-3. 排除集 = 仅兴趣子集 S（模拟"已看过"；线上还会排除全部已评分图书，
-   无时间戳无法区分"看过但未表达偏好"，如实记录为协议限制）；
-4. 推荐生成复用线上 Worker 的同一实现 rank_candidates（余弦 + 同分
-   bx_book_id 数值升序 + 热门补足），Top-K=20；
-5. 基线：全局热门（train_positive 统计，限定语义目录内、同样排除 S）；
-6. 指标：HitRate@20（有命中的用户占比）、Precision@20（命中数/20 均值）、
-   MRR@20、平均命中数；动态 vs 热门逐用户同协议对比。
+与 v1（results/p4_5_dynamic_eval.json，保留为历史记录）的差异：
+1. **热门基线泄漏修正**：v1 基线直接用 train_positive 全量计数，其中包含
+   300 个评估用户的留出正反馈目标（无时间戳的代理协议下目标混入训练统计），
+   系统性抬高基线。v2 从热门计数中**剔除全部评估用户的交互行**后重算；
+   语义回退补足（popular fill）同步使用修正后热门序，两侧口径一致。
+2. **指标口径明确化**（v1 数值代码正确，但 v1 报告把平均命中数写成 10 倍）：
+   - HitRate@20 = 至少命中 1 本的用户占比（用户级 0/1 均值）；
+   - Precision@20 = 每用户 (Top-20 命中数 / 20) 的宏平均 = 平均命中数 / 20；
+   - Recall@20 = 每用户 (命中数 / 该用户留出正反馈数) 的宏平均（v2 新增）；
+   - MRR@20 = 首个命中排名倒数的宏平均；
+   - 全部指标在保存前做一致性断言（P@20 == 平均命中/20，防分母错误复发）。
+3. **协议命名如实**：holdout_positive_v2_leak_corrected——**代理留出协议**
+   （ISBN 升序前 4 本仅为兴趣种子，不是真实时间顺序），不是真实时间预测。
+4. 登记纪律：本脚本不改 t_model_registry（评估证据独立落盘，是否调整状态
+   由人工验收决定）；`rec.semantic_dynamic` 保持 registered / online_usable=0。
+5. 输出独立版本文件 p4_5_dynamic_eval_v2.json（不覆盖 v1）。
 
 用法：
-  python evaluate_dynamic.py               # 只评估，输出结果
-  python evaluate_dynamic.py --apply-status  # 达标时升级模型登记状态
+  python evaluate_dynamic.py               # v2 评估，输出结果
 """
 import argparse
 import json
@@ -41,8 +33,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "p4_3"))
 
-from p4_3_common import connect, utcnow  # noqa: E402
-from recommendation_worker import Assets, rank_candidates  # noqa: E402
+from p4_3_common import connect, utcnow, atomic_json  # noqa: E402
+from recommendation_worker import (  # noqa: E402
+    Assets, rank_candidates, NEG_LAMBDA_DEFAULT, TRAIN_POS_PATH)
 
 MODEL_ID = "rec.semantic_dynamic"
 MODEL_VERSION = "v1.0.0-p4dynamic"
@@ -52,7 +45,10 @@ INTEREST_SUBSET = 4
 TOP_K = 20
 
 RESULTS_DIR = os.path.join(HERE, "results")
-REPORTS_DIR = os.path.join(HERE, "reports")
+USER_ID_MAP_PATH = os.path.abspath(os.path.join(
+    HERE, "..", "..", "..", "stage4_ncf", "mappings", "user_id_map.json"))
+BOOK_ID_MAP_PATH = os.path.abspath(os.path.join(
+    HERE, "..", "..", "..", "stage4_ncf", "mappings", "book_id_map.json"))
 
 
 def _rating_weight(r):
@@ -60,22 +56,62 @@ def _rating_weight(r):
     return (r - 5) / 5.0
 
 
-def _metrics_at_k(ranked_bids, hits_set, k):
+def metrics_at_k(ranked_bids, hits_set, k):
+    """单用户 Top-K 指标（定义唯一权威实现，供单元测试复用）。
+
+    - hit：Top-K 中命中 ≥1 本记 1；
+    - hits：Top-K 命中数（0..min(k, |hits_set|)）；
+    - precision = hits / k（分母恒为 K，与平均命中数恒差一个 K 倍）；
+    - recall = hits / |hits_set|（留出集非空时）；
+    - reciprocal_rank = 1/首个命中排名（无命中为 0）。
+    """
     top = ranked_bids[:k]
-    hits = [i for i, b in enumerate(top, 1) if b in hits_set]
-    n = len(hits)
+    hit_ranks = [i for i, b in enumerate(top, 1) if b in hits_set]
+    n = len(hit_ranks)
     return {
         "hit": 1 if n else 0,
         "hits": n,
         "precision": n / k,
-        "reciprocal_rank": 1.0 / hits[0] if hits else 0.0,
+        "recall": n / len(hits_set) if hits_set else 0.0,
+        "reciprocal_rank": 1.0 / hit_ranks[0] if hit_ranks else 0.0,
     }
+
+
+# 兼容旧名（内部/测试引用）
+_metrics_at_k = metrics_at_k
+
+
+def leak_corrected_popularity(exclude_user_indexes, log):
+    """泄漏修正的全局热门序：剔除评估用户交互行后重算（确定性排序）。
+
+    口径与 Worker 全局热门一致（train_positive 正向交互计数降序、
+    bx_book_id 数值升序），仅多一步"剔除评估用户"。
+    """
+    import json as _json
+    with open(BOOK_ID_MAP_PATH, encoding="utf-8") as f:
+        bmap = _json.load(f)
+    idx_to_bx = {v["model_book_index"]: bx for bx, v in bmap.items()}
+    from collections import Counter
+    cnt = Counter()
+    with open(TRAIN_POS_PATH, encoding="utf-8") as f:
+        header = f.readline()
+        cols = header.lstrip("﻿").strip().split(",")
+        ui = cols.index("user_index")
+        bi = cols.index("book_index")
+        for line in f:
+            parts = line.rstrip("\n").split(",")
+            if int(parts[ui]) in exclude_user_indexes:
+                continue
+            cnt[int(parts[bi])] += 1
+    ranked = sorted(((idx_to_bx[i], c) for i, c in cnt.items()
+                     if i in idx_to_bx), key=lambda x: (-x[1], int(x[0])))
+    log(f"leak-corrected popularity: {len(ranked)} books "
+        f"(excluded {len(exclude_user_indexes)} eval users' rows)")
+    return [b for b, _c in ranked]
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--apply-status", action="store_true",
-                    help="动态优于基线时，升级模型登记为 evaluated/validated")
     ap.add_argument("--eval-users", type=int, default=EVAL_USERS)
     args = ap.parse_args()
 
@@ -103,7 +139,7 @@ def main():
         f"(>= {MIN_POSITIVES} mapped positives)")
     if not pool:
         sys.exit("no eligible users")
-    # 确定性等距抽样
+    # 确定性等距抽样（与 v1 同规则，可复现）
     if len(pool) > args.eval_users:
         step = len(pool) / args.eval_users
         users = [pool[int(i * step)] for i in range(args.eval_users)]
@@ -111,31 +147,41 @@ def main():
         users = pool
     log(f"eval users: {len(users)}")
 
-    # 语义目录内热门序（与热门基线同候选空间）
-    popular_sem = [b for b in assets.popular_bids if b in assets.bid_to_idx]
+    # 泄漏修正：把评估用户映射为 stage4 模型索引，从热门统计中剔除
+    # （bx_ratings_clean.user_id 为整型列，user_id_map.json 的 key 为字符串）
+    with open(USER_ID_MAP_PATH, encoding="utf-8") as f:
+        user_map = json.load(f)
+    exclude_idx = {user_map[str(u)] for u in users if str(u) in user_map}
+    missing = [u for u in users if str(u) not in user_map]
+    if missing:
+        log(f"WARNING: {len(missing)} eval users missing in user_id_map, "
+            "they are not excluded from popularity counts")
+    popular_corrected = [b for b in leak_corrected_popularity(
+        exclude_idx, log) if b in assets.bid_to_idx]
 
-    dyn_m = {"hit": 0, "hits": 0.0, "precision": 0.0, "rr": 0.0}
-    pop_m = {"hit": 0, "hits": 0.0, "precision": 0.0, "rr": 0.0}
+    dyn_m = {"hit": 0, "hits": 0.0, "precision": 0.0, "recall": 0.0, "rr": 0.0}
+    pop_m = {"hit": 0, "hits": 0.0, "precision": 0.0, "recall": 0.0, "rr": 0.0}
     n_h = []
     per_user = []
     t0 = time.perf_counter()
     for i, uid in enumerate(users, 1):
-        pos = by_user[uid]  # 已按 isbn 排序（SQL ORDER BY）
+        pos = by_user[uid]  # 已按 isbn 排序（SQL ORDER BY；仅作代理切分）
         s = pos[:INTEREST_SUBSET]
         h = pos[INTEREST_SUBSET:]
         h_bids = {bid for _isbn, bid, _r in h}
         n_h.append(len(h_bids))
         contrib = {bid: _rating_weight(r) for _isbn, bid, r in s}
         exclude = {bid for _isbn, bid, _r in s}
-        items, mode = rank_candidates(contrib, exclude, assets, TOP_K)
+        items, mode = rank_candidates(contrib, exclude, assets, TOP_K,
+                                      popular_bids=popular_corrected)
         dyn_bids = [it["book_id"] for it in items]
-        pop_bids = [b for b in popular_sem if b not in exclude][:TOP_K]
-        dm = _metrics_at_k(dyn_bids, h_bids, TOP_K)
-        pm = _metrics_at_k(pop_bids, h_bids, TOP_K)
-        dyn_m["hit"] += dm["hit"]; dyn_m["hits"] += dm["hits"]
-        dyn_m["precision"] += dm["precision"]; dyn_m["rr"] += dm["reciprocal_rank"]
-        pop_m["hit"] += pm["hit"]; pop_m["hits"] += pm["hits"]
-        pop_m["precision"] += pm["precision"]; pop_m["rr"] += pm["reciprocal_rank"]
+        pop_bids = [b for b in popular_corrected if b not in exclude][:TOP_K]
+        dm = metrics_at_k(dyn_bids, h_bids, TOP_K)
+        pm = metrics_at_k(pop_bids, h_bids, TOP_K)
+        for m, x in ((dyn_m, dm), (pop_m, pm)):
+            m["hit"] += x["hit"]; m["hits"] += x["hits"]
+            m["precision"] += x["precision"]; m["recall"] += x["recall"]
+            m["rr"] += x["reciprocal_rank"]
         per_user.append({"user_id": uid, "n_holdout": len(h_bids),
                          "mode": mode, "dyn_hits": dm["hits"],
                          "pop_hits": pm["hits"]})
@@ -143,13 +189,20 @@ def main():
             log(f"  {i}/{len(users)} users done ({time.perf_counter()-t0:.0f}s)")
 
     n = len(users)
+
+    def _avg(m, key):
+        return m[key] / n
+
     result = {
-        "schema_version": "p4_5.dynamic_eval.v1",
+        "schema_version": "p4_5.dynamic_eval.v2",
         "generated_at": utcnow().isoformat(),
         "model_id": MODEL_ID, "model_version": MODEL_VERSION,
         "protocol": {
-            "name": "holdout_positive_v1",
-            "eval_users": n, "user_selection": "sorted by user_id, evenly spaced",
+            "name": "holdout_positive_v2_leak_corrected_proxy",
+            "type": "代理留出协议（非真实时间预测）：无时间戳，ISBN 升序前 4 本"
+                    "仅为兴趣种子切分，不构成时间先后",
+            "eval_users": n,
+            "user_selection": "sorted by user_id, evenly spaced (deterministic)",
             "min_mapped_positives": MIN_POSITIVES,
             "interest_subset": INTEREST_SUBSET,
             "interest_weight_rule": "rating>=8: +(r-5)/5 (same as events_api)",
@@ -157,21 +210,35 @@ def main():
                            "excludes all rated books — no timestamps available)",
             "ranking": "worker rank_candidates (cosine desc, bx_book_id asc "
                        "on ties) + popular fill",
+            "baseline_leak_correction":
+                "popularity counts exclude ALL eval users' train_positive rows "
+                "(v1 included holdout targets -> inflated baseline); "
+                "popular fill uses the corrected order on both sides",
+            "neg_lambda": NEG_LAMBDA_DEFAULT,
             "top_k": TOP_K,
             "note": "offline proxy protocol; not real future behavior",
         },
+        "metric_definitions": {
+            "hit_rate_at_k": "share of users with >=1 hit in Top-K (macro mean of user-level 0/1)",
+            "precision_at_k": "macro mean of (hits in Top-K) / K; equals avg_hits_per_user / K",
+            "recall_at_k": "macro mean of (hits in Top-K) / |user holdout positives|",
+            "mrr_at_k": "macro mean of 1/rank of first hit (0 if no hit)",
+            "avg_hits_per_user": "macro mean of absolute hit count in Top-K",
+        },
         "metrics": {
             "dynamic_semantic": {
-                "hit_rate_at_k": dyn_m["hit"] / n,
-                "precision_at_k": dyn_m["precision"] / n,
-                "mrr_at_k": dyn_m["rr"] / n,
-                "avg_hits_per_user": dyn_m["hits"] / n,
+                "hit_rate_at_k": _avg(dyn_m, "hit"),
+                "precision_at_k": _avg(dyn_m, "precision"),
+                "recall_at_k": _avg(dyn_m, "recall"),
+                "mrr_at_k": _avg(dyn_m, "rr"),
+                "avg_hits_per_user": _avg(dyn_m, "hits"),
             },
-            "popularity_baseline": {
-                "hit_rate_at_k": pop_m["hit"] / n,
-                "precision_at_k": pop_m["precision"] / n,
-                "mrr_at_k": pop_m["rr"] / n,
-                "avg_hits_per_user": pop_m["hits"] / n,
+            "popularity_baseline_leak_corrected": {
+                "hit_rate_at_k": _avg(pop_m, "hit"),
+                "precision_at_k": _avg(pop_m, "precision"),
+                "recall_at_k": _avg(pop_m, "recall"),
+                "mrr_at_k": _avg(pop_m, "rr"),
+                "avg_hits_per_user": _avg(pop_m, "hits"),
             },
             "avg_holdout_positives": sum(n_h) / n,
         },
@@ -180,94 +247,38 @@ def main():
             "popular_fallback": sum(1 for p in per_user if p["mode"] == "popular_fallback"),
         },
     }
+
+    # ---- 指标一致性断言（防分母错误复发）----
+    for side in ("dynamic_semantic", "popularity_baseline_leak_corrected"):
+        m = result["metrics"][side]
+        assert abs(m["precision_at_k"] * TOP_K - m["avg_hits_per_user"]) < 1e-9, \
+            f"{side}: Precision@20 与平均命中数/20 不一致"
+        assert 0 <= m["hit_rate_at_k"] <= 1 and 0 <= m["precision_at_k"] <= 1
+
+    dm = result["metrics"]["dynamic_semantic"]
+    pm = result["metrics"]["popularity_baseline_leak_corrected"]
     result["verdict"] = {
-        "dynamic_ge_popularity_hit_rate":
-            result["metrics"]["dynamic_semantic"]["hit_rate_at_k"]
-            >= result["metrics"]["popularity_baseline"]["hit_rate_at_k"],
-        "dynamic_ge_popularity_precision":
-            result["metrics"]["dynamic_semantic"]["precision_at_k"]
-            >= result["metrics"]["popularity_baseline"]["precision_at_k"],
+        "dynamic_ge_popularity_hit_rate": dm["hit_rate_at_k"] >= pm["hit_rate_at_k"],
+        "dynamic_ge_popularity_precision": dm["precision_at_k"] >= pm["precision_at_k"],
+        "dynamic_ge_popularity_recall": dm["recall_at_k"] >= pm["recall_at_k"],
     }
     result["verdict"]["pass"] = all(result["verdict"].values())
 
     os.makedirs(RESULTS_DIR, exist_ok=True)
-    out_json = os.path.join(RESULTS_DIR, "p4_5_dynamic_eval.json")
-    with open(out_json, "w", encoding="utf-8") as f:
-        json.dump(result, f, ensure_ascii=False, indent=1)
-    with open(os.path.join(RESULTS_DIR, "p4_5_dynamic_eval_per_user.json"), "w",
-              encoding="utf-8") as f:
-        json.dump(per_user, f, ensure_ascii=False)
+    out_json = os.path.join(RESULTS_DIR, "p4_5_dynamic_eval_v2.json")
+    atomic_json(out_json, result)
+    atomic_json(os.path.join(RESULTS_DIR, "p4_5_dynamic_eval_v2_per_user.json"),
+                per_user)
 
-    m = result["metrics"]
-    log(f"dynamic : Hit@20={m['dynamic_semantic']['hit_rate_at_k']:.4f} "
-        f"P@20={m['dynamic_semantic']['precision_at_k']:.4f} "
-        f"MRR@20={m['dynamic_semantic']['mrr_at_k']:.4f}")
-    log(f"popular : Hit@20={m['popularity_baseline']['hit_rate_at_k']:.4f} "
-        f"P@20={m['popularity_baseline']['precision_at_k']:.4f} "
-        f"MRR@20={m['popularity_baseline']['mrr_at_k']:.4f}")
+    log(f"dynamic : Hit@20={dm['hit_rate_at_k']:.4f} P@20={dm['precision_at_k']:.4f} "
+        f"R@20={dm['recall_at_k']:.4f} MRR@20={dm['mrr_at_k']:.4f} "
+        f"avgHits={dm['avg_hits_per_user']:.4f}")
+    log(f"popular*: Hit@20={pm['hit_rate_at_k']:.4f} P@20={pm['precision_at_k']:.4f} "
+        f"R@20={pm['recall_at_k']:.4f} MRR@20={pm['mrr_at_k']:.4f} "
+        f"avgHits={pm['avg_hits_per_user']:.4f}  (leak-corrected)")
     log(f"modes: {result['mode_counts']}  verdict pass={result['verdict']['pass']}")
     log(f"saved: {out_json}")
-
-    if args.apply_status:
-        _apply_status(result, log)
-
-
-def _apply_status(result, log):
-    """记录评估结论（幂等：evaluation_status 已是 evaluated 则跳过）。
-
-    达标（动态 >= 热门基线 on Hit@20 & P@20）→ model_status='validated'；
-    未达标 → model_status 保持 'registered'，仅 evaluation_status='evaluated'。
-    """
-    conn = connect()
-    cur = conn.cursor()
-    cur.execute("SELECT model_status, evaluation_status FROM t_model_registry "
-                "WHERE model_id=%s AND version=%s", (MODEL_ID, MODEL_VERSION))
-    row = cur.fetchone()
-    if not row:
-        sys.exit("model not registered")
-    if row[1] == "evaluated":
-        log("registry already evaluated, skip")
-        conn.close()
-        return
-    passed = result["verdict"]["pass"]
-    metrics_rel = "model_datasets/stage_semantic/p4/p4_5/results/p4_5_dynamic_eval.json"
-    new_model_status = "validated" if passed else row[0]  # 未达标保持原状
-    cur.execute(
-        "UPDATE t_model_registry SET evaluation_status='evaluated', "
-        "model_status=%s, eval_protocol=%s, metrics_path_json=%s, "
-        "notes=%s, updated_at=%s WHERE model_id=%s AND version=%s",
-        (new_model_status,
-         "p4_5_dynamic_holdout_positive_v1",
-         json.dumps([metrics_rel]),
-         "P4-5 修复任务：留出正反馈离线评估（300 用户，Top-K=20，协议与基线见"
-         " results/p4_5_dynamic_eval.json）。结论：" +
-         ("不低于全局热门基线，升级 validated" if passed else
-          "低于全局热门基线（BX 热门效应强），保持 registered，"
-          "不声称优于既有模型；评估证据如实记录"),
-         utcnow(), MODEL_ID, MODEL_VERSION))
-    cur.execute(
-        "INSERT INTO t_model_registry_event "
-        "(model_id, version, event_type, from_status, to_status, evidence, "
-        " event_detail_json, created_by, created_at) "
-        "VALUES (%s,%s,'status_change','not_evaluated','evaluated',%s,%s,%s,%s)",
-        (MODEL_ID, MODEL_VERSION,
-         ("holdout_positive eval PASS: dynamic >= popularity on Hit@20 & P@20"
-          if passed else
-          "holdout_positive eval NOT PASS: dynamic < popularity on Hit@20; "
-          "model_status kept registered"),
-         json.dumps({"by": "p4_5_evaluate_dynamic",
-                     "verdict_pass": passed,
-                     "metrics": result["metrics"],
-                     "protocol": result["protocol"]["name"],
-                     "eval_users": result["protocol"]["eval_users"],
-                     "model_status_after": new_model_status},
-                    ensure_ascii=False),
-         "p4_5_evaluate_dynamic", utcnow()))
-    conn.commit()
-    cur.execute("SELECT model_status, evaluation_status FROM t_model_registry "
-                "WHERE model_id=%s", (MODEL_ID,))
-    log(f"registry updated: {cur.fetchone()}")
-    conn.close()
+    log("registry untouched (P4-5.1 discipline: status change needs manual acceptance)")
 
 
 if __name__ == "__main__":

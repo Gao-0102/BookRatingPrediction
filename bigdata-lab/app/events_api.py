@@ -12,17 +12,26 @@
   内部接口：bx_user_id 仅接受数字串（BX User-ID 为数字），platform_user_id 必须
   已在 t_platform_user 注册。禁止凭用户名/邮箱猜测 BX 映射。
 
-兴趣状态模型（t_user_interest，每用户一行聚合）：
-- interest_source='behavior_events'（与 P2 静态画像空间区分）；
-- top_interest_json = {"book_weights": {bx_book_id: 权重}, "counters": {...}}；
-- 权重语义：favorite +1.5（unfavorite 等量撤销）、rating 8–10 正向
-  +(rating-5)/5、rating ≤4 负向 -(5-rating)/5、view +0.3、
-  click_recommendation +0.2、search 按文本匹配图书（P4-5 修复项）：
-  在 bx_books_clean 书名/作者上做确定性 LOCATE 匹配，isbn 经
-  book_id_isbn_map.csv 反查 bx_book_id；全题名相等 0.6 > 题名包含 0.5
-  > 题名词元包含 0.3 > 作者包含 0.2，每书取最高权重，最多 5 本；
-  匹配不到图书的搜索仅计数（语义向量由 Worker 侧对有向量的书生效）；
-- state_version 每次应用事件后 +1，用于任务幂等与旧任务失效判断。
+兴趣状态模型（P4-5.1 起）：
+- t_user_interest（每用户一行聚合，interest_source='behavior_events'，
+  与 P2 静态画像空间区分）：
+  top_interest_json = {"book_weights": {bx_book_id: 权重}, "counters": {...}}；
+- t_user_book_state（P4-5.1 新增状态表，每用户每书一行）：收藏/评分是
+  "状态"而非"增量"——同一本书只按当前有效状态贡献一次权重：
+  favorite_active=1 贡献 +1.5（重复 favorite 不重复累计；unfavorite 撤销；
+  无有效收藏时重复 unfavorite 不产生负累计）；rating 按当前有效评分贡献
+  （8–10 正向 +(r-5)/5、≤4 负向 -(5-r)/5、5–7 中性 0），改评分先撤销旧
+  贡献再应用新贡献，同分重复提交不重复累计；
+  状态变更与 t_user_interest 聚合更新在同一事务内完成；
+- 乱序防护：状态事件以服务端接收顺序为权威顺序；event_time 仅用于
+  迟到旧事件的 staleness 判断（早于该书当前生效事件时间的旧状态事件
+  忽略不生效，不盲目相信客户端时间戳）；
+- view +0.3、click_recommendation +0.2 保持增量；search 按文本匹配图书
+  （P4-5 修复项）：在 bx_books_clean 书名/作者上做确定性 LOCATE 匹配，
+  isbn 经 book_id_isbn_map.csv 反查 bx_book_id；全题名相等 0.6 > 题名包含
+  0.5 > 题名词元包含 0.3 > 作者包含 0.2，每书取最高权重，最多 5 本；
+- state_version 每次应用事件后 +1（FOR UPDATE 行锁串行化，不回退不漏增），
+  用于任务幂等与旧任务失效判断。
 """
 import json
 import re
@@ -148,9 +157,9 @@ def post_event(event: dict):
 
         # ---- 兴趣状态更新 + Outbox 任务（同一事务，行为与任务不脱节）----
         query = payload.get("query") if isinstance(payload.get("query"), str) else None
-        new_version = _apply_interest(cur, user_id, user_id_type,
-                                      event_type, book_id, rating,
-                                      event_id, event_time, query=query)
+        new_version, interest_note = _apply_interest(
+            cur, user_id, user_id_type, event_type, book_id, rating,
+            event_id, event_time, query=query)
         cur.execute(
             "INSERT INTO t_event_outbox "
             "(event_id, topic, payload_json, status, retry_count, created_at) "
@@ -165,8 +174,9 @@ def post_event(event: dict):
                         ensure_ascii=False), _now()))
         cur.execute(
             "UPDATE t_behavior_event SET processed_status='processed', "
-            "processing_note='interest updated + outbox task created' "
-            "WHERE event_id=%s", (event_id,))
+            "processing_note=%s WHERE event_id=%s",
+            (interest_note or "interest updated + outbox task created",
+             event_id))
         conn.commit()
     except HTTPException:
         conn.rollback()
@@ -212,7 +222,12 @@ def user_interest(user_id: str, user_id_type: str = "bx_user_id"):
 
 @router.get("/recommendation-tasks/{request_id}")
 def recommendation_task(request_id: str):
-    """推荐更新任务状态：优先按批次 request_id，其次按触发事件 id 查询。"""
+    """推荐更新任务状态：优先按批次 request_id，其次按触发事件 id 查询。
+
+    P4-5.1 merged 语义：被合并任务状态为 'merged'（不再伪装 success），
+    响应含 merged_into、最终执行任务 request_id 及其 batch_id（未完成时为
+    null）；多层合并沿链追溯至最终执行任务（链深保护防环）。
+    """
     conn = connect()
     try:
         cur = conn.cursor(pymysql.cursors.DictCursor)
@@ -243,12 +258,11 @@ def recommendation_task(request_id: str):
                          + (batch["error_message"] or "") if batch["error_code"] else None,
             })
         else:
+            eid = request_id[4:] if request_id.startswith("rec_") else request_id
             cur.execute(
                 "SELECT event_id, status, payload_json, retry_count, "
                 "       created_at, sent_at FROM t_event_outbox "
-                "WHERE event_id=%s OR event_id=%s",
-                (request_id, request_id[4:] if request_id.startswith("rec_")
-                 else request_id))
+                "WHERE event_id=%s OR event_id=%s", (request_id, eid))
             t = cur.fetchone()
             if not t:
                 raise HTTPException(404, "任务不存在")
@@ -258,10 +272,42 @@ def recommendation_task(request_id: str):
             out["created_at"] = t["created_at"]
             out["user_id"] = payload.get("user_id")
             out["user_id_type"] = payload.get("user_id_type")
-            if payload.get("merged_into"):
-                out["merged_into"] = payload["merged_into"]
             if payload.get("error"):
                 out["error"] = payload["error"]
+
+            # ---- merged 链追溯（P4-5.1）----
+            merged_into = payload.get("merged_into")
+            if merged_into:
+                out["merged_into"] = merged_into
+                out["task_status"] = t["status"]  # 'merged'（历史 success 行如实返回）
+                final_req = merged_into
+                final_eid = final_req[4:] if final_req.startswith("rec_") else final_req
+                for _depth in range(16):  # 链深保护（多层合并/防环）
+                    cur.execute(
+                        "SELECT event_id, status, payload_json FROM t_event_outbox "
+                        "WHERE event_id=%s OR event_id=%s", (final_req, final_eid))
+                    ft = cur.fetchone()
+                    if not ft:
+                        break
+                    fpayload = json.loads(ft["payload_json"] or "{}")
+                    nxt = fpayload.get("merged_into")
+                    if nxt:
+                        final_req = nxt
+                        final_eid = final_req[4:] if final_req.startswith("rec_") else final_req
+                        continue
+                    out["final_request_id"] = "rec_" + ft["event_id"] \
+                        if not ft["event_id"].startswith("rec_") else ft["event_id"]
+                    out["final_task_status"] = ft["status"]
+                    fbatch = fpayload.get("batch_id")
+                    if not fbatch:
+                        cur.execute(
+                            "SELECT batch_id, recommendation_status FROM t_rec_batch "
+                            "WHERE request_id=%s", (out["final_request_id"],))
+                        fr = cur.fetchone()
+                        if fr and fr["recommendation_status"] == "ready":
+                            fbatch = fr["batch_id"]
+                    out["final_batch_id"] = fbatch
+                    break
     except HTTPException:
         raise
     except pymysql.err.MySQLError as e:
@@ -362,39 +408,115 @@ def _apply_interest(cur, user_id, user_id_type, event_type, book_id,
                     rating, event_id, event_time, query=None) -> int:
     """同事务内更新用户兴趣聚合状态；返回新 state_version。
 
-    book_weights 聚合权重（可由行为事件表重建）：
-    favorite/unfavorite 成对撤销；rating 8–10 正向、≤4 负向；view/click 轻量。
+    P4-5.1 状态型更新：
+    - favorite/unfavorite/rating 为状态型，经 t_user_book_state 维护
+      "当前有效状态"，重复/无状态变化的提交不重复累计贡献；
+    - 并发安全：先 INSERT IGNORE 种子行，再 SELECT ... FOR UPDATE 行锁
+      （t_user_interest 用户行 + t_user_book_state 书行），同用户事件串行；
+    - 乱序防护：状态事件 event_time 早于该书最近生效状态事件时间 → 视为
+      迟到旧事件，忽略（不覆盖新状态），仅记录 processing_note；
+    - view/click/search 为增量型，保持原语义。
     """
+    now = _now()
+    # 1) 种子行（并发首事件安全）+ 用户级行锁（同用户事件串行化）。
+    #    注意：种子必须用 ON DUPLICATE KEY UPDATE（无操作更新，直接取 X 锁），
+    #    不能用 INSERT IGNORE——后者命中已存在行时持 S 锁，与随后的
+    #    FOR UPDATE（X 锁）形成"持 S 等 X"升级死锁（P4-5.1 并发测试发现）。
+    cur.execute(
+        "INSERT INTO t_user_interest "
+        "(user_id, user_id_type, interest_source, state_version, is_dirty, "
+        " top_interest_json, updated_at, created_at) "
+        "VALUES (%s,%s,'behavior_events',0,1,'{}',%s,%s) "
+        "ON DUPLICATE KEY UPDATE user_id=user_id",
+        (user_id, user_id_type, now, now))
     cur.execute(
         "SELECT state_version, top_interest_json FROM t_user_interest "
         "WHERE user_id=%s AND user_id_type=%s FOR UPDATE",
         (user_id, user_id_type))
     row = cur.fetchone()
-    if row:
-        state = json.loads(row["top_interest_json"] or "{}")
-        version = row["state_version"]
-    else:
-        state, version = {}, 0
+    state = json.loads(row["top_interest_json"] or "{}") if row else {}
+    version = int(row["state_version"]) if row else 0
     weights = state.setdefault("book_weights", {})
     counters = state.setdefault("counters", {})
     counters[event_type] = counters.get(event_type, 0) + 1
+    note = None
 
-    if event_type == "favorite":
-        weights[book_id] = round(weights.get(book_id, 0.0) + WEIGHT_FAVORITE, 4)
-    elif event_type == "unfavorite":
-        weights[book_id] = round(weights.get(book_id, 0.0) - WEIGHT_FAVORITE, 4)
+    # 评分权重函数（与 Worker/评估口径一致）
+    def _rating_delta(r):
+        if r >= 8:
+            return (r - 5) / 5.0          # +0.6 ~ +1.0
+        if r <= 4:
+            return -(5 - r) / 5.0         # -0.2 ~ -0.8
+        return 0.0                         # 5–7 中性，仅占状态
+
+    if event_type in ("favorite", "unfavorite", "rating"):
+        # 2) 书级状态行（种子 + 行锁）——状态型事件据此判重、撤销、防乱序
+        #    （同样使用 ODKU 无操作更新，避免 INSERT IGNORE 的 S 锁升级死锁）
+        cur.execute(
+            "INSERT INTO t_user_book_state "
+            "(user_id, user_id_type, book_id, updated_at, created_at) "
+            "VALUES (%s,%s,%s,%s,%s) "
+            "ON DUPLICATE KEY UPDATE book_id=book_id",
+            (user_id, user_id_type, book_id, now, now))
+        cur.execute(
+            "SELECT favorite_active, current_rating, last_state_event_time "
+            "FROM t_user_book_state "
+            "WHERE user_id_type=%s AND user_id=%s AND book_id=%s FOR UPDATE",
+            (user_id_type, user_id, book_id))
+        st = cur.fetchone()
+        fav_active = bool(st["favorite_active"])
+        cur_rating = st["current_rating"]
+        last_state_time = st["last_state_event_time"]
+
+        # 乱序防护：服务端接收顺序为权威；早于最近生效状态事件时间的旧事件忽略
+        if last_state_time is not None and event_time is not None \
+                and event_time < last_state_time:
+            note = "stale_state_ignored"
+        elif event_type == "favorite":
+            if fav_active:
+                note = "favorite_noop_already_active"   # 重复收藏不重复累计
+            else:
+                weights[book_id] = round(
+                    weights.get(book_id, 0.0) + WEIGHT_FAVORITE, 4)
+                fav_active = True
+        elif event_type == "unfavorite":
+            if not fav_active:
+                note = "unfavorite_noop_not_active"     # 无有效收藏不产生负累计
+            else:
+                weights[book_id] = round(
+                    weights.get(book_id, 0.0) - WEIGHT_FAVORITE, 4)
+                fav_active = False
+        else:  # rating：先撤销旧贡献，再应用新贡献
+            if cur_rating is not None and int(cur_rating) == int(rating):
+                note = "rating_noop_same_value"         # 同分重复提交不重复累计
+            else:
+                if cur_rating is not None:
+                    weights[book_id] = round(
+                        weights.get(book_id, 0.0)
+                        - _rating_delta(int(cur_rating)), 4)
+                weights[book_id] = round(
+                    weights.get(book_id, 0.0) + _rating_delta(int(rating)), 4)
+                cur_rating = int(rating)
+
+        if note is None:
+            # 状态实际变更（含首次生效），更新状态行（服务端接收顺序）
+            cur.execute(
+                "UPDATE t_user_book_state SET favorite_active=%s, "
+                "current_rating=%s, last_state_event_id=%s, "
+                "last_state_event_time=%s, state_seq=state_seq+1, "
+                "updated_at=%s WHERE user_id_type=%s AND user_id=%s "
+                "AND book_id=%s",
+                (1 if fav_active else 0, cur_rating, event_id, event_time,
+                 now, user_id_type, user_id, book_id))
+        else:
+            cur.execute(
+                "UPDATE t_user_book_state SET updated_at=%s "
+                "WHERE user_id_type=%s AND user_id=%s AND book_id=%s",
+                (now, user_id_type, user_id, book_id))
     elif event_type == "view":
         weights[book_id] = round(weights.get(book_id, 0.0) + WEIGHT_VIEW, 4)
     elif event_type == "click_recommendation":
         weights[book_id] = round(weights.get(book_id, 0.0) + WEIGHT_CLICK, 4)
-    elif event_type == "rating":
-        if rating >= 8:
-            delta = (rating - 5) / 5.0          # +0.6 ~ +1.0
-        elif rating <= 4:
-            delta = -(5 - rating) / 5.0         # -0.2 ~ -0.8
-        else:
-            delta = 0.0                          # 5–7 中性，仅计数
-        weights[book_id] = round(weights.get(book_id, 0.0) + delta, 4)
     elif event_type == "search":
         # P4-5 修复项：search 文本映射为图书兴趣（无匹配仅计数）
         matches = _match_books_for_search(cur, query) if query else []
@@ -412,20 +534,12 @@ def _apply_interest(cur, user_id, user_id_type, event_type, book_id,
     state["counters"] = counters
     new_version = version + 1
     cur.execute(
-        """
-        INSERT INTO t_user_interest
-        (user_id, user_id_type, interest_source, state_version,
-         last_event_id, last_event_time, is_dirty, top_interest_json,
-         updated_at, created_at)
-        VALUES (%s,%s,'behavior_events',%s,%s,%s,1,%s,%s,%s)
-        ON DUPLICATE KEY UPDATE
-          state_version=VALUES(state_version), last_event_id=VALUES(last_event_id),
-          last_event_time=VALUES(last_event_time), is_dirty=1,
-          top_interest_json=VALUES(top_interest_json), updated_at=VALUES(updated_at)
-        """,
-        (user_id, user_id_type, new_version, event_id, event_time,
-         json.dumps(state, ensure_ascii=False), _now(), _now()))
-    return new_version
+        "UPDATE t_user_interest SET state_version=%s, last_event_id=%s, "
+        "last_event_time=%s, is_dirty=1, top_interest_json=%s, updated_at=%s "
+        "WHERE user_id=%s AND user_id_type=%s",
+        (new_version, event_id, event_time,
+         json.dumps(state, ensure_ascii=False), now, user_id, user_id_type))
+    return new_version, note
 
 
 def _parse_event_time(raw) -> datetime:

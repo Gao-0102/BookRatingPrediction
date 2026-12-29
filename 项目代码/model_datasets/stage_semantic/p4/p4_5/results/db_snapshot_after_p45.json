@@ -1,8 +1,8 @@
 {
  "schema_version": "p4_2.db_snapshot.v1",
- "generated_at_utc": "2026-12-29T09:21:35.979987+00:00",
+ "generated_at_utc": "2026-12-29T14:52:40.068390+00:00",
  "database": "practicum",
- "table_count": 22,
+ "table_count": 23,
  "tables": {
   "batch_stats": {
    "row_count": 3,
@@ -201,7 +201,7 @@
    ]
   },
   "t_behavior_event": {
-   "row_count": 13,
+   "row_count": 87,
    "create_sql_sha256": "c11ef8991a9d17d3209e6ca51e7848e2a611760bc860e5cd36c0bc48f2052826",
    "create_sql": "CREATE TABLE `t_behavior_event` (\n  `event_id` varchar(64) NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `user_id_type` varchar(32) NOT NULL,\n  `session_id` varchar(64) DEFAULT NULL,\n  `event_type` varchar(32) NOT NULL,\n  `book_id` varchar(64) DEFAULT NULL,\n  `book_id_type` varchar(16) DEFAULT NULL,\n  `event_time` datetime(6) NOT NULL COMMENT '业务发生时间',\n  `received_at` datetime(6) NOT NULL COMMENT '系统接收时间',\n  `source` varchar(32) NOT NULL COMMENT 'web/api/historical_replay/import',\n  `payload_json` json DEFAULT NULL COMMENT '≤4KB，敏感字段过滤',\n  `processed_status` varchar(16) NOT NULL DEFAULT 'received',\n  `processing_note` varchar(256) DEFAULT NULL,\n  `created_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`event_id`),\n  KEY `idx_event_user_time` (`user_id_type`,`user_id`,`event_time`),\n  KEY `idx_event_processing` (`processed_status`,`received_at`),\n  KEY `idx_event_source_type` (`source`,`event_type`,`received_at`),\n  CONSTRAINT `chk_event_source` CHECK ((`source` in (_utf8mb4'web',_utf8mb4'api',_utf8mb4'historical_replay',_utf8mb4'import'))),\n  CONSTRAINT `chk_event_status` CHECK ((`processed_status` in (_utf8mb4'received',_utf8mb4'processing',_utf8mb4'processed',_utf8mb4'failed',_utf8mb4'skipped')))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='P4 行为事件表（P4-5 启用，P4-2 仅建空表）'",
    "indexes": [
@@ -262,9 +262,9 @@
    ]
   },
   "t_event_outbox": {
-   "row_count": 13,
-   "create_sql_sha256": "6350eee85a111fd84487d002da52ab79068a638259452a65ee5e6b8f58510b62",
-   "create_sql": "CREATE TABLE `t_event_outbox` (\n  `outbox_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `event_id` varchar(64) NOT NULL,\n  `topic` varchar(128) NOT NULL,\n  `payload_json` json NOT NULL,\n  `status` varchar(16) NOT NULL DEFAULT 'pending',\n  `retry_count` int NOT NULL DEFAULT '0',\n  `next_retry_at` datetime(6) DEFAULT NULL,\n  `created_at` datetime(6) NOT NULL,\n  `sent_at` datetime(6) DEFAULT NULL,\n  PRIMARY KEY (`outbox_id`),\n  UNIQUE KEY `uk_outbox_event` (`event_id`),\n  KEY `idx_outbox_status_next` (`status`,`next_retry_at`),\n  CONSTRAINT `fk_outbox_event` FOREIGN KEY (`event_id`) REFERENCES `t_behavior_event` (`event_id`),\n  CONSTRAINT `chk_outbox_status` CHECK ((`status` in (_utf8mb4'pending',_utf8mb4'processing',_utf8mb4'sent',_utf8mb4'success',_utf8mb4'failed',_utf8mb4'dead')))\n) ENGINE=InnoDB AUTO_INCREMENT=77 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='P4 事件 outbox（P4-5 启用，P4-2 仅建空表）'",
+   "row_count": 87,
+   "create_sql_sha256": "9fc0560758a0dc969c1dbbedde6f4b36390226bc8f45f43b6134e54e9555100e",
+   "create_sql": "CREATE TABLE `t_event_outbox` (\n  `outbox_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `event_id` varchar(64) NOT NULL,\n  `topic` varchar(128) NOT NULL,\n  `payload_json` json NOT NULL,\n  `status` varchar(16) NOT NULL DEFAULT 'pending',\n  `retry_count` int NOT NULL DEFAULT '0',\n  `next_retry_at` datetime(6) DEFAULT NULL,\n  `created_at` datetime(6) NOT NULL,\n  `sent_at` datetime(6) DEFAULT NULL,\n  PRIMARY KEY (`outbox_id`),\n  UNIQUE KEY `uk_outbox_event` (`event_id`),\n  KEY `idx_outbox_status_next` (`status`,`next_retry_at`),\n  CONSTRAINT `fk_outbox_event` FOREIGN KEY (`event_id`) REFERENCES `t_behavior_event` (`event_id`),\n  CONSTRAINT `chk_outbox_status` CHECK ((`status` in (_utf8mb4'pending',_utf8mb4'processing',_utf8mb4'sent',_utf8mb4'success',_utf8mb4'failed',_utf8mb4'dead',_utf8mb4'merged')))\n) ENGINE=InnoDB AUTO_INCREMENT=424 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='P4 事件 outbox（P4-5 启用，P4-2 仅建空表）'",
    "indexes": [
     {
      "Key_name": "PRIMARY",
@@ -441,7 +441,7 @@
    ]
   },
   "t_rec_batch": {
-   "row_count": 9,
+   "row_count": 20,
    "create_sql_sha256": "291d9d61f3a3a5721d3f1170df88b225af0aab936e7ce679f434ec1be633ef86",
    "create_sql": "CREATE TABLE `t_rec_batch` (\n  `batch_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT '批次 UUID',\n  `request_id` varchar(64) DEFAULT NULL COMMENT '生成请求幂等键',\n  `target_scope` varchar(16) NOT NULL COMMENT 'all/user_group/single_user 等',\n  `user_id` varchar(64) DEFAULT NULL COMMENT '单用户批次时的用户 ID',\n  `user_id_type` varchar(32) NOT NULL COMMENT 'bx_user / platform_user（ID 空间隔离）',\n  `model_id` varchar(64) NOT NULL,\n  `model_version` varchar(32) NOT NULL,\n  `candidate_source` varchar(32) NOT NULL COMMENT 'popularity / semantic_static / lightgcn 等',\n  `recommendation_type` varchar(32) NOT NULL COMMENT 'personalized / fallback / legacy_popularity 等',\n  `recommendation_status` varchar(16) NOT NULL COMMENT 'pending/generating/ready/failed/superseded',\n  `generated_at` datetime(6) DEFAULT NULL,\n  `recommendation_reason` varchar(256) DEFAULT NULL,\n  `source_data_version` varchar(256) DEFAULT NULL COMMENT '上游数据版本（train_positive SHA 等）',\n  `generation_config_json` json DEFAULT NULL,\n  `model_snapshot_json` json DEFAULT NULL,\n  `item_count` int DEFAULT NULL,\n  `user_count` int DEFAULT NULL,\n  `top_k` smallint DEFAULT NULL,\n  `error_code` varchar(64) DEFAULT NULL,\n  `error_message` varchar(512) DEFAULT NULL,\n  `supersedes_batch_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,\n  `created_by` varchar(64) DEFAULT NULL,\n  `created_at` datetime(6) NOT NULL,\n  `updated_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`batch_id`),\n  UNIQUE KEY `uk_batch_request` (`request_id`),\n  KEY `idx_batch_user_query` (`user_id_type`,`user_id`,`recommendation_status`,`generated_at`),\n  KEY `idx_batch_model_version` (`model_id`,`model_version`,`generated_at`),\n  KEY `idx_batch_status_created` (`recommendation_status`,`created_at`),\n  CONSTRAINT `chk_batch_scope` CHECK ((`target_scope` in (_utf8mb4'all',_utf8mb4'user_group',_utf8mb4'single_user'))),\n  CONSTRAINT `chk_batch_status` CHECK ((`recommendation_status` in (_utf8mb4'pending',_utf8mb4'generating',_utf8mb4'ready',_utf8mb4'failed',_utf8mb4'superseded')))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='P4 推荐批次表（P4-3 写入；首批 popularity + semantic_static，预留 lightgcn）'",
    "indexes": [
@@ -514,9 +514,9 @@
    ]
   },
   "t_rec_item": {
-   "row_count": 1646660,
-   "create_sql_sha256": "51b4f4baff6034763ec03aea2d407f3b8afafcf8a754a71c5b853524a9baa5f0",
-   "create_sql": "CREATE TABLE `t_rec_item` (\n  `rec_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `batch_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `user_id_type` varchar(32) NOT NULL,\n  `rank_no` smallint NOT NULL,\n  `book_id` varchar(64) NOT NULL COMMENT '推荐主键统一 bx_book_id',\n  `book_id_type` varchar(16) NOT NULL,\n  `isbn13` varchar(13) DEFAULT NULL COMMENT '辅助展示，须校验映射，不得伪造',\n  `score` decimal(10,6) DEFAULT NULL COMMENT '模型原始分数；不同模型含义不同，不跨模型比较',\n  `score_type` varchar(32) DEFAULT NULL COMMENT 'popularity_count / semantic_cosine / lightgcn_score 等',\n  `source_model_id` varchar(64) NOT NULL,\n  `source_model_version` varchar(32) NOT NULL,\n  `candidate_source` varchar(32) NOT NULL,\n  `recommendation_type` varchar(32) NOT NULL,\n  `is_fallback` tinyint(1) NOT NULL DEFAULT '0',\n  `fallback_reason` varchar(64) DEFAULT NULL,\n  `reason_available` tinyint(1) NOT NULL DEFAULT '0',\n  `source_rank` int DEFAULT NULL COMMENT '来源文件中的原始排名（如 P2 Top-20 序号）',\n  `created_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`rec_id`),\n  UNIQUE KEY `uk_item_batch_user_rank` (`batch_id`,`user_id`,`rank_no`),\n  KEY `idx_item_user_latest` (`user_id_type`,`user_id`,`batch_id`,`rank_no`),\n  KEY `idx_item_source` (`source_model_id`,`source_model_version`),\n  CONSTRAINT `fk_item_batch` FOREIGN KEY (`batch_id`) REFERENCES `t_rec_batch` (`batch_id`)\n) ENGINE=InnoDB AUTO_INCREMENT=2592407 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='P4 推荐明细表（Popularity/Semantic Static/LightGCN 通用）'",
+   "row_count": 1646880,
+   "create_sql_sha256": "742bf50665989e3aa58d70146f7ec3c2a2a179f5eb3177c4fc129679b75ae04c",
+   "create_sql": "CREATE TABLE `t_rec_item` (\n  `rec_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `batch_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `user_id_type` varchar(32) NOT NULL,\n  `rank_no` smallint NOT NULL,\n  `book_id` varchar(64) NOT NULL COMMENT '推荐主键统一 bx_book_id',\n  `book_id_type` varchar(16) NOT NULL,\n  `isbn13` varchar(13) DEFAULT NULL COMMENT '辅助展示，须校验映射，不得伪造',\n  `score` decimal(10,6) DEFAULT NULL COMMENT '模型原始分数；不同模型含义不同，不跨模型比较',\n  `score_type` varchar(32) DEFAULT NULL COMMENT 'popularity_count / semantic_cosine / lightgcn_score 等',\n  `source_model_id` varchar(64) NOT NULL,\n  `source_model_version` varchar(32) NOT NULL,\n  `candidate_source` varchar(32) NOT NULL,\n  `recommendation_type` varchar(32) NOT NULL,\n  `is_fallback` tinyint(1) NOT NULL DEFAULT '0',\n  `fallback_reason` varchar(64) DEFAULT NULL,\n  `reason_available` tinyint(1) NOT NULL DEFAULT '0',\n  `source_rank` int DEFAULT NULL COMMENT '来源文件中的原始排名（如 P2 Top-20 序号）',\n  `created_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`rec_id`),\n  UNIQUE KEY `uk_item_batch_user_rank` (`batch_id`,`user_id`,`rank_no`),\n  KEY `idx_item_user_latest` (`user_id_type`,`user_id`,`batch_id`,`rank_no`),\n  KEY `idx_item_source` (`source_model_id`,`source_model_version`),\n  CONSTRAINT `fk_item_batch` FOREIGN KEY (`batch_id`) REFERENCES `t_rec_batch` (`batch_id`)\n) ENGINE=InnoDB AUTO_INCREMENT=2593487 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='P4 推荐明细表（Popularity/Semantic Static/LightGCN 通用）'",
    "indexes": [
     {
      "Key_name": "PRIMARY",
@@ -581,9 +581,9 @@
    ]
   },
   "t_rec_reason": {
-   "row_count": 1646660,
-   "create_sql_sha256": "a7941a5f61e9659baebe016c27b3cd2aa5c56090c15237c8e71b4457abbd426c",
-   "create_sql": "CREATE TABLE `t_rec_reason` (\n  `reason_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `rec_id` bigint unsigned NOT NULL,\n  `batch_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `user_id_type` varchar(32) NOT NULL,\n  `rank_no` smallint NOT NULL,\n  `reason_code` varchar(64) NOT NULL,\n  `reason_text` varchar(512) DEFAULT NULL,\n  `reason_source` varchar(32) NOT NULL COMMENT 'template/model/rule/legacy',\n  `evidence_json` json DEFAULT NULL COMMENT '证据（仅存储，不建索引）',\n  `created_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`reason_id`),\n  UNIQUE KEY `uk_reason_rec_code` (`rec_id`,`reason_code`),\n  KEY `idx_reason_batch_user` (`batch_id`,`user_id`,`rank_no`),\n  CONSTRAINT `fk_reason_item` FOREIGN KEY (`rec_id`) REFERENCES `t_rec_item` (`rec_id`)\n) ENGINE=InnoDB AUTO_INCREMENT=2591779 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='P4 推荐理由表（P4-3 写入）'",
+   "row_count": 1646880,
+   "create_sql_sha256": "b66fb0cca14c00f4de48c4ee1f671267c5f510726d51ad34b21979830d26abb0",
+   "create_sql": "CREATE TABLE `t_rec_reason` (\n  `reason_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `rec_id` bigint unsigned NOT NULL,\n  `batch_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `user_id_type` varchar(32) NOT NULL,\n  `rank_no` smallint NOT NULL,\n  `reason_code` varchar(64) NOT NULL,\n  `reason_text` varchar(512) DEFAULT NULL,\n  `reason_source` varchar(32) NOT NULL COMMENT 'template/model/rule/legacy',\n  `evidence_json` json DEFAULT NULL COMMENT '证据（仅存储，不建索引）',\n  `created_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`reason_id`),\n  UNIQUE KEY `uk_reason_rec_code` (`rec_id`,`reason_code`),\n  KEY `idx_reason_batch_user` (`batch_id`,`user_id`,`rank_no`),\n  CONSTRAINT `fk_reason_item` FOREIGN KEY (`rec_id`) REFERENCES `t_rec_item` (`rec_id`)\n) ENGINE=InnoDB AUTO_INCREMENT=2592859 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='P4 推荐理由表（P4-3 写入）'",
    "indexes": [
     {
      "Key_name": "PRIMARY",
@@ -660,10 +660,65 @@
     }
    ]
   },
+  "t_user_book_state": {
+   "row_count": 16,
+   "create_sql_sha256": "df7b2b4107b7013aee1535df0a61cd9038182c0d32a80eb477c723605b6051a8",
+   "create_sql": "CREATE TABLE `t_user_book_state` (\n  `state_row_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `user_id` varchar(64) NOT NULL,\n  `user_id_type` varchar(32) NOT NULL,\n  `book_id` varchar(64) NOT NULL,\n  `favorite_active` tinyint(1) NOT NULL DEFAULT '0' COMMENT '当前有效收藏状态',\n  `current_rating` smallint DEFAULT NULL COMMENT '当前有效评分（1-10；NULL=从未评分）',\n  `last_state_event_id` varchar(64) DEFAULT NULL COMMENT '最近一次实际生效的状态事件',\n  `last_state_event_time` datetime(6) DEFAULT NULL COMMENT '最近一次实际生效的状态事件时间（staleness 判断用）',\n  `state_seq` bigint unsigned NOT NULL DEFAULT '0' COMMENT '服务端接收顺序序号（权威顺序）',\n  `updated_at` datetime(6) NOT NULL,\n  `created_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`state_row_id`),\n  UNIQUE KEY `uk_user_book_state` (`user_id_type`,`user_id`,`book_id`),\n  KEY `idx_user_book_state_user` (`user_id_type`,`user_id`,`favorite_active`),\n  KEY `idx_user_book_state_book` (`book_id`)\n) ENGINE=InnoDB AUTO_INCREMENT=279 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='P4-5.1 状态型兴趣状态表（收藏/评分当前有效状态）'",
+   "indexes": [
+    {
+     "Key_name": "PRIMARY",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "state_row_id"
+    },
+    {
+     "Key_name": "uk_user_book_state",
+     "Non_unique": 0,
+     "Seq_in_index": 1,
+     "Column_name": "user_id_type"
+    },
+    {
+     "Key_name": "uk_user_book_state",
+     "Non_unique": 0,
+     "Seq_in_index": 2,
+     "Column_name": "user_id"
+    },
+    {
+     "Key_name": "uk_user_book_state",
+     "Non_unique": 0,
+     "Seq_in_index": 3,
+     "Column_name": "book_id"
+    },
+    {
+     "Key_name": "idx_user_book_state_user",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "user_id_type"
+    },
+    {
+     "Key_name": "idx_user_book_state_user",
+     "Non_unique": 1,
+     "Seq_in_index": 2,
+     "Column_name": "user_id"
+    },
+    {
+     "Key_name": "idx_user_book_state_user",
+     "Non_unique": 1,
+     "Seq_in_index": 3,
+     "Column_name": "favorite_active"
+    },
+    {
+     "Key_name": "idx_user_book_state_book",
+     "Non_unique": 1,
+     "Seq_in_index": 1,
+     "Column_name": "book_id"
+    }
+   ]
+  },
   "t_user_interest": {
-   "row_count": 6,
-   "create_sql_sha256": "708196859966ce6a7a6081aad05adeafa7a7fe3c508763819353027e90c4f515",
-   "create_sql": "CREATE TABLE `t_user_interest` (\n  `state_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `user_id` varchar(64) NOT NULL,\n  `user_id_type` varchar(32) NOT NULL,\n  `interest_source` varchar(32) NOT NULL COMMENT 'p2_offline_static/online_behavior/none',\n  `semantic_profile_index` int DEFAULT NULL COMMENT 'P2 画像行索引（仅 bx_user，禁止与平台 ID 混用）',\n  `profile_status` varchar(32) DEFAULT NULL COMMENT 'has_semantic_profile/no_semantic_profile/no_train_positive/cold_start',\n  `state_version` int unsigned NOT NULL DEFAULT '1',\n  `last_event_id` varchar(64) DEFAULT NULL,\n  `last_event_time` datetime(6) DEFAULT NULL,\n  `last_recalculated_at` datetime(6) DEFAULT NULL,\n  `is_dirty` tinyint(1) NOT NULL DEFAULT '0',\n  `top_interest_json` json DEFAULT NULL,\n  `updated_at` datetime(6) NOT NULL,\n  `created_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`state_id`),\n  UNIQUE KEY `uk_interest_user` (`user_id_type`,`user_id`),\n  KEY `idx_interest_dirty` (`is_dirty`,`updated_at`),\n  KEY `idx_interest_source` (`interest_source`,`profile_status`)\n) ENGINE=InnoDB AUTO_INCREMENT=74 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='P4 用户兴趣状态表（P4-3/P4-4 导入静态画像；旧 t_user_profile 不动）'",
+   "row_count": 14,
+   "create_sql_sha256": "1577a294dd21c171351ffbc57fefc290ef4d1eb3c6a8364e4b464f7edfc5be21",
+   "create_sql": "CREATE TABLE `t_user_interest` (\n  `state_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `user_id` varchar(64) NOT NULL,\n  `user_id_type` varchar(32) NOT NULL,\n  `interest_source` varchar(32) NOT NULL COMMENT 'p2_offline_static/online_behavior/none',\n  `semantic_profile_index` int DEFAULT NULL COMMENT 'P2 画像行索引（仅 bx_user，禁止与平台 ID 混用）',\n  `profile_status` varchar(32) DEFAULT NULL COMMENT 'has_semantic_profile/no_semantic_profile/no_train_positive/cold_start',\n  `state_version` int unsigned NOT NULL DEFAULT '1',\n  `last_event_id` varchar(64) DEFAULT NULL,\n  `last_event_time` datetime(6) DEFAULT NULL,\n  `last_recalculated_at` datetime(6) DEFAULT NULL,\n  `is_dirty` tinyint(1) NOT NULL DEFAULT '0',\n  `top_interest_json` json DEFAULT NULL,\n  `updated_at` datetime(6) NOT NULL,\n  `created_at` datetime(6) NOT NULL,\n  PRIMARY KEY (`state_id`),\n  UNIQUE KEY `uk_interest_user` (`user_id_type`,`user_id`),\n  KEY `idx_interest_dirty` (`is_dirty`,`updated_at`),\n  KEY `idx_interest_source` (`interest_source`,`profile_status`)\n) ENGINE=InnoDB AUTO_INCREMENT=458 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='P4 用户兴趣状态表（P4-3/P4-4 导入静态画像；旧 t_user_profile 不动）'",
    "indexes": [
     {
      "Key_name": "PRIMARY",

@@ -5,28 +5,31 @@
 用 P1 图书语义向量生成个性化 Top-K → 写入新批次（新 batch_id，不覆盖 P4-3）→
 回写任务状态。不加载 PyTorch/Transformers（仅 numpy 读取已保存向量）。
 
-动态推荐方法（复用 P4-1 已验证的余弦排序与同分规则）：
-1. 兴趣向量 u = L2Normalize(Σ w_b·v_b)，w_b 为 t_user_interest.book_weights 中
-   正向权重（来自真实行为事件；负向权重图书仅用于排除）；
+动态推荐方法（P4-5.1 修复四起为正负双向；复用 P4-1 余弦排序与同分规则）：
+1. 兴趣向量 u = L2Normalize(Σ w+·v − λ·Σ w−·v)：正向权重来自真实行为
+   （收藏/正向评分等），负向权重来自低评分等明确负反馈，λ 为配置参数
+   （--neg-lambda，默认 0.5）；负向兴趣影响全部候选排序而非仅排除原书；
 2. 候选 = 有语义向量的图书 − 已交互图书（bx_ratings_clean 已评分 + 行为事件
-   book_id + 负向兴趣）；
+   book_id + 负向兴趣图书）；
 3. 排序 = 余弦相似度降序，同分 bx_book_id 数值升序（确定性）；
 4. 候选不足 Top-K 时用全局热门（P4-3 同源 train_positive 统计，确定性顺序）
    补足，理由 popular_fallback、is_fallback=1；
-5. 无有效语义兴趣 → 整批 Popularity 回退（可解释，不伪装语义个性化）。
+5. 无有效语义兴趣（含正负抵消零向量）→ 整批 Popularity 回退（可解释，
+   不伪装语义个性化）。
 
 任务可靠性（数据库 Outbox；不引入 Kafka 消费者，理由见报告）：
 - 事件与任务在 API 同事务写入；
 - 领取 = UPDATE ... WHERE status='pending'（行级状态流转）；
-- 同用户多任务合并：只处理最新 pending，较早任务标记 success 并记录 merged_into；
+- 同用户多任务合并（P4-5.1）：只处理最新 pending，较早任务标记 merged
+  （不伪装 success）并记录 merged_into，可沿链追溯最终执行任务；
 - 失败重试：retry_count < max_attempts 时回 pending 并设 next_retry_at，
   达到上限置 failed；错误信息写入 payload_json.error；
 - 崩溃恢复：启动时把超过 stale_seconds 的 processing 任务重新置 pending；
 - 幂等：request_id 唯一约束（uk_batch_request）；ready 批次重遇即幂等成功；
   failed 批次不改写，重试用 request_id=rec_{event_id}_r{n}。
 
-状态机：pending → processing → success | failed(终态) | pending(重试)。
-started_at/finished_at/error 记录在 payload_json（表无对应列，见报告偏差说明）。
+状态机：pending → processing → success | failed(终态) | merged(被合并)
+        | pending(重试)。started_at/finished_at/error 记录在 payload_json。
 
 用法：
   python recommendation_worker.py --once          # 处理一轮后退出
@@ -55,6 +58,8 @@ MODEL_VERSION = "v1.0.0-p4dynamic"
 SOURCE_DATA = "p1_book_embeddings(36,044×384) + t_user_interest(behavior_events)"
 TOP_K_DEFAULT = 20
 STALE_SECONDS = 900
+# P4-5.1 修复四：负向兴趣系数（配置参数；本轮不做大规模搜索，仅取缺省 0.5）
+NEG_LAMBDA_DEFAULT = 0.5
 
 BOOK_EMB_PATH = os.path.join(SEM, "embeddings", "book_embeddings.npy")
 BOOK_MAP_PATH = os.path.join(SEM, "mappings", "book_embedding_mapping.csv")
@@ -150,68 +155,92 @@ def claim_tasks(conn, log):
     claimed = []
     for key, items in groups.items():
         newest = items[0]  # outbox_id DESC → 最新
-        # 合并：同用户较早任务标记 success 并记录 merged_into（不重复生成）
-        for older in items[1:]:
-            cur.execute(
-                "UPDATE t_event_outbox SET status='success', sent_at=%s, "
-                "payload_json=%s WHERE outbox_id=%s AND status='pending'",
-                (now, json.dumps({**older["payload"],
-                                  "merged_into": "rec_" + newest["event_id"],
-                                  "finished_at": _iso(now)},
-                                 ensure_ascii=False, default=str),
-                 older["outbox_id"]))
         payload = {**newest["payload"], "started_at": _iso(now)}
         cur.execute(
             "UPDATE t_event_outbox SET status='processing', payload_json=%s "
             "WHERE outbox_id=%s AND status='pending'",
             (json.dumps(payload, ensure_ascii=False, default=str),
              newest["outbox_id"]))
-        if cur.rowcount:
+        claimed_newest = bool(cur.rowcount)
+        if claimed_newest:
             claimed.append(newest)
+            # P4-5.1 修复三：被合并旧任务标记 'merged'（不再伪装 success），
+            # 仅在最新任务确实领取成功后才合并，避免指向未被处理的任务
+            for older in items[1:]:
+                cur.execute(
+                    "UPDATE t_event_outbox SET status='merged', sent_at=%s, "
+                    "payload_json=%s WHERE outbox_id=%s AND status='pending'",
+                    (now, json.dumps({**older["payload"],
+                                      "merged_into": "rec_" + newest["event_id"],
+                                      "merged_at": _iso(now)},
+                                     ensure_ascii=False, default=str),
+                     older["outbox_id"]))
     conn.commit()
     return claimed
 
 
-def rank_candidates(contrib, exclude, assets, top_k):
+def rank_candidates(contrib, exclude, assets, top_k,
+                    neg_contrib=None, neg_lambda=NEG_LAMBDA_DEFAULT,
+                    popular_bids=None):
     """纯函数：兴趣向量 → 余弦 Top-K（不足时全局热门补足）。
 
-    与线上 Worker 共用同一排序实现（离线评估 evaluate_dynamic.py 也调用本函数）：
-    1. u = L2Normalize(Σ w_b·v_b)（仅正向权重且具语义向量的图书）；
-    2. 排序 = 余弦降序，同分 bx_book_id 数值升序（确定性，复用 P4-1 验证规则）；
-    3. 候选不足 Top-K 时用全局热门（train_positive 统计，确定性顺序）补足。
+    与线上 Worker 共用同一排序实现（离线评估 evaluate_dynamic.py 也调用本函数）。
+    P4-5.1 修复四：正负双向兴趣建模——
+        u = L2Normalize(Σ w+·v − λ·Σ w−·v)
+    其中 w+ 为正向兴趣权重（收藏/正向评分等），w− 为负向兴趣权重绝对值
+    （低评分等明确负反馈），λ 为负向兴趣系数（配置参数）；
+    负向兴趣影响所有候选图书的相似度排序，而非仅排除原图书。
+    安全性：正负抵消后零向量 / NaN / Inf → 放弃语义排序，走热门回退；
+    排序 = 余弦降序，同分 bx_book_id 数值升序（确定性，复用 P4-1 验证规则）；
+    候选不足 Top-K 时用全局热门（确定性顺序）补足。
     返回 (items, mode)；items 元素含 book_id/score/rank/reason/evidence。
     """
     items, mode = [], "popular_fallback"
-    if contrib:
+    if contrib or neg_contrib:
         u = np.zeros(assets.book_emb.shape[1], dtype=np.float32)
-        for b, w in contrib.items():
+        for b, w in (contrib or {}).items():
             u += w * assets.book_emb[assets.bid_to_idx[b]]
+        for b, w in (neg_contrib or {}).items():
+            u -= float(neg_lambda) * abs(w) * assets.book_emb[assets.bid_to_idx[b]]
+        # 先按最大绝对值缩放再求范数：避免 float32 对大权重直接溢出为 Inf
+        # （NaN/Inf 或近零向量仍走安全回退）
+        scale = float(np.max(np.abs(u))) if u.size else 0.0
+        if scale > 0 and np.isfinite(scale):
+            u = u / scale
         norm = float(np.linalg.norm(u))
-        if norm > 0:
+        if np.isfinite(norm) and np.isfinite(u).all() and norm > 1e-8:
             u /= norm
             sims = assets.book_emb @ u  # (N,) float32，L2 归一化下的余弦
-            order = sorted(
-                range(len(sims)),
-                key=lambda i: (-float(sims[i]), int(assets.idx_to_bid[i])))
-            for rank, i in enumerate(order, 1):
-                bid = assets.idx_to_bid[i]
-                if bid in exclude:
-                    continue
-                items.append({
-                    "book_id": bid, "score": float(sims[i]), "rank": rank,
-                    "reason": "semantic_interest",
-                    "evidence": {"method": "behavior_weighted_interest_cosine",
-                                 "n_interest_books": len(contrib),
-                                 "top_interest_books": sorted(
-                                     contrib.items(), key=lambda x: -x[1])[:3]}})
-                if len(items) >= top_k:
-                    break
-            mode = "semantic_interest"
+            if np.isfinite(sims).all():
+                order = sorted(
+                    range(len(sims)),
+                    key=lambda i: (-float(sims[i]), int(assets.idx_to_bid[i])))
+                for rank, i in enumerate(order, 1):
+                    bid = assets.idx_to_bid[i]
+                    if bid in exclude:
+                        continue
+                    items.append({
+                        "book_id": bid, "score": float(sims[i]), "rank": rank,
+                        "reason": "semantic_interest",
+                        "evidence": {"method": "behavior_weighted_interest_cosine_bidirectional",
+                                     "n_interest_books": len(contrib or {}),
+                                     "n_negative_interest_books": len(neg_contrib or {}),
+                                     "neg_lambda": float(neg_lambda),
+                                     "top_interest_books": sorted(
+                                         (contrib or {}).items(), key=lambda x: -x[1])[:3],
+                                     "top_negative_books": sorted(
+                                         ((neg_contrib or {}).items()),
+                                         key=lambda x: -abs(x[1]))[:3]}})
+                    if len(items) >= top_k:
+                        break
+                mode = "semantic_interest"
 
-    # 候选不足 / 无语义兴趣：热门回退补足（确定性顺序，可解释，不伪装语义）
+    # 候选不足 / 无有效语义兴趣（含正负抵消零向量）：热门回退补足
+    # （确定性顺序，可解释，不伪装语义个性化）
     if len(items) < top_k:
         chosen = {it["book_id"] for it in items}
-        for bid in assets.popular_bids:
+        for bid in (popular_bids if popular_bids is not None
+                    else assets.popular_bids):
             if bid in exclude or bid in chosen:
                 continue
             items.append({
@@ -227,7 +256,7 @@ def rank_candidates(contrib, exclude, assets, top_k):
     return items, mode
 
 
-def _build_recommendation(conn, assets, task, top_k):
+def _build_recommendation(conn, assets, task, top_k, neg_lambda=NEG_LAMBDA_DEFAULT):
     """生成一个用户的动态推荐明细；返回 (item_rows, reason_rows, mode)。"""
     payload = task["payload"]
     user_id = str(payload["user_id"])
@@ -243,7 +272,7 @@ def _build_recommendation(conn, assets, task, top_k):
     state_version = int(row[0]) if row else 0
     weights = json.loads(row[1] or "{}").get("book_weights", {}) if row else {}
 
-    # 已交互排除集：历史评分（isbn→bx_book_id）+ 全部行为事件 book_id + 负向兴趣
+    # 已交互排除集：历史评分（isbn→bx_book_id）+ 全部行为事件 book_id + 负向兴趣图书
     exclude = set()
     cur.execute("SELECT isbn FROM bx_ratings_clean WHERE user_id=%s LIMIT 20000",
                 (user_id,))
@@ -258,20 +287,23 @@ def _build_recommendation(conn, assets, task, top_k):
     exclude.update(r[0] for r in cur.fetchall())
     exclude.update(b for b, w in weights.items() if w <= 0)
 
-    # 语义兴趣向量：仅正向权重且具语义向量的图书。
-    # 注意：已交互图书只从"候选"中排除，仍参与兴趣向量构建（与 P2 画像口径一致），
-    # 否则仅有单次浏览行为的用户会丢失全部语义信号（该场景任务书明确要求覆盖）。
+    # P4-5.1 修复四：正负双向兴趣向量。
+    # 注意：已交互图书只从"候选"中排除，仍参与兴趣向量构建（与 P2 画像口径一致，
+    # 否则仅有单次浏览行为的用户会丢失全部语义信号）。
     contrib = {b: float(w) for b, w in weights.items()
                if w > 0 and b in assets.bid_to_idx}
-    items, mode = rank_candidates(contrib, exclude, assets, top_k)
+    neg_contrib = {b: abs(float(w)) for b, w in weights.items()
+                   if w < 0 and b in assets.bid_to_idx}
+    items, mode = rank_candidates(contrib, exclude, assets, top_k,
+                                  neg_contrib=neg_contrib, neg_lambda=neg_lambda)
     for it in items:
         if it["reason"] == "semantic_interest":
             it["evidence"]["interest_state_version"] = state_version
-    return items, state_version, contrib, mode
+    return items, state_version, contrib, neg_contrib, mode
 
 
 def process_task(conn, assets, task, top_k, log,
-                 max_attempts=3, retry_delay=60):
+                 max_attempts=3, retry_delay=60, neg_lambda=NEG_LAMBDA_DEFAULT):
     payload = task["payload"]
     eid = task["event_id"]
     cur = conn.cursor()
@@ -304,8 +336,8 @@ def process_task(conn, assets, task, top_k, log,
     from p4_3_common import BatchWriter
     batch_id = str(uuid.uuid4())
     try:
-        items, state_version, contrib, mode = _build_recommendation(
-            conn, assets, task, top_k)
+        items, state_version, contrib, neg_contrib, mode = _build_recommendation(
+            conn, assets, task, top_k, neg_lambda=neg_lambda)
         candidate_source = ("dynamic_semantic" if mode == "semantic_interest"
                             else "popular_fallback")
         writer = BatchWriter(conn, {
@@ -320,10 +352,13 @@ def process_task(conn, assets, task, top_k, log,
                 "top_k": top_k, "trigger_event_id": eid,
                 "interest_source": "behavior_events",
                 "n_positive_semantic_interest_books": len(contrib),
+                "n_negative_interest_books": len(neg_contrib),
+                "neg_lambda": neg_lambda,
                 "mode": mode,
                 "tie_break": "cosine desc, bx_book_id asc(numeric)",
             },
-            "model_snapshot": {"basis": "P1 book_embeddings + P4-1 cosine ranking",
+            "model_snapshot": {"basis": "P1 book_embeddings + P4-1 cosine ranking"
+                                        " (bidirectional interest, P4-5.1)",
                                "no_model_inference": True},
                 "top_k": top_k, "user_count": 1,
         })
@@ -398,6 +433,8 @@ def main():
     ap.add_argument("--once", action="store_true", help="处理一轮后退出")
     ap.add_argument("--loop", type=int, default=5, help="轮询间隔秒数")
     ap.add_argument("--top-k", type=int, default=TOP_K_DEFAULT)
+    ap.add_argument("--neg-lambda", type=float, default=NEG_LAMBDA_DEFAULT,
+                    help="负向兴趣系数 λ（P4-5.1 修复四，默认 0.5）")
     ap.add_argument("--retry-delay", type=int, default=60)
     ap.add_argument("--max-attempts", type=int, default=3)
     ap.add_argument("--log", default=os.path.join(HERE, "logs", "worker.log"))
@@ -420,7 +457,8 @@ def main():
             for task in tasks:
                 process_task(conn, assets, task, args.top_k, log,
                              max_attempts=args.max_attempts,
-                             retry_delay=args.retry_delay)
+                             retry_delay=args.retry_delay,
+                             neg_lambda=args.neg_lambda)
         finally:
             conn.close()
         if args.once:
