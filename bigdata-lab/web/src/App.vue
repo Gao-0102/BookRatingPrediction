@@ -1,5 +1,6 @@
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, computed } from 'vue';
+import { useRoute } from 'vue-router';
 import DashboardView from './components/DashboardView.vue';
 import BooksView from './components/BooksView.vue';
 import PredictView from './components/PredictView.vue';
@@ -9,6 +10,7 @@ import ReplayView from './components/ReplayView.vue';
 import ModelsView from './components/ModelsView.vue';
 import AboutView from './components/AboutView.vue';
 import AuthView from './components/AuthView.vue';
+import AdminLayout from './admin/AdminLayout.vue';
 import { auth, refreshAuth, logout } from './store/auth.js';
 
 const tabs = [
@@ -22,10 +24,17 @@ const tabs = [
   { id: 'about', label: '系统说明', comp: AboutView, auth: false },
 ];
 const active = ref('dashboard');
+const route = useRoute();
 onMounted(refreshAuth);
+// P4-Admin-1：/#/admin/* 由独立布局接管，普通用户端 Tab 机制保持不动
+const isAdminRoute = computed(() => route.path.startsWith('/admin'));
 </script>
 
 <template>
+  <!-- 管理员端：独立布局整页接管 -->
+  <router-view v-if="isAdminRoute" />
+  <!-- 普通用户端（原有 Tab 机制，保持不动） -->
+  <template v-else>
   <header class="topbar">
     <div class="brand">
       <h1>开放图书评分预测与个性化推荐系统</h1>
@@ -50,6 +59,7 @@ onMounted(refreshAuth);
     <component v-else-if="tabs.find(t => t.id === active)" :is="tabs.find(t => t.id === active).comp" />
   </main>
   <footer class="foot">回放监测数据为历史事件回放 · 模拟时间（每 1000 条评分推进 1 个模拟秒）</footer>
+  </template>
 </template>
 
 <style>

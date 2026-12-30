@@ -136,7 +136,8 @@ def get_session_user(request: Request) -> dict | None:
     try:
         cur = conn.cursor(pymysql.cursors.DictCursor)
         cur.execute(
-            "SELECT u.platform_user_id, u.username, u.display_name, u.status "
+            "SELECT u.platform_user_id, u.username, u.display_name, u.status, "
+            "       u.role "
             "FROM t_platform_session s "
             "JOIN t_platform_user u ON u.platform_user_id=s.platform_user_id "
             "WHERE s.session_id=%s AND s.revoked_at IS NULL "
@@ -156,6 +157,20 @@ def require_session_user(request: Request) -> dict:
     user = get_session_user(request)
     if not user:
         raise HTTPException(401, "未登录或会话已失效")
+    return user
+
+
+def require_admin(request: Request) -> dict:
+    """P4-Admin-1：管理员权限依赖（后端为最终安全边界）。
+
+    实时授权保证（任务书 §4.2）：role 来自 get_session_user 的本次请求
+    实时数据库查询（本函数无任何缓存层），管理员被降级后，下一次请求
+    即返回 403；登录时曾是管理员不会保留任何特权。
+    admin 与 INTERNAL_API_TOKEN（BX 内部身份信任域）完全独立、互不授予。
+    """
+    user = require_session_user(request)  # 未登录 → 401
+    if user.get("role") != "admin":
+        raise HTTPException(403, "需要管理员权限")
     return user
 
 
@@ -184,9 +199,9 @@ def register(body: dict, response: Response):
         now = _now()
         cur.execute(
             "INSERT INTO t_platform_user "
-            "(platform_user_id, username, display_name, status, "
+            "(platform_user_id, username, display_name, status, role, "
             " password_hash, password_algo, created_at, updated_at) "
-            "VALUES (%s,%s,%s,'active',%s,%s,%s,%s)",
+            "VALUES (%s,%s,%s,'active','user',%s,%s,%s,%s)",
             (platform_user_id, username, display_name,
              hash_password(password), PBKDF2_ALGO_TAG, now, now))
         conn.commit()
@@ -278,7 +293,8 @@ def me(request: Request):
     return {"authenticated": True,
             "platform_user_id": user["platform_user_id"],
             "username": user["username"],
-            "display_name": user["display_name"]}
+            "display_name": user["display_name"],
+            "role": user.get("role", "user")}
 
 
 def _set_session_cookie(response: Response, token: str):

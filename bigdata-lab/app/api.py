@@ -17,6 +17,7 @@ from .db import connect
 from .recommendations import router as recommendations_router, _book_map
 from .events_api import router as events_router
 from .auth_api import router as auth_router
+from .admin_api import router as admin_router
 
 app = FastAPI(title="开放图书评分预测与个性化推荐系统 API", version="1.0.0")
 
@@ -26,6 +27,8 @@ app.include_router(auth_router)
 app.include_router(recommendations_router)
 # P4-5：行为采集 / 兴趣状态 / 任务状态（动态推荐由独立 Worker 生成，API 不算模型）
 app.include_router(events_router)
+# P4-Admin-1：管理员端基础框架（组级 require_admin，实时查库授权）
+app.include_router(admin_router)
 
 
 @contextmanager
