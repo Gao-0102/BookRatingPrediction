@@ -196,6 +196,11 @@ services:
       # P4-6 身份隔离：内部可信调用令牌 + 会话时长（值来自 .env）
       INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-}
       SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-24}
+      # P4-7：HTTPS 部署时在 .env 设 COOKIE_SECURE=true（本地 HTTP 保持空）
+      COOKIE_SECURE: ${COOKIE_SECURE:-}
+      # P4-7 安全收紧：无令牌时默认拒绝内部 BX 身份接口（fail-closed）；
+      # 仅显式置 1 才启用 P4-5 无令牌遗留测试模式，正式运行必须留空
+      INTERNAL_API_LEGACY_MODE: ${INTERNAL_API_LEGACY_MODE:-}
     ports:
       - "127.0.0.1:${API_PORT:-18000}:8000"
     depends_on:

@@ -1,0 +1,103 @@
+{
+  "run": {
+    "generated_at": "2026-12-25T15:21:28",
+    "finished_at": "2026-12-25T15:22:49",
+    "seed": 42,
+    "main_threshold": 8
+  },
+  "bx": {
+    "books_raw_rows": 271360,
+    "books_valid_unique": 270997,
+    "books_dropped_invalid_or_notitle": 0,
+    "books_dup_isbn_rows": 363,
+    "isbn_variant_conflicts": 0,
+    "ratings_raw_rows": 1149780,
+    "ratings_explicit": 433647,
+    "ratings_implicit_zero": 716078,
+    "ratings_invalid": 55,
+    "rating_pairs_unique": 433632,
+    "pair_duplicates": 15,
+    "pair_duplicates_conflicting_value": 8,
+    "explicit_users": 77799,
+    "explicit_books_in_catalog": 149734,
+    "rated_isbns_outside_catalog": 35833,
+    "rating_value_distribution": {
+      "1": 1770,
+      "2": 2759,
+      "3": 5995,
+      "4": 8903,
+      "5": 50970,
+      "6": 36922,
+      "7": 76452,
+      "8": 103732,
+      "9": 67537,
+      "10": 78607
+    },
+    "mysql_check": {
+      "bx_books_clean": 270930,
+      "bx_ratings_clean": 383793,
+      "feat_books": 7312
+    }
+  },
+  "openlibrary": {
+    "books_total": 5040,
+    "with_description": 2803,
+    "matched_into_bx_books": 783,
+    "matched_ol_records": 672,
+    "unmatched": 4368,
+    "mapping_conflicts": 0
+  },
+  "zhengda_desc": {
+    "raw_rows": 36595,
+    "unique_isbn": 36593,
+    "dup_rows": 2,
+    "matched_bx_books": 35584,
+    "valid_descriptions": 34767,
+    "short_descriptions": 817,
+    "duplicate_texts": 3403,
+    "html_entity_processed": 8317,
+    "explicit_ratings_covered": 236104
+  },
+  "unified": {
+    "total_books": 270997,
+    "with_description": 36044,
+    "with_description_multi_source": 137,
+    "with_author": 270996,
+    "with_subjects": 772,
+    "with_page_count": 774,
+    "with_publish_year": 266385,
+    "desc_source_dist": {
+      "none": 234948,
+      "openlibrary": 468,
+      "zhengda_public": 35581
+    },
+    "checksum_valid_isbn": 270928,
+    "mapping_conflicts": 0
+  },
+  "dataset": {
+    "threshold_counts": {
+      "ge_1": 149734,
+      "ge_5": 13805,
+      "ge_8": 7317,
+      "ge_10": 5446
+    },
+    "main_threshold": 8,
+    "n_books": 7317,
+    "splits": {
+      "train": 5121,
+      "validation": 1097,
+      "test": 1099
+    },
+    "rating_mean_distribution": {
+      "min": 3.0,
+      "max": 10.0,
+      "mean": 7.6967,
+      "median": 7.7143
+    },
+    "rating_count_distribution": {
+      "min": 8,
+      "median": 13,
+      "max": 707
+    }
+  }
+}

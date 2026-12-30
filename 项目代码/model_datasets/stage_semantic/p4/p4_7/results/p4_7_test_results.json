@@ -1,0 +1,69 @@
+{
+  "stage": "P4-7 全系统集成测试与最终验收",
+  "timestamp": "2026-12-30T14:55:00+08:00",
+  "environment": {
+    "os": "Windows 10 (win32)",
+    "docker_project": "bdprac-20261206",
+    "compose_command": "docker compose -f compose.yaml -f compose.host.yaml -p bdprac-20261206 --profile web up -d",
+    "containers_running": ["namenode", "datanode", "datanode2", "datanode3", "mysql", "kafka", "workspace", "api", "worker", "frontend"],
+    "healthy": ["namenode", "datanode*3", "mysql", "kafka"]
+  },
+  "suites": [
+    {
+      "name": "P4-7 API E2E（test_p4_7_e2e.py）",
+      "passed": 41, "failed": 0,
+      "detail_file": "results/p4_7_api_e2e_results.json",
+      "covers": "认证链(5)/图书与三类搜索(5)/行为采集幂等与状态一致(10)/推荐更新闭环(6)/异常恢复(5)/安全与一致性(8)/性能采样(1) + API重启/Worker重启恢复"
+    },
+    {
+      "name": "P4-7 真实浏览器 UI E2E（web/test_p4_7_ui.cjs，Chrome headless）",
+      "passed": 13, "failed": 0,
+      "detail_file": "bigdata-lab/web/results/p4_7_ui_results.json",
+      "covers": "首页/注册/刷新会话保持/书名搜索/作者搜索/ISBN搜索/评分/收藏/改评分/动态推荐来源展示/登出拒绝/登出持久/重登录"
+    },
+    {
+      "name": "数据库短暂不可用恢复（test_p4_7_db_outage_recovery.py）",
+      "passed": 1, "failed": 0,
+      "detail": "docker pause mysql → API 挂起不崩溃 → unpause → API HTTP 200 → Worker 继续处理任务 success（无损方式，未对生产数据破坏性注入）"
+    },
+    {
+      "name": "P4-7 资产审计与测试数据清理（test_p4_7_asset_audit.py）",
+      "passed": 1, "failed": 0,
+      "detail_file": "results/p4_7_asset_integrity.json",
+      "covers": "P4-3 两批次 940400/706120 不变、旧12表 unchanged、P1/P2/P3 四文件哈希不变、59 checkpoint/15 登记哈希一致、dynamic online_usable=0、7 个测试账号清理至 0 残留"
+    },
+    {
+      "name": "历史回归：test_p4_5.py（含 P4-4 26 项）",
+      "passed": 44, "failed": 0,
+      "note": "需先 docker stop worker 容器（常驻 Worker 与测试 subprocess Worker 竞争任务）"
+    },
+    { "name": "历史回归：test_p4_5_1.py", "passed": 38, "failed": 0, "note": "同上" },
+    { "name": "历史回归：test_metrics_p4_5_1.py", "passed": 10, "failed": 0 },
+    { "name": "历史回归：test_p4_6_e2e.py（API E2E 19 项）", "passed": 19, "failed": 0 }
+  ],
+  "totals": { "passed": 167, "failed": 0 },
+  "unverified": [
+    "HTTPS 部署下 secure Cookie 行为（本地无 HTTPS 环境，COOKIE_SECURE 配置项已就绪，标注未验证）",
+    "大规模压力测试（任务书明确不要求）"
+  ],
+  "perf": {
+    "api_mem": "34.2MiB / 512MiB（未加载 torch）",
+    "worker_mem": "209.5MiB / 1GiB（仅 numpy+pymysql）",
+    "mysql_mem": "315.6MiB / 1GiB",
+    "frontend_mem": "22.3MiB / 256MiB",
+    "search_response": "2.15-2.30s（kw=Harry 全表 LIKE，270,930 书）",
+    "book_list_response": "2.24-2.35s",
+    "rec_query_response": "0.01s（读已生成批次）",
+    "task_processing": "4.2-6.2s（事件提交→批次 ready，含 Worker 领取与语义排序）"
+  },
+  "fixes_in_p4_7": [
+    "auth_api.py 令牌严格模式：INTERNAL_API_TOKEN 未配置时默认拒绝（fail-closed），仅显式 INTERNAL_API_LEGACY_MODE=1 才启用遗留免认证",
+    "auth_api.py Cookie secure 改为 COOKIE_SECURE 环境变量可配（HTTPS 部署置 true）",
+    "recommendation_worker.py STALE_SECONDS 900→60：Worker 中断遗留的 processing 任务 60s 后自动回收重跑（E2 重启恢复实测生效）",
+    "compose.yaml 透传 COOKIE_SECURE / INTERNAL_API_LEGACY_MODE；.env 显式 SESSION_TTL_HOURS=24",
+    "test_p4_5.py / test_p4_5_1.py 快照事务 commit 修复（REPEATABLE READ 快照导致 Worker 独立进程写入不可见）"
+  ],
+  "test_execution_notes": [
+    "运行 P4-5/P4-5.1 回归前需 docker stop bdprac-20261206-worker-1，避免容器常驻 Worker 与测试 subprocess Worker 竞争 outbox 任务（P4-7 实测发现并记录）；本套件 test_p4_7_e2e.py 必须在 Worker 运行时执行"
+  ]
+}

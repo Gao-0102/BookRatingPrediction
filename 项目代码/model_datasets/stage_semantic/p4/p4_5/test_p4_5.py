@@ -327,6 +327,9 @@ def main():
         run_worker()
         import time as _t
         _t.sleep(1.1)  # next_retry_at=+1s
+    # P4-7：Worker 是独立进程写库；本连接处于 REPEATABLE READ 快照事务，
+    # 必须 commit 结束当前快照后才能读到 Worker 写入的最新状态
+    conn.commit()
     cur.execute("SELECT status, retry_count, payload_json FROM t_event_outbox "
                 "WHERE event_id='p45t_fail1'")
     row = cur.fetchone()

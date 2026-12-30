@@ -390,6 +390,8 @@ def m1_merged(cur):
     for _ in range(3):
         run_worker()
         time.sleep(1.1)
+    # P4-7：Worker 为独立进程；本连接快照事务需 commit 后才能读到其写入
+    _conn().commit()
     cur.execute("UPDATE t_user_interest SET top_interest_json='{}' "
                 "WHERE user_id=%s AND user_id_type='bx_user_id'", (uf,))
     st, resp = call("GET", "/api/recommendation-tasks/rec_p451t_m2a")

@@ -47,12 +47,12 @@ bigdata-lab/
 ## 4. 环境启动与验证（关键命令）
 
 ```bash
-# 启动全部服务（必须双 compose 文件叠加 + 项目名，缺一不可）
+# 启动全部服务（必须双 compose 文件叠加 + 项目名 + web profile，缺一不可）
+# P4-6 起动态推荐闭环（api/worker/frontend）都在 web profile 下
 cd bigdata-lab
-docker compose -f compose.yaml -f compose.host.yaml -p bdprac-20261206 up -d
+docker compose -f compose.yaml -f compose.host.yaml -p bdprac-20261206 --profile web up -d
 
-# 状态检查：7 个基础容器（namenode + datanode×3 + mysql + kafka + workspace）
-# 阶段8 另有 api、frontend 两个容器（--profile web）
+# 状态检查：10 个容器（7 基础 + api + worker + frontend）
 docker ps --filter "name=bdprac" --format "table {{.Names}}\t{{.Status}}"
 
 # 验证前端与后端
@@ -102,7 +102,14 @@ curl http://127.0.0.1:18000/api/summary     # 后端 FastAPI（/docs 有接口�
   - 顺手修复：GET /api/books 搜索过滤从未生效的 %s='' 恒真 bug（kw=Harry 从 27 万→834 条）
   - 测试：API E2E 19/19（含 18 项任务书流程）+ 浏览器 UI E2E 11/11（playwright-core+Chrome）+ P4-5 回归 44/44 + P4-5.1 38/38 + 指标 10/10；历史资产零破坏（P4-3 批次/旧 12 表/P1–P3 哈希）
   - 报告：`p4/p4_6/reports/p4_6_implementation_report.md`；纪律：验收通过才进 P4-7，不得自行推进
-- 🔜 待办：P4-6 人工验收 → P4-7（集成测试/安全审计/最终验收）；阶段 9 集成测试与部署；阶段 10 文档与答辩
+- 🔜 待办：P4-6/P4-7 人工最终验收 → 阶段 9 集成测试与部署 → 阶段 10 文档与答辩
+- ✅ **P4-7 全系统集成测试与最终验收已完成（2026-12-30），当前停在 P4-7 待人工最终验收**：
+  - 正式启动命令已修正为 `docker compose ... --profile web up -d`（worker 必需，见 §4）
+  - 安全收紧：INTERNAL_API_TOKEN 未配置时 BX 内部身份接口默认拒绝（fail-closed，遗留免认证需显式 INTERNAL_API_LEGACY_MODE=1）；Cookie secure 改为 COOKIE_SECURE 环境变量可配（HTTPS 部署置 true）；.env 显式 SESSION_TTL_HOURS
+  - Worker 恢复收紧：processing 卡死回收阈值 900s→60s（容器重启遗留任务 60s 内自动回收重跑，实测生效）
+  - 测试：P4-7 API E2E 41/41 + 真实浏览器 UI E2E 13/13 + DB 中断恢复验证 + 资产审计（P4-3 批次/旧 12 表/P1–P3 哈希/59 checkpoint 哈希全部 unchanged，dynamic online_usable=0 保持）+ 历史回归 44/38/10/19 全过；7 个 p46/p47 测试账号清理至 0 残留；合计 167 项通过
+  - 执行约定：P4-5/P4-5.1 回归前需 `docker stop bdprac-20261206-worker-1`（容器 Worker 与测试 subprocess Worker 竞争任务）；P4-6/P4-7 E2E 则需 Worker 运行中
+  - 交付物：`p4/p4_7/reports/p4_7_final_acceptance_report.md` + `p4_7_deployment_guide.md` + `results/p4_7_test_results.json` + `results/p4_7_asset_integrity.json`
 - 💬 评估结论（2026-12-29，v2 泄漏修正后）：动态语义离线 Hit@20=0.1467 低于热门基线 0.2967（v1 口径 0.3000，泄漏小幅度抬高基线已修正；v1 报告的"平均命中 2.10"为笔误，实际 0.21），后续方向是语义分 + 热门先验融合，而非替换
 
 ## 8. 文档与代码同步约定
@@ -128,7 +135,8 @@ curl http://127.0.0.1:18000/api/summary     # 后端 FastAPI（/docs 有接口�
 | P4-5 | 行为驱动动态推荐闭环（POST /api/events → 兴趣聚合 → Outbox → 宿主机 Worker → 新批次 → API 可查，43/43 测试） | `p4/p4_5/reports/` |
 | P4-5.1 | 核心正确性定点修复（状态型收藏/评分 t_user_book_state、并发 ODKU 防死锁、Outbox merged、负向兴趣 λ=0.5、评估 v2 泄漏修正；38+43+26+10 测试全过） | `p4/p4_5/reports/p4_5_1_fix_report.md` |
 | P4-6 | Vue 前端接入 + 用户认证/身份隔离 + Worker 服务化（迁移 004 会话表；/api/auth/*；行为接口只认会话身份，BX 身份需内部令牌；compose worker 服务；API E2E 19 + UI E2E 11 + 回归 44/38/10 全过） | `p4/p4_6/reports/p4_6_implementation_report.md` |
+| P4-7 | 全系统集成测试与最终验收（正式启动命令含 --profile web；令牌 fail-closed 收紧；Worker 恢复 900s→60s；API E2E 41 + 浏览器 UI E2E 13 + DB 中断恢复 + 资产审计全 unchanged + 测试数据清理至 0；合计 167 项通过） | `p4/p4_7/reports/p4_7_final_acceptance_report.md` |
 
-- **关键事实**：动态模型 `rec.semantic_dynamic` 状态 evaluated/registered（离线 Hit@20=0.147 未过热门基线 0.300，不声称优于基线）；search 事件经书名/作者 LOCATE 匹配映射为图书兴趣（不在容器装 MiniLM）；Worker 在宿主机跑 `python p4/p4_5/recommendation_worker.py --loop`（仅 numpy）；MySQL 新增 10 张 `t_*` 表；测试用户 888801–888805/p45_test_platform 为隔离数据。
+- **关键事实**：动态模型 `rec.semantic_dynamic` 状态 evaluated/registered（离线 Hit@20=0.147 未过热门基线 0.300，不声称优于基线）；search 事件经书名/作者 LOCATE 匹配映射为图书兴趣（不在容器装 MiniLM）；Worker 已服务化为容器 `bdprac-worker`（`--loop 5`，仅 numpy；本地调试仍可宿主机 `python p4/p4_5/recommendation_worker.py --loop`）；MySQL 新增 10 张 `t_*` 表；P4-5 隔离测试用户 888801–888805/p45_test_platform 为设计保留数据（p46/p47 测试账号验收后已清理）。
 - **需求/设计/评估三份正式文档**在 `docs/图书个性化推荐*.md`（V1.1）。
 - `p4/p4_5/test_p4_5.py` 一键回归（43 项，含 P4-4 回归与历史哈希校验）；MySQL 库 `practicum`，凭据 `bigdata-lab/.env`。

@@ -1,0 +1,265 @@
+{
+  "p4_3_batches": {
+    "popularity_3f031fe4": {
+      "item_count": 940400,
+      "t_rec_item_rows": 940400,
+      "expected_item_count": 940400
+    },
+    "semantic_static_c2c1dc74": {
+      "item_count": 706120,
+      "t_rec_item_rows": 706120,
+      "expected_item_count": 706120
+    },
+    "unchanged": true
+  },
+  "old_12_tables": {
+    "tables": {
+      "batch_stats": {
+        "rows_before": 3,
+        "rows_now": 3,
+        "unchanged": true
+      },
+      "bx_books_clean": {
+        "rows_before": 270930,
+        "rows_now": 270930,
+        "unchanged": true
+      },
+      "bx_ratings_clean": {
+        "rows_before": 383793,
+        "rows_now": 383793,
+        "unchanged": true
+      },
+      "bx_replay_stats": {
+        "rows_before": 39,
+        "rows_now": 39,
+        "unchanged": true
+      },
+      "bx_users_clean": {
+        "rows_before": 278189,
+        "rows_now": 278189,
+        "unchanged": true
+      },
+      "etl_metrics": {
+        "rows_before": 27,
+        "rows_now": 27,
+        "unchanged": true
+      },
+      "feat_books": {
+        "rows_before": 7312,
+        "rows_now": 7312,
+        "unchanged": true
+      },
+      "model_metrics": {
+        "rows_before": 10,
+        "rows_now": 10,
+        "unchanged": true
+      },
+      "ol_books_clean": {
+        "rows_before": 2443,
+        "rows_now": 2443,
+        "unchanged": true
+      },
+      "stream_stats": {
+        "rows_before": 3,
+        "rows_now": 3,
+        "unchanged": true
+      },
+      "t_recommendation": {
+        "rows_before": 33050,
+        "rows_now": 33050,
+        "unchanged": true
+      },
+      "t_user_profile": {
+        "rows_before": 68089,
+        "rows_now": 68089,
+        "unchanged": true
+      }
+    },
+    "unchanged": true,
+    "diff": []
+  },
+  "p1p2p3_files": {
+    "files": {
+      "P1_book_embeddings.npy": {
+        "sha256_prefix": "bfc9fb11",
+        "expected_prefix": "bfc9fb11",
+        "exists": true,
+        "unchanged": true
+      },
+      "P2_user_semantic_embeddings.npy": {
+        "sha256_prefix": "48e9d3b7",
+        "expected_prefix": "48e9d3b7",
+        "exists": true,
+        "unchanged": true
+      },
+      "P2_semantic_recommendations_top20.csv": {
+        "sha256_prefix": "fd023a5d",
+        "expected_prefix": "fd023a5d",
+        "exists": true,
+        "unchanged": true
+      },
+      "stage5_train_positive.csv": {
+        "sha256_prefix": "eb9f8c1f",
+        "expected_prefix": "eb9f8c1f",
+        "exists": true,
+        "unchanged": true
+      }
+    },
+    "unchanged": true
+  },
+  "checkpoints": {
+    "count": 59,
+    "sample": [
+      "stage3_text\\models\\mlp_E1_strict.pt",
+      "stage3_text\\models\\mlp_E2m_tfidf_svd.pt",
+      "stage4_ncf\\models\\ncf_best.pt",
+      "stage5_lightgcn\\checkpoints\\bpr_mf_best_val.pt",
+      "stage5_lightgcn\\checkpoints\\bpr_mf_final.pt",
+      "stage5_lightgcn\\checkpoints\\lightgcn_best_val.pt",
+      "stage5_lightgcn\\checkpoints\\lightgcn_final.pt",
+      "stage6_mcclk\\training_v2_1\\runs\\fairness_E2_epoch1\\best_checkpoint.pt",
+      "stage6_mcclk\\training_v2_1\\runs\\fairness_E2_epoch1\\last_checkpoint.pt",
+      "stage6_mcclk\\training_v2_1\\runs\\formal\\E1_MCCLK_BCE\\grid\\lr0.001_reg0.0001\\best_checkpoint.pt"
+    ]
+  },
+  "checkpoint_hash_check": {
+    "checked": 15,
+    "ok": [
+      "book_quality.mlp_b",
+      "book_quality.mlp_e1_strict",
+      "book_quality.mlp_e2m_tfidf_svd",
+      "book_quality.ridge_b",
+      "book_quality.ridge_e1_strict",
+      "rating.ncf_neumf",
+      "rec.bpr_mf",
+      "rec.itemknn",
+      "rec.lightgcn",
+      "rec.mcclk_e1",
+      "rec.mcclk_e2",
+      "rec.mcclk_e4",
+      "rec.mcclk_e5",
+      "rec.semantic_p2_top20",
+      "semantic.encoder_minilm"
+    ],
+    "mismatch": []
+  },
+  "model_registry": {
+    "book_quality.mlp_b": {
+      "version": "v1.0.0-stage2",
+      "offline_usable": false,
+      "online_usable": false
+    },
+    "book_quality.mlp_e1_strict": {
+      "version": "v1.0.0-stage3",
+      "offline_usable": false,
+      "online_usable": false
+    },
+    "book_quality.mlp_e2m_tfidf_svd": {
+      "version": "v1.0.0-stage3",
+      "offline_usable": false,
+      "online_usable": false
+    },
+    "book_quality.ridge_b": {
+      "version": "v1.0.0-stage2",
+      "offline_usable": false,
+      "online_usable": false
+    },
+    "book_quality.ridge_e1_strict": {
+      "version": "v1.0.0-stage3",
+      "offline_usable": false,
+      "online_usable": false
+    },
+    "book_quality.ridge_e2_tfidf": {
+      "version": "v1.0.0-stage3",
+      "offline_usable": false,
+      "online_usable": false
+    },
+    "rating.bias": {
+      "version": "v1.0.0-stage4",
+      "offline_usable": false,
+      "online_usable": false
+    },
+    "rating.ncf_neumf": {
+      "version": "v1.0.0-stage4",
+      "offline_usable": false,
+      "online_usable": false
+    },
+    "rec.bpr_mf": {
+      "version": "v1.0.0-stage5",
+      "offline_usable": false,
+      "online_usable": false
+    },
+    "rec.itemknn": {
+      "version": "v1.0.0-stage5",
+      "offline_usable": false,
+      "online_usable": false
+    },
+    "rec.lightgcn": {
+      "version": "v1.0.0-stage5",
+      "offline_usable": true,
+      "online_usable": false
+    },
+    "rec.mcclk_e1": {
+      "version": "v2.1.0-stage6-e1",
+      "offline_usable": false,
+      "online_usable": false
+    },
+    "rec.mcclk_e2": {
+      "version": "v2.1.0-stage6-e2",
+      "offline_usable": false,
+      "online_usable": false
+    },
+    "rec.mcclk_e4": {
+      "version": "v2.1.0-stage6-e4",
+      "offline_usable": false,
+      "online_usable": false
+    },
+    "rec.mcclk_e5": {
+      "version": "v2.1.0-stage6-e5",
+      "offline_usable": false,
+      "online_usable": false
+    },
+    "rec.popularity": {
+      "version": "v1.0.0-legacy",
+      "offline_usable": true,
+      "online_usable": false
+    },
+    "rec.semantic_dynamic": {
+      "version": "v1.0.0-p4dynamic",
+      "offline_usable": true,
+      "online_usable": false
+    },
+    "rec.semantic_p2_top20": {
+      "version": "v1.0.0-p2",
+      "offline_usable": true,
+      "online_usable": false
+    },
+    "semantic.encoder_minilm": {
+      "version": "v1.0.0-p1",
+      "offline_usable": true,
+      "online_usable": false
+    },
+    "strategy.e3_hybrid": {
+      "version": "v1.0.0-p3",
+      "offline_usable": false,
+      "online_usable": false
+    },
+    "_dynamic_status_ok": true
+  },
+  "test_cleanup": {
+    "users_before": 7,
+    "usernames": [
+      "p46e2e611796",
+      "p47dbout612749",
+      "p47e2e612074",
+      "p47e2e612090",
+      "p47e2e612214",
+      "p47e2e612461",
+      "p47ui609944"
+    ],
+    "users_after": 0,
+    "outbox_left": 0,
+    "cleaned": true
+  },
+  "_overall_ok": true
+}

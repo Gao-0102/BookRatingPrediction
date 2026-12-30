@@ -57,7 +57,9 @@ MODEL_ID = "rec.semantic_dynamic"
 MODEL_VERSION = "v1.0.0-p4dynamic"
 SOURCE_DATA = "p1_book_embeddings(36,044×384) + t_user_interest(behavior_events)"
 TOP_K_DEFAULT = 20
-STALE_SECONDS = 900
+# processing 卡死回收阈值（P4-7 收紧）：单任务正常处理为秒级，60s 未完成
+# 视为 Worker 中断遗留（如容器重启杀进程），回收重跑避免任务长时间悬挂
+STALE_SECONDS = 60
 # P4-5.1 修复四：负向兴趣系数（配置参数；本轮不做大规模搜索，仅取缺省 0.5）
 NEG_LAMBDA_DEFAULT = 0.5
 

@@ -18,8 +18,9 @@
 - bx_user_id 属于 BX 历史数据集 ID 空间，仅限可信内部流程使用：
   请求必须携带 X-Internal-Token 且与环境变量 INTERNAL_API_TOKEN 匹配
   （internal 模式）；该令牌通过 bigdata-lab/.env 注入，不进代码/文档。
-  未设置 INTERNAL_API_TOKEN 时视为本地遗留模式（P4-5 内部测试兼容），
-  启动时在日志中告警。
+  未设置 INTERNAL_API_TOKEN 时默认拒绝（fail-closed，P4-7 收紧）；
+  仅显式 INTERNAL_API_LEGACY_MODE=1 才进入本地遗留测试模式，启动时在
+  日志中告警。
 - 平台用户与 BX 历史用户不做任何自动映射；普通平台用户不可能通过本
   API 伪造 BX 用户行为。
 """
@@ -61,12 +62,15 @@ def _internal_token() -> str | None:
 def is_internal_request(request: Request) -> bool:
     """内部可信调用判定：X-Internal-Token 与环境变量匹配。
 
-    INTERNAL_API_TOKEN 未配置时为本地遗留模式（返回 True）——供 P4-5
-    既有内部测试与本地单机部署使用；生产/多人环境必须配置该令牌。
+    P4-7 正式运行模式（默认，安全优先）：
+    - INTERNAL_API_TOKEN 已配置：请求必须携带匹配的 X-Internal-Token。
+    - INTERNAL_API_TOKEN 未配置：默认拒绝（fail-closed），不再自动免认证
+      放行。仅当显式设置 INTERNAL_API_LEGACY_MODE=1（P4-5 本地内部测试
+      专用开关）时才退回遗留免认证模式，且该模式绝不能用于正式运行。
     """
     expected = _internal_token()
     if not expected:
-        return True
+        return os.environ.get("INTERNAL_API_LEGACY_MODE", "").strip() == "1"
     supplied = request.headers.get("X-Internal-Token") or ""
     return hmac.compare_digest(supplied, expected)
 
@@ -278,8 +282,11 @@ def me(request: Request):
 
 
 def _set_session_cookie(response: Response, token: str):
+    # P4-7：secure 属性由环境变量 COOKIE_SECURE 配置（HTTPS 部署置 true），
+    # 本地 HTTP 环境保持 false；不以硬编码方式牺牲任一环境的安全性
+    secure = os.environ.get("COOKIE_SECURE", "").strip().lower() in ("1", "true", "yes")
     response.set_cookie(
         SESSION_COOKIE, token,
         max_age=SESSION_TTL_HOURS * 3600,
-        httponly=True, samesite="lax", secure=False,  # 本地 HTTP 部署；HTTPS 环境应置 True
+        httponly=True, samesite="lax", secure=secure,
         path="/")

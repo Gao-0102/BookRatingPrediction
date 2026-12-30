@@ -535,3 +535,531 @@
 [2026-12-30 04:17:45.132792] assets loaded in 0.4s (books=36044, popular=95591)
 [2026-12-30 04:17:45.306767] task rec_p451t_u3 -> batch 7243cb31 mode=semantic_interest items=20
 [2026-12-30 04:17:45.307913] worker exit (--once)
+[2026-12-30 06:06:36.767659] worker start pid=36192 once=True
+[2026-12-30 06:06:37.330100] assets loaded in 0.6s (books=36044, popular=95591)
+[2026-12-30 06:06:37.508837] task rec_p45t_b2 -> batch 2cc4513c mode=semantic_interest items=20
+[2026-12-30 06:06:37.629207] task rec_p45t_a9p -> batch 2da2445d mode=semantic_interest items=20
+[2026-12-30 06:06:37.748683] task rec_p45t_a12 -> batch 5b1a0786 mode=semantic_interest items=20
+[2026-12-30 06:06:37.859313] task rec_p45t_a5 -> batch 8b432570 mode=popular_fallback items=20
+[2026-12-30 06:06:37.967181] task rec_p45t_a4 -> batch 330edd89 mode=semantic_interest items=20
+[2026-12-30 06:06:37.969511] worker exit (--once)
+[2026-12-30 06:06:38.506266] worker start pid=40544 once=True
+[2026-12-30 06:06:38.914499] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:06:39.073506] task rec_p45t_c3b -> batch 8b20fe43 mode=semantic_interest items=20
+[2026-12-30 06:06:39.074109] worker exit (--once)
+[2026-12-30 06:06:39.492966] worker start pid=44388 once=True
+[2026-12-30 06:06:39.904784] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:06:39.934587] worker exit (--once)
+[2026-12-30 06:06:41.430082] worker start pid=41732 once=True
+[2026-12-30 06:06:41.826370] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:06:41.856766] worker exit (--once)
+[2026-12-30 06:06:43.294411] worker start pid=34212 once=True
+[2026-12-30 06:06:43.675774] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:06:43.699919] worker exit (--once)
+[2026-12-30 06:06:45.252061] worker start pid=20260 once=True
+[2026-12-30 06:06:45.712356] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:06:45.736909] requeued stale processing task #710
+[2026-12-30 06:06:45.912098] task rec_p45t_c5 -> batch bdf27e98 mode=semantic_interest items=20
+[2026-12-30 06:06:45.913679] worker exit (--once)
+[2026-12-30 06:07:25.934027] worker start pid=20564 once=True
+[2026-12-30 06:07:26.464887] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:07:26.655109] task rec_p45t_b2 -> batch ae7f818e mode=semantic_interest items=20
+[2026-12-30 06:07:26.788001] task rec_p45t_a9p -> batch 1342b632 mode=semantic_interest items=20
+[2026-12-30 06:07:26.789101] worker exit (--once)
+[2026-12-30 06:07:27.403878] worker start pid=42752 once=True
+[2026-12-30 06:07:27.912295] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:07:28.082734] task rec_p45t_c3b -> batch 70d9b8c6 mode=semantic_interest items=20
+[2026-12-30 06:07:28.083838] worker exit (--once)
+[2026-12-30 06:07:28.513039] worker start pid=44288 once=True
+[2026-12-30 06:07:28.926283] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:07:28.983427] task rec_p45t_fail1 attempt 1 -> pending: 'payload missing user_id/user_id_type'
+[2026-12-30 06:07:28.984448] worker exit (--once)
+[2026-12-30 06:07:30.424794] worker start pid=40788 once=True
+[2026-12-30 06:07:30.856928] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:07:30.881656] worker exit (--once)
+[2026-12-30 06:07:32.319241] worker start pid=15512 once=True
+[2026-12-30 06:07:32.713455] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:07:32.740149] worker exit (--once)
+[2026-12-30 06:07:34.248869] worker start pid=36104 once=True
+[2026-12-30 06:07:34.631079] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:07:34.656353] requeued stale processing task #723
+[2026-12-30 06:07:34.794054] task rec_p45t_c5 -> batch 00ceb209 mode=semantic_interest items=20
+[2026-12-30 06:07:34.795073] worker exit (--once)
+[2026-12-30 06:09:08.946026] worker start pid=19820 once=True
+[2026-12-30 06:09:09.428284] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:09:09.456446] worker exit (--once)
+[2026-12-30 06:09:32.548060] worker start pid=13328 once=True
+[2026-12-30 06:09:33.030480] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:09:33.172589] task rec_p45t_b2 -> batch ab8c2528 mode=semantic_interest items=20
+[2026-12-30 06:09:33.266689] task rec_p45t_a9p -> batch 53a2ab46 mode=semantic_interest items=20
+[2026-12-30 06:09:33.370823] task rec_p45t_a12 -> batch 199fb8ee mode=semantic_interest items=20
+[2026-12-30 06:09:33.372337] worker exit (--once)
+[2026-12-30 06:09:33.884928] worker start pid=43200 once=True
+[2026-12-30 06:09:34.359031] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:09:34.495221] task rec_p45t_c3b -> batch 1c9aa4da mode=semantic_interest items=20
+[2026-12-30 06:09:34.496805] worker exit (--once)
+[2026-12-30 06:09:34.946818] worker start pid=18556 once=True
+[2026-12-30 06:09:35.453157] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:09:35.503751] task rec_p45t_fail1 attempt 1 -> pending: 'payload missing user_id/user_id_type'
+[2026-12-30 06:09:35.505549] worker exit (--once)
+[2026-12-30 06:09:37.027984] worker start pid=8872 once=True
+[2026-12-30 06:09:37.463094] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:09:37.491094] worker exit (--once)
+[2026-12-30 06:09:38.943830] worker start pid=32480 once=True
+[2026-12-30 06:09:39.357115] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:09:39.386376] worker exit (--once)
+[2026-12-30 06:09:40.957222] worker start pid=38044 once=True
+[2026-12-30 06:09:41.424184] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:09:41.452176] requeued stale processing task #736
+[2026-12-30 06:09:41.567007] task rec_p45t_c5 -> batch 80fb57a6 mode=semantic_interest items=20
+[2026-12-30 06:09:41.569432] worker exit (--once)
+[2026-12-30 06:10:33.644343] worker start pid=22336 once=True
+[2026-12-30 06:10:34.165755] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:10:34.306802] task rec_p45t_b2 -> batch 06239e69 mode=semantic_interest items=20
+[2026-12-30 06:10:34.400561] task rec_p45t_a9p -> batch 6e55d671 mode=semantic_interest items=20
+[2026-12-30 06:10:34.487755] task rec_p45t_a12 -> batch a5824ccd mode=semantic_interest items=20
+[2026-12-30 06:10:34.554095] task rec_p45t_a5 -> batch 37257e33 mode=popular_fallback items=20
+[2026-12-30 06:10:34.555255] worker exit (--once)
+[2026-12-30 06:10:35.115252] worker start pid=2212 once=True
+[2026-12-30 06:10:35.619985] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:10:35.760608] task rec_p45t_c3b -> batch 195ed14e mode=semantic_interest items=20
+[2026-12-30 06:10:35.761139] worker exit (--once)
+[2026-12-30 06:10:36.231271] worker start pid=37544 once=True
+[2026-12-30 06:10:36.677857] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:10:36.730315] task rec_p45t_fail1 attempt 1 -> pending: 'payload missing user_id/user_id_type'
+[2026-12-30 06:10:36.731557] worker exit (--once)
+[2026-12-30 06:10:38.182449] worker start pid=45684 once=True
+[2026-12-30 06:10:38.638789] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:10:38.703728] task rec_p45t_fail1 attempt 2 -> pending: 'payload missing user_id/user_id_type'
+[2026-12-30 06:10:38.705266] worker exit (--once)
+[2026-12-30 06:10:40.236967] worker start pid=18296 once=True
+[2026-12-30 06:10:40.759373] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:10:40.811964] task rec_p45t_fail1 attempt 3 -> failed: 'payload missing user_id/user_id_type'
+[2026-12-30 06:10:40.813362] worker exit (--once)
+[2026-12-30 06:10:42.436462] worker start pid=32660 once=True
+[2026-12-30 06:10:42.929378] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:10:42.960153] worker exit (--once)
+[2026-12-30 06:11:29.039310] worker start pid=38556 once=True
+[2026-12-30 06:11:29.519489] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:11:29.666777] task rec_p45t_b2 -> batch 609507f9 mode=semantic_interest items=20
+[2026-12-30 06:11:29.753556] task rec_p45t_a9p -> batch 2ced01f7 mode=semantic_interest items=20
+[2026-12-30 06:11:29.838900] task rec_p45t_a12 -> batch 491eaf79 mode=semantic_interest items=20
+[2026-12-30 06:11:29.839771] worker exit (--once)
+[2026-12-30 06:11:30.291038] worker start pid=43740 once=True
+[2026-12-30 06:11:30.759951] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:11:30.897783] task rec_p45t_c3b -> batch 18d99f9d mode=semantic_interest items=20
+[2026-12-30 06:11:30.899382] worker exit (--once)
+[2026-12-30 06:11:31.343429] worker start pid=42512 once=True
+[2026-12-30 06:11:31.826926] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:11:31.876705] task rec_p45t_fail1 attempt 1 -> pending: 'payload missing user_id/user_id_type'
+[2026-12-30 06:11:31.878308] worker exit (--once)
+[2026-12-30 06:11:33.449894] worker start pid=31388 once=True
+[2026-12-30 06:11:33.956309] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:11:33.985258] worker exit (--once)
+[2026-12-30 06:11:35.462561] worker start pid=43256 once=True
+[2026-12-30 06:11:35.896305] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:11:35.934283] worker exit (--once)
+[2026-12-30 06:11:37.451428] worker start pid=44204 once=True
+[2026-12-30 06:11:37.882038] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:11:37.919910] requeued stale processing task #762
+[2026-12-30 06:11:38.033525] task rec_p45t_c5 -> batch 4d4a97d8 mode=semantic_interest items=20
+[2026-12-30 06:11:38.035031] worker exit (--once)
+[2026-12-30 06:12:32.027183] worker start pid=45156 once=True
+[2026-12-30 06:12:32.481522] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:12:32.536258] task rec_p45t_dbg attempt 1 -> pending: 'payload missing user_id/user_id_type'
+[2026-12-30 06:12:32.537521] worker exit (--once)
+[2026-12-30 06:12:34.086755] worker start pid=41584 once=True
+[2026-12-30 06:12:34.592213] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:12:34.624611] worker exit (--once)
+[2026-12-30 06:12:36.192289] worker start pid=36992 once=True
+[2026-12-30 06:12:36.656932] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:12:36.685437] worker exit (--once)
+[2026-12-30 06:13:40.409235] worker start pid=6172 once=True
+[2026-12-30 06:13:40.914362] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:13:40.971392] task rec_p45t_dbg attempt 2 -> pending: 'payload missing user_id/user_id_type'
+[2026-12-30 06:13:40.972990] worker exit (--once)
+[2026-12-30 06:14:06.121002] worker start pid=41248 once=True
+[2026-12-30 06:14:06.600027] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:14:06.651523] task rec_p45t_dbg attempt 1 -> pending: 'payload missing user_id/user_id_type'
+[2026-12-30 06:14:06.652100] worker exit (--once)
+[2026-12-30 06:14:08.168126] worker start pid=40724 once=True
+[2026-12-30 06:14:08.631895] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:14:08.690674] task rec_p45t_dbg attempt 2 -> pending: 'payload missing user_id/user_id_type'
+[2026-12-30 06:14:08.691811] worker exit (--once)
+[2026-12-30 06:14:10.206567] worker start pid=43720 once=True
+[2026-12-30 06:14:10.689204] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:14:10.750409] task rec_p45t_dbg attempt 3 -> failed: 'payload missing user_id/user_id_type'
+[2026-12-30 06:14:10.752533] worker exit (--once)
+[2026-12-30 06:14:41.169535] worker start pid=35888 once=True
+[2026-12-30 06:14:41.671871] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:14:41.844754] task rec_p45t_b2 -> batch d7a88ec1 mode=semantic_interest items=20
+[2026-12-30 06:14:41.966937] task rec_p45t_a9p -> batch 883b2fa4 mode=semantic_interest items=20
+[2026-12-30 06:14:42.081500] task rec_p45t_a12 -> batch 8b4f458e mode=semantic_interest items=20
+[2026-12-30 06:14:42.166468] task rec_p45t_a5 -> batch 25200b86 mode=popular_fallback items=20
+[2026-12-30 06:14:42.166981] worker exit (--once)
+[2026-12-30 06:14:42.681617] worker start pid=43620 once=True
+[2026-12-30 06:14:43.135846] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:14:43.312054] task rec_p45t_c3b -> batch 64fba632 mode=semantic_interest items=20
+[2026-12-30 06:14:43.313650] worker exit (--once)
+[2026-12-30 06:14:43.780074] worker start pid=37316 once=True
+[2026-12-30 06:14:44.255981] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:14:44.282617] worker exit (--once)
+[2026-12-30 06:14:45.896023] worker start pid=40176 once=True
+[2026-12-30 06:14:46.472926] assets loaded in 0.6s (books=36044, popular=95591)
+[2026-12-30 06:14:46.499150] worker exit (--once)
+[2026-12-30 06:14:48.183644] worker start pid=7840 once=True
+[2026-12-30 06:14:48.732606] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:14:48.763311] worker exit (--once)
+[2026-12-30 06:14:50.454823] worker start pid=4708 once=True
+[2026-12-30 06:14:50.969540] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:14:51.006004] requeued stale processing task #779
+[2026-12-30 06:14:51.154516] task rec_p45t_c5 -> batch 92b9b884 mode=semantic_interest items=20
+[2026-12-30 06:14:51.156037] worker exit (--once)
+[2026-12-30 06:15:26.077924] worker start pid=27664 once=True
+[2026-12-30 06:15:26.499507] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:15:26.661730] task rec_p451t_m1b -> batch d1c2e3ab mode=semantic_interest items=20
+[2026-12-30 06:15:26.770009] task rec_p451t_c7rb -> batch d51e08e7 mode=semantic_interest items=20
+[2026-12-30 06:15:26.771515] worker exit (--once)
+[2026-12-30 06:15:27.297115] worker start pid=33104 once=True
+[2026-12-30 06:15:27.692381] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:15:27.840432] task rec_p451t_m1c -> batch 2dbc1447 mode=semantic_interest items=20
+[2026-12-30 06:15:27.841940] worker exit (--once)
+[2026-12-30 06:15:28.455769] worker start pid=43148 once=True
+[2026-12-30 06:15:28.872666] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:15:29.032524] task rec_p451t_m2broken attempt 1 -> pending: 'str' object has no attribute 'items'
+[2026-12-30 06:15:29.034033] worker exit (--once)
+[2026-12-30 06:15:30.558088] worker start pid=40948 once=True
+[2026-12-30 06:15:30.987211] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:15:31.015707] worker exit (--once)
+[2026-12-30 06:15:32.572124] worker start pid=18936 once=True
+[2026-12-30 06:15:33.073636] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:15:33.103705] worker exit (--once)
+[2026-12-30 06:15:34.701763] worker start pid=37160 once=True
+[2026-12-30 06:15:35.146756] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:15:35.176633] worker exit (--once)
+[2026-12-30 06:15:35.648360] worker start pid=31296 once=True
+[2026-12-30 06:15:36.114243] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:15:36.142048] worker exit (--once)
+[2026-12-30 06:15:38.008183] worker start pid=46012 once=True
+[2026-12-30 06:15:38.380278] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:15:38.520060] task rec_p451t_n1 -> batch da950ac2 mode=semantic_interest items=20
+[2026-12-30 06:15:38.522124] worker exit (--once)
+[2026-12-30 06:15:39.176629] worker start pid=25356 once=True
+[2026-12-30 06:15:39.571859] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:15:39.735450] task rec_p451t_n2 -> batch 9afbaa82 mode=semantic_interest items=20
+[2026-12-30 06:15:39.736963] worker exit (--once)
+[2026-12-30 06:15:40.409228] worker start pid=18136 once=True
+[2026-12-30 06:15:40.799294] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:15:40.823725] worker exit (--once)
+[2026-12-30 06:15:41.476051] worker start pid=41904 once=True
+[2026-12-30 06:15:41.908183] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:15:42.072811] task rec_p451t_u1 -> batch 504f1a83 mode=semantic_interest items=20
+[2026-12-30 06:15:42.074503] worker exit (--once)
+[2026-12-30 06:15:42.715739] worker start pid=38768 once=True
+[2026-12-30 06:15:43.099376] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:15:43.271940] task rec_p451t_u3 -> batch f543d22e mode=semantic_interest items=20
+[2026-12-30 06:15:43.273509] worker exit (--once)
+[2026-12-30 06:15:58.995767] worker start pid=37720 once=True
+[2026-12-30 06:15:59.375302] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:15:59.562023] task rec_p45t_b2 -> batch 32a7fec2 mode=semantic_interest items=20
+[2026-12-30 06:15:59.696554] task rec_p45t_a9p -> batch 71d50aac mode=semantic_interest items=20
+[2026-12-30 06:15:59.833203] task rec_p45t_a12 -> batch 36ce0248 mode=semantic_interest items=20
+[2026-12-30 06:15:59.927303] task rec_p45t_a5 -> batch 3d6f04ae mode=popular_fallback items=20
+[2026-12-30 06:15:59.929321] worker exit (--once)
+[2026-12-30 06:16:00.500921] worker start pid=24248 once=True
+[2026-12-30 06:16:00.978272] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:16:01.145721] task rec_p45t_c3b -> batch 114a481f mode=semantic_interest items=20
+[2026-12-30 06:16:01.147272] worker exit (--once)
+[2026-12-30 06:16:01.650478] worker start pid=44948 once=True
+[2026-12-30 06:16:02.063563] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:16:02.110145] task rec_p45t_fail1 attempt 1 -> pending: 'payload missing user_id/user_id_type'
+[2026-12-30 06:16:02.111254] worker exit (--once)
+[2026-12-30 06:16:03.749951] worker start pid=43904 once=True
+[2026-12-30 06:16:04.103501] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:16:04.177051] task rec_p45t_fail1 attempt 2 -> pending: 'payload missing user_id/user_id_type'
+[2026-12-30 06:16:04.179574] worker exit (--once)
+[2026-12-30 06:16:05.772870] worker start pid=45664 once=True
+[2026-12-30 06:16:06.166680] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:16:06.225401] task rec_p45t_fail1 attempt 3 -> failed: 'payload missing user_id/user_id_type'
+[2026-12-30 06:16:06.225949] worker exit (--once)
+[2026-12-30 06:16:07.942215] worker start pid=40924 once=True
+[2026-12-30 06:16:08.295020] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:16:08.331512] requeued stale processing task #852
+[2026-12-30 06:16:08.484795] task rec_p45t_c5 -> batch 4cab2da9 mode=semantic_interest items=20
+[2026-12-30 06:16:08.486304] worker exit (--once)
+[2026-12-30 06:16:44.454459] worker start pid=39140 once=True
+[2026-12-30 06:16:44.857237] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:16:45.070212] task rec_p451t_m1b -> batch ecbdf2a6 mode=semantic_interest items=20
+[2026-12-30 06:16:45.198726] task rec_p451t_c7rb -> batch f43a464f mode=semantic_interest items=20
+[2026-12-30 06:16:45.200425] worker exit (--once)
+[2026-12-30 06:16:45.790135] worker start pid=42328 once=True
+[2026-12-30 06:16:46.199301] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:16:46.359811] task rec_p451t_m1c -> batch 8b3ea240 mode=semantic_interest items=20
+[2026-12-30 06:16:46.361720] worker exit (--once)
+[2026-12-30 06:16:46.954163] worker start pid=45696 once=True
+[2026-12-30 06:16:47.349130] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:16:47.391851] worker exit (--once)
+[2026-12-30 06:16:49.016800] worker start pid=39616 once=True
+[2026-12-30 06:16:49.550959] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:16:49.585257] worker exit (--once)
+[2026-12-30 06:16:51.208217] worker start pid=11132 once=True
+[2026-12-30 06:16:51.667130] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:16:51.699331] worker exit (--once)
+[2026-12-30 06:16:53.289072] worker start pid=43980 once=True
+[2026-12-30 06:16:53.676231] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:16:53.703780] worker exit (--once)
+[2026-12-30 06:16:54.146796] worker start pid=17544 once=True
+[2026-12-30 06:16:54.537900] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:16:54.568931] worker exit (--once)
+[2026-12-30 06:16:56.470199] worker start pid=37772 once=True
+[2026-12-30 06:16:56.904158] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:16:57.063291] task rec_p451t_n1 -> batch c9acc05d mode=semantic_interest items=20
+[2026-12-30 06:16:57.065061] worker exit (--once)
+[2026-12-30 06:16:57.697963] worker start pid=44460 once=True
+[2026-12-30 06:16:58.126522] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:16:58.153926] worker exit (--once)
+[2026-12-30 06:16:58.844085] worker start pid=15652 once=True
+[2026-12-30 06:16:59.225166] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:16:59.356593] task rec_p451t_n3 -> batch 6299169d mode=semantic_interest items=20
+[2026-12-30 06:16:59.358624] worker exit (--once)
+[2026-12-30 06:16:59.962241] worker start pid=31284 once=True
+[2026-12-30 06:17:00.362687] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:17:00.478766] task rec_p451t_u1 -> batch afaef784 mode=semantic_interest items=20
+[2026-12-30 06:17:00.480478] worker exit (--once)
+[2026-12-30 06:17:01.151663] worker start pid=5616 once=True
+[2026-12-30 06:17:01.559969] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:17:01.687966] task rec_p451t_u3 -> batch 3cd33636 mode=semantic_interest items=20
+[2026-12-30 06:17:01.689558] worker exit (--once)
+[2026-12-30 06:17:36.083583] worker start pid=41084 once=True
+[2026-12-30 06:17:36.579211] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:17:36.719804] task rec_p45t_b2 -> batch 656369b5 mode=semantic_interest items=20
+[2026-12-30 06:17:36.811450] task rec_p45t_a9p -> batch f7b81fdd mode=semantic_interest items=20
+[2026-12-30 06:17:36.909490] task rec_p45t_a12 -> batch a3f44d52 mode=semantic_interest items=20
+[2026-12-30 06:17:36.975134] task rec_p45t_a5 -> batch 6cd4ee79 mode=popular_fallback items=20
+[2026-12-30 06:17:36.976985] worker exit (--once)
+[2026-12-30 06:17:37.682722] worker start pid=33556 once=True
+[2026-12-30 06:17:38.272109] assets loaded in 0.6s (books=36044, popular=95591)
+[2026-12-30 06:17:38.427136] task rec_p45t_c3b -> batch c9b69851 mode=semantic_interest items=20
+[2026-12-30 06:17:38.430242] worker exit (--once)
+[2026-12-30 06:17:39.059196] worker start pid=43144 once=True
+[2026-12-30 06:17:39.511530] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:17:39.565119] task rec_p45t_fail1 attempt 1 -> pending: 'payload missing user_id/user_id_type'
+[2026-12-30 06:17:39.566914] worker exit (--once)
+[2026-12-30 06:17:41.091662] worker start pid=8580 once=True
+[2026-12-30 06:17:41.515428] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:17:41.562431] task rec_p45t_fail1 attempt 2 -> pending: 'payload missing user_id/user_id_type'
+[2026-12-30 06:17:41.563940] worker exit (--once)
+[2026-12-30 06:17:43.100708] worker start pid=39716 once=True
+[2026-12-30 06:17:43.554735] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:17:43.585511] worker exit (--once)
+[2026-12-30 06:17:45.220140] worker start pid=35420 once=True
+[2026-12-30 06:17:45.648537] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:17:45.673131] requeued stale processing task #925
+[2026-12-30 06:17:45.787275] task rec_p45t_c5 -> batch b60ce064 mode=semantic_interest items=20
+[2026-12-30 06:17:45.788285] worker exit (--once)
+[2026-12-30 06:19:07.603137] worker start pid=38916 once=True
+[2026-12-30 06:19:08.202431] assets loaded in 0.6s (books=36044, popular=95591)
+[2026-12-30 06:19:08.413236] task rec_p451t_m1b -> batch ec993df4 mode=semantic_interest items=20
+[2026-12-30 06:19:08.541647] task rec_p451t_c7rb -> batch f71afa61 mode=semantic_interest items=20
+[2026-12-30 06:19:08.543347] worker exit (--once)
+[2026-12-30 06:19:09.350596] worker start pid=45596 once=True
+[2026-12-30 06:19:10.011902] assets loaded in 0.7s (books=36044, popular=95591)
+[2026-12-30 06:19:10.046175] worker exit (--once)
+[2026-12-30 06:19:10.697066] worker start pid=45428 once=True
+[2026-12-30 06:19:11.195271] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:19:11.277130] task rec_p451t_m2broken attempt 1 -> pending: 'str' object has no attribute 'items'
+[2026-12-30 06:19:11.279220] worker exit (--once)
+[2026-12-30 06:19:12.901019] worker start pid=35952 once=True
+[2026-12-30 06:19:13.348304] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:19:13.412184] task rec_p451t_m2broken attempt 2 -> pending: 'str' object has no attribute 'items'
+[2026-12-30 06:19:13.413212] worker exit (--once)
+[2026-12-30 06:19:14.938168] worker start pid=30152 once=True
+[2026-12-30 06:19:15.323509] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:19:15.349931] worker exit (--once)
+[2026-12-30 06:19:40.915664] worker start pid=27012 once=True
+[2026-12-30 06:19:41.308254] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:19:41.335740] worker exit (--once)
+[2026-12-30 06:19:41.857342] worker start pid=16548 once=True
+[2026-12-30 06:19:42.279904] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:19:42.427970] task rec_p451t_m1c -> batch 586e4030 mode=semantic_interest items=20
+[2026-12-30 06:19:42.429524] worker exit (--once)
+[2026-12-30 06:19:43.009568] worker start pid=37048 once=True
+[2026-12-30 06:19:43.404698] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:19:43.468701] task rec_p451t_m2broken attempt 1 -> pending: 'str' object has no attribute 'items'
+[2026-12-30 06:19:43.470556] worker exit (--once)
+[2026-12-30 06:19:44.975253] worker start pid=37040 once=True
+[2026-12-30 06:19:45.316276] assets loaded in 0.3s (books=36044, popular=95591)
+[2026-12-30 06:19:45.401168] task rec_p451t_m2broken attempt 2 -> pending: 'str' object has no attribute 'items'
+[2026-12-30 06:19:45.402675] worker exit (--once)
+[2026-12-30 06:19:46.916240] worker start pid=39568 once=True
+[2026-12-30 06:19:47.268246] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:19:47.298157] worker exit (--once)
+[2026-12-30 06:19:48.846368] worker start pid=44592 once=True
+[2026-12-30 06:19:49.228304] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:19:49.256230] worker exit (--once)
+[2026-12-30 06:19:49.648426] worker start pid=45284 once=True
+[2026-12-30 06:19:50.021998] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:19:50.053033] worker exit (--once)
+[2026-12-30 06:19:51.832163] worker start pid=11940 once=True
+[2026-12-30 06:19:52.288244] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:19:52.315005] worker exit (--once)
+[2026-12-30 06:19:52.980392] worker start pid=41408 once=True
+[2026-12-30 06:19:53.390575] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:19:53.592694] task rec_p451t_n2 -> batch 5b5c89b7 mode=semantic_interest items=20
+[2026-12-30 06:19:53.595100] worker exit (--once)
+[2026-12-30 06:19:54.306875] worker start pid=43332 once=True
+[2026-12-30 06:19:54.730630] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:19:54.873592] task rec_p451t_n3 -> batch 33640255 mode=semantic_interest items=20
+[2026-12-30 06:19:54.875137] worker exit (--once)
+[2026-12-30 06:19:55.560967] worker start pid=20684 once=True
+[2026-12-30 06:19:55.945517] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:19:56.093520] task rec_p451t_u1 -> batch ebf12ac3 mode=semantic_interest items=20
+[2026-12-30 06:19:56.095045] worker exit (--once)
+[2026-12-30 06:19:56.758231] worker start pid=4404 once=True
+[2026-12-30 06:19:57.133009] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:19:57.154688] worker exit (--once)
+[2026-12-30 06:20:04.500213] worker start pid=33288 once=True
+[2026-12-30 06:20:04.918001] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:20:05.066626] task rec_p45t_b2 -> batch c197bb18 mode=semantic_interest items=20
+[2026-12-30 06:20:05.183732] task rec_p45t_a9p -> batch 864ce655 mode=semantic_interest items=20
+[2026-12-30 06:20:05.300921] task rec_p45t_a12 -> batch e2ba8d67 mode=semantic_interest items=20
+[2026-12-30 06:20:05.391753] task rec_p45t_a5 -> batch e5bfe155 mode=popular_fallback items=20
+[2026-12-30 06:20:05.393261] worker exit (--once)
+[2026-12-30 06:20:05.956303] worker start pid=15128 once=True
+[2026-12-30 06:20:06.347885] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:20:06.501039] task rec_p45t_c3b -> batch bab33487 mode=semantic_interest items=20
+[2026-12-30 06:20:06.502839] worker exit (--once)
+[2026-12-30 06:20:07.003916] worker start pid=1604 once=True
+[2026-12-30 06:20:07.427225] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:20:07.482917] task rec_p45t_fail1 attempt 1 -> pending: 'payload missing user_id/user_id_type'
+[2026-12-30 06:20:07.484573] worker exit (--once)
+[2026-12-30 06:20:09.022298] worker start pid=3876 once=True
+[2026-12-30 06:20:09.435322] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:20:09.494651] task rec_p45t_fail1 attempt 2 -> pending: 'payload missing user_id/user_id_type'
+[2026-12-30 06:20:09.496164] worker exit (--once)
+[2026-12-30 06:20:11.037082] worker start pid=36224 once=True
+[2026-12-30 06:20:11.378151] assets loaded in 0.3s (books=36044, popular=95591)
+[2026-12-30 06:20:11.431425] task rec_p45t_fail1 attempt 3 -> failed: 'payload missing user_id/user_id_type'
+[2026-12-30 06:20:11.433204] worker exit (--once)
+[2026-12-30 06:20:13.019121] worker start pid=25112 once=True
+[2026-12-30 06:20:13.366992] assets loaded in 0.3s (books=36044, popular=95591)
+[2026-12-30 06:20:13.399505] worker exit (--once)
+[2026-12-30 06:20:53.874125] worker start pid=44080 once=True
+[2026-12-30 06:20:54.260575] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:20:54.284154] worker exit (--once)
+[2026-12-30 06:20:54.864968] worker start pid=3048 once=True
+[2026-12-30 06:20:55.269243] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:20:55.435459] task rec_p451t_m1c -> batch 732ff44f mode=semantic_interest items=20
+[2026-12-30 06:20:55.436018] worker exit (--once)
+[2026-12-30 06:20:56.016174] worker start pid=43140 once=True
+[2026-12-30 06:20:56.378350] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:20:56.437325] task rec_p451t_m2broken attempt 1 -> pending: 'str' object has no attribute 'items'
+[2026-12-30 06:20:56.438827] worker exit (--once)
+[2026-12-30 06:20:58.032438] worker start pid=14412 once=True
+[2026-12-30 06:20:58.465621] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:20:58.522243] task rec_p451t_m2broken attempt 2 -> pending: 'str' object has no attribute 'items'
+[2026-12-30 06:20:58.523889] worker exit (--once)
+[2026-12-30 06:21:00.114308] worker start pid=40336 once=True
+[2026-12-30 06:21:00.492932] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:21:00.517778] worker exit (--once)
+[2026-12-30 06:21:02.076916] worker start pid=44312 once=True
+[2026-12-30 06:21:02.426674] assets loaded in 0.3s (books=36044, popular=95591)
+[2026-12-30 06:21:02.465645] worker exit (--once)
+[2026-12-30 06:21:02.937339] worker start pid=39568 once=True
+[2026-12-30 06:21:03.289260] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:21:03.316806] worker exit (--once)
+[2026-12-30 06:21:05.221692] worker start pid=10456 once=True
+[2026-12-30 06:21:05.603213] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:21:05.635719] worker exit (--once)
+[2026-12-30 06:21:06.308174] worker start pid=37644 once=True
+[2026-12-30 06:21:06.751272] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:21:06.935386] task rec_p451t_n2 -> batch fef89de3 mode=semantic_interest items=20
+[2026-12-30 06:21:06.937109] worker exit (--once)
+[2026-12-30 06:21:07.625851] worker start pid=15416 once=True
+[2026-12-30 06:21:08.020635] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:21:08.195276] task rec_p451t_n3 -> batch 5a4a29a3 mode=semantic_interest items=20
+[2026-12-30 06:21:08.196488] worker exit (--once)
+[2026-12-30 06:21:08.880090] worker start pid=5156 once=True
+[2026-12-30 06:21:09.314239] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:21:09.463931] task rec_p451t_u1 -> batch 51985d0e mode=semantic_interest items=20
+[2026-12-30 06:21:09.465490] worker exit (--once)
+[2026-12-30 06:21:10.162155] worker start pid=12932 once=True
+[2026-12-30 06:21:10.618151] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:21:10.644820] worker exit (--once)
+[2026-12-30 06:21:50.560107] worker start pid=9416 once=True
+[2026-12-30 06:21:50.949646] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:21:51.138064] task rec_p451t_m1b -> batch 17eb100a mode=semantic_interest items=20
+[2026-12-30 06:21:51.246003] task rec_p451t_c7rb -> batch 0a87a3df mode=semantic_interest items=20
+[2026-12-30 06:21:51.355198] task rec_p451t_s1rold -> batch 7b462689 mode=semantic_interest items=20
+[2026-12-30 06:21:51.356316] worker exit (--once)
+[2026-12-30 06:21:51.837876] worker start pid=45840 once=True
+[2026-12-30 06:21:52.216775] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:21:52.364512] task rec_p451t_m1c -> batch 7a577fb3 mode=semantic_interest items=20
+[2026-12-30 06:21:52.366262] worker exit (--once)
+[2026-12-30 06:21:52.838900] worker start pid=45332 once=True
+[2026-12-30 06:21:53.221693] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:21:53.292776] task rec_p451t_m2broken attempt 1 -> pending: 'str' object has no attribute 'items'
+[2026-12-30 06:21:53.293928] worker exit (--once)
+[2026-12-30 06:21:54.808967] worker start pid=44076 once=True
+[2026-12-30 06:21:55.174406] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:21:55.230185] task rec_p451t_m2broken attempt 2 -> pending: 'str' object has no attribute 'items'
+[2026-12-30 06:21:55.231298] worker exit (--once)
+[2026-12-30 06:21:56.782920] worker start pid=41012 once=True
+[2026-12-30 06:21:57.175153] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:21:57.235472] task rec_p451t_m2broken attempt 3 -> failed: 'str' object has no attribute 'items'
+[2026-12-30 06:21:57.236988] worker exit (--once)
+[2026-12-30 06:21:58.856496] worker start pid=17512 once=True
+[2026-12-30 06:21:59.232676] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:21:59.258505] worker exit (--once)
+[2026-12-30 06:21:59.657111] worker start pid=708 once=True
+[2026-12-30 06:22:00.030141] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:22:00.056820] worker exit (--once)
+[2026-12-30 06:22:01.813973] worker start pid=3036 once=True
+[2026-12-30 06:22:02.210090] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:22:02.370676] task rec_p451t_n1 -> batch 135976e7 mode=semantic_interest items=20
+[2026-12-30 06:22:02.371189] worker exit (--once)
+[2026-12-30 06:22:03.011529] worker start pid=40788 once=True
+[2026-12-30 06:22:03.400224] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:22:03.541063] task rec_p451t_n2 -> batch ea565c10 mode=semantic_interest items=20
+[2026-12-30 06:22:03.545261] worker exit (--once)
+[2026-12-30 06:22:04.205009] worker start pid=25120 once=True
+[2026-12-30 06:22:04.593145] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:22:04.753431] task rec_p451t_n3 -> batch 57405b94 mode=semantic_interest items=20
+[2026-12-30 06:22:04.754953] worker exit (--once)
+[2026-12-30 06:22:05.435003] worker start pid=45392 once=True
+[2026-12-30 06:22:05.819155] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:22:06.002784] task rec_p451t_u1 -> batch 7ab2980e mode=semantic_interest items=20
+[2026-12-30 06:22:06.004301] worker exit (--once)
+[2026-12-30 06:22:06.624546] worker start pid=39788 once=True
+[2026-12-30 06:22:06.990905] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:22:07.172178] task rec_p451t_u3 -> batch ee86b8ba mode=semantic_interest items=20
+[2026-12-30 06:22:07.174249] worker exit (--once)
+[2026-12-30 06:22:27.942514] worker start pid=42980 once=True
+[2026-12-30 06:22:28.398354] assets loaded in 0.5s (books=36044, popular=95591)
+[2026-12-30 06:22:28.606226] task rec_p45t_b2 -> batch 63c48dd1 mode=semantic_interest items=20
+[2026-12-30 06:22:28.720800] task rec_p45t_a9p -> batch bc5eb42d mode=semantic_interest items=20
+[2026-12-30 06:22:28.834196] task rec_p45t_a12 -> batch ee123d00 mode=semantic_interest items=20
+[2026-12-30 06:22:28.946220] task rec_p45t_a5 -> batch 9f5af362 mode=popular_fallback items=20
+[2026-12-30 06:22:29.100566] task rec_p45t_a4 -> batch ff7379eb mode=semantic_interest items=20
+[2026-12-30 06:22:29.101741] worker exit (--once)
+[2026-12-30 06:22:29.608283] worker start pid=14348 once=True
+[2026-12-30 06:22:29.977361] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:22:30.138517] task rec_p45t_c3b -> batch b19fafe9 mode=semantic_interest items=20
+[2026-12-30 06:22:30.141025] worker exit (--once)
+[2026-12-30 06:22:30.601902] worker start pid=39324 once=True
+[2026-12-30 06:22:30.969196] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:22:31.019125] task rec_p45t_fail1 attempt 1 -> pending: 'payload missing user_id/user_id_type'
+[2026-12-30 06:22:31.021646] worker exit (--once)
+[2026-12-30 06:22:32.598193] worker start pid=29256 once=True
+[2026-12-30 06:22:32.965094] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:22:33.022325] task rec_p45t_fail1 attempt 2 -> pending: 'payload missing user_id/user_id_type'
+[2026-12-30 06:22:33.023944] worker exit (--once)
+[2026-12-30 06:22:34.579043] worker start pid=44396 once=True
+[2026-12-30 06:22:34.940325] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:22:35.003212] task rec_p45t_fail1 attempt 3 -> failed: 'payload missing user_id/user_id_type'
+[2026-12-30 06:22:35.004567] worker exit (--once)
+[2026-12-30 06:22:36.631045] worker start pid=42944 once=True
+[2026-12-30 06:22:37.020299] assets loaded in 0.4s (books=36044, popular=95591)
+[2026-12-30 06:22:37.058480] requeued stale processing task #1185
+[2026-12-30 06:22:37.189029] task rec_p45t_c5 -> batch 76b68ea7 mode=semantic_interest items=20
+[2026-12-30 06:22:37.190539] worker exit (--once)

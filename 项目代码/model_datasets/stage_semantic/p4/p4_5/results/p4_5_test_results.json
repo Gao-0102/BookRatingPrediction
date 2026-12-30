@@ -1,6 +1,6 @@
 {
  "schema_version": "p4_5.tests.v1",
- "generated_at": "2026-12-30T04:17:13.972654+00:00",
+ "generated_at": "2026-12-30T06:23:02.457704+00:00",
  "passed": 44,
  "failed": 0,
  "checks": [
@@ -52,7 +52,7 @@
   {
    "check": "A6.duplicate_no_double_write",
    "passed": true,
-   "detail": "before=4 dup=True"
+   "detail": "before=5 dup=True"
   },
   {
    "check": "A7.invalid_rating_rejected",
@@ -182,7 +182,7 @@
   {
    "check": "D7.task_endpoint_and_api_query",
    "passed": true,
-   "detail": "task=success batch=fe79797b"
+   "detail": "task=success batch=b19fafe9"
   },
   {
    "check": "D8.search_driven_semantic_recommendation",
