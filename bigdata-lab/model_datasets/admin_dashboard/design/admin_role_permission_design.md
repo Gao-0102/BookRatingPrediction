@@ -88,10 +88,10 @@ def require_admin(user = Depends(require_session_user)) -> dict:
    - 只返回完成管理分析所需的最少聚合数据；
    - 全部 15 个端点**禁止返回**：password_hash/password_algo、session token（明文或哈希）、Cookie 内容、INTERNAL_API_TOKEN、BX 内部身份映射明细（legacy_bx_user_id 逐用户清单）；
    - `t_platform_session` 仅可聚合统计（如活跃会话数，若未来需要），不返回任何会话行内容。
-5. **`/api/admin/users/{pid}/interest-detail` 最小数据范围**（对应 API 设计文档 §4.5）：
-   - **返回**：兴趣构成摘要（top_interest_json 中的 book_id + 权重数值，Top-N）、state_version、profile_status、last_event_time、last_recalculated_at、t_user_book_state 有效状态计数（当前收藏数、当前有效评分数）、按 event_type 聚合的事件计数、最近 N 条事件的时间线摘要（event_time/event_type/book_id/state_seq，**不含 payload_json 原文**——payload 可能含搜索关键词等用户原始输入）；
-   - **不返回**：密码相关任何字段、会话信息、interest 向量原始数组（仅 Top-N 摘要）、完整 payload_json；
-   - **pid 类型与 ID 空间**：pid 必须是 `t_platform_user.platform_user_id`（varchar(64) 主键，平台用户空间）；**接口仅接受平台用户**——传入 bx_user_id 空间的值一律 404，两种身份空间禁止经参数互跨（与 events_api 的 user_id_type 显式区分模式一致）。
+5. **单用户兴趣详情端点的撤销与替代（v2.1 修订）**：
+   - v2 设计的 `GET /api/admin/users/{pid}/interest-detail` **在 v2.1 中撤销**——它与管理员"不读其他用户私有数据"原则存在权限矛盾（兴趣画像与行为时间线属于用户私有数据，管理员查看构成越权读取）。
+   - **替代**：改为全局聚合端点 `GET /api/admin/interest-overview`（**不接受任何 PID 参数**，不返回任何单个用户的兴趣画像、行为时间线或 top_interest_json 明细），仅返回全局统计：有效收藏总数、有效评分总数、有状态用户数、兴趣画像状态分布、兴趣状态版本分布等聚合指标（字段级口径见 API 设计文档 §4.5）。端点总数不变（15 个，第 6 个端点原位替换）。
+   - 单用户级兴趣解释仅保留给用户本人（现有 /api/me/interest，权限语义不变）。
 
 ### 3.5 前端拒绝行为统一（补充）
 
