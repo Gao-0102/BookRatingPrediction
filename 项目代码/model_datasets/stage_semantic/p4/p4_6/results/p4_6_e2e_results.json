@@ -1,0 +1,102 @@
+{
+  "stage": "P4-6 API E2E (任务书18项流程)",
+  "passed": 19,
+  "failed": 0,
+  "results": [
+    {
+      "check": "01.register",
+      "passed": true,
+      "detail": "{'registered': True, 'platform_user_id': 'pu_b3c2e39f8b09', 'username': 'p46e2e604522'}"
+    },
+    {
+      "check": "02.login",
+      "passed": true,
+      "detail": "{'logged_in': True, 'platform_user_id': 'pu_b3c2e39f8b09', 'username': 'p46e2e604522'}"
+    },
+    {
+      "check": "03.book_list",
+      "passed": true,
+      "detail": "270930"
+    },
+    {
+      "check": "04.book_search",
+      "passed": true,
+      "detail": "834"
+    },
+    {
+      "check": "04b.search_event",
+      "passed": true,
+      "detail": "rec_p46e2e_s1798604528"
+    },
+    {
+      "check": "05.book_detail",
+      "passed": true,
+      "detail": "bx_book_id=25047"
+    },
+    {
+      "check": "06.view_event",
+      "passed": true,
+      "detail": "st=200 resp={\"event_id\": \"p46e2e_v1_98604522\", \"accepted\": true, \"duplicate\": false, \"interest_state_version\": 2, \"task_request_id\": \"rec_p46e2e_v1_98604522\", \""
+    },
+    {
+      "check": "07.favorite",
+      "passed": true,
+      "detail": "weight=1.8"
+    },
+    {
+      "check": "08.favorite_idempotent",
+      "passed": true,
+      "detail": "weight=1.8（1.8 不变）"
+    },
+    {
+      "check": "09.unfavorite",
+      "passed": true,
+      "detail": "weight=0.3（回到仅 view 贡献）"
+    },
+    {
+      "check": "10.rating9",
+      "passed": true,
+      "detail": "weight=1.1"
+    },
+    {
+      "check": "11.rating_modify_9to2",
+      "passed": true,
+      "detail": "weight=-0.3（负向贡献生效）"
+    },
+    {
+      "check": "12.task_created",
+      "passed": true,
+      "detail": "pending"
+    },
+    {
+      "check": "13.worker_processed",
+      "passed": true,
+      "detail": "success"
+    },
+    {
+      "check": "14.latest_batch",
+      "passed": true,
+      "detail": "model=rec.semantic_dynamic items=20"
+    },
+    {
+      "check": "15.reason_display",
+      "passed": true,
+      "detail": "codes={'semantic_interest'} fallback_n=0"
+    },
+    {
+      "check": "16.logout_blocks",
+      "passed": true,
+      "detail": "401"
+    },
+    {
+      "check": "17.cross_user_blocked",
+      "passed": true,
+      "detail": "401"
+    },
+    {
+      "check": "18.bx_forge_blocked",
+      "passed": true,
+      "detail": "403"
+    }
+  ]
+}

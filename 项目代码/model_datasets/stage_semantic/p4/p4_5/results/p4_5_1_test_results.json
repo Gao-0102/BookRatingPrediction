@@ -1,7 +1,7 @@
 {
  "schema_version": "p4_5_1.tests.v1",
- "generated_at": "2026-12-29T14:53:25.716033+00:00",
- "duration_sec": 26.2,
+ "generated_at": "2026-12-30T04:17:46.438892+00:00",
+ "duration_sec": 26.1,
  "passed": 38,
  "failed": 0,
  "checks": [
@@ -118,12 +118,12 @@
   {
    "check": "M1.3.query_old_task_traces_final",
    "passed": true,
-   "detail": "{\"request_id\": \"rec_p451t_m1a\", \"task_status\": \"merged\", \"batch_id\": null, \"model_id\": null, \"error\": null, \"retry_count\": 0, \"created_at\": \"2026-12-29T14:53:07.278882\", \"user_id\": \"888823\", \"user_id_type\": \"bx_user_id\", \"merged_into\": \"rec_p451t_m1b"
+   "detail": "{\"request_id\": \"rec_p451t_m1a\", \"task_status\": \"merged\", \"batch_id\": null, \"model_id\": null, \"error\": null, \"retry_count\": 0, \"created_at\": \"2026-12-30T04:17:28.238138\", \"user_id\": \"888823\", \"user_id_type\": \"bx_user_id\", \"merged_into\": \"rec_p451t_m1b"
   },
   {
    "check": "M1.4.final_task_failed_traceable",
    "passed": true,
-   "detail": "resp={\"request_id\": \"rec_p451t_m2a\", \"task_status\": \"merged\", \"batch_id\": null, \"model_id\": null, \"error\": null, \"retry_count\": 0, \"created_at\": \"2026-12-29T14:53:09.942010\", \"user_id\": \"888824\", \"user_id_ broken=failed"
+   "detail": "resp={\"request_id\": \"rec_p451t_m2a\", \"task_status\": \"merged\", \"batch_id\": null, \"model_id\": null, \"error\": null, \"retry_count\": 0, \"created_at\": \"2026-12-30T04:17:30.779280\", \"user_id\": \"888824\", \"user_id_ broken=failed"
   },
   {
    "check": "M1.5.merge_idempotent_on_rerun",

@@ -14,11 +14,14 @@ import pymysql.cursors
 from fastapi import FastAPI, HTTPException, Query
 
 from .db import connect
-from .recommendations import router as recommendations_router
+from .recommendations import router as recommendations_router, _book_map
 from .events_api import router as events_router
+from .auth_api import router as auth_router
 
 app = FastAPI(title="开放图书评分预测与个性化推荐系统 API", version="1.0.0")
 
+# P4-6：用户注册/登录/会话认证（platform_user_id 身份唯一来源）
+app.include_router(auth_router)
 # P4-4：只读推荐查询（t_rec_batch/t_rec_item/t_rec_reason，已生成批次，不跑模型）
 app.include_router(recommendations_router)
 # P4-5：行为采集 / 兴趣状态 / 任务状态（动态推荐由独立 Worker 生成，API 不算模型）
@@ -110,20 +113,29 @@ def etl_metrics(stage: str | None = None):
 
 @app.get("/api/books")
 def books(kw: str = "", page: int = 1, size: int = Query(20, le=100)):
-    like = f"%{kw.strip()}%"
+    # P4-6 修复：原 `%s='' OR ...` 写法在 kw 传值时 ''='' 恒真，过滤从未生效；
+    # 改为按是否有关键词动态拼接 WHERE（参数化，无注入风险）。
+    kw = kw.strip()
+    if kw:
+        like = f"%{kw}%"
+        where, args = ("WHERE b.title LIKE %s OR b.author LIKE %s "
+                       "OR b.isbn LIKE %s", (like, like, like))
+        where_t, args_t = (where, args)
+    else:
+        where = ""
+        where_t = ""
+        args, args_t = (), ()
     total = fetch_one(
-        "SELECT COUNT(*) AS c FROM bx_books_clean WHERE %s='' OR "
-        "title LIKE %s OR author LIKE %s OR isbn LIKE %s",
-        ("" if kw else "''", like, like, like))["c"]
+        "SELECT COUNT(*) AS c FROM bx_books_clean b " + where, args)["c"]
     data = fetch_all(
         "SELECT b.isbn, b.title, b.author, b.pub_year, b.publisher, "
         "  s.cnt AS rating_cnt, s.avg AS avg_rating "
         "FROM bx_books_clean b "
         "LEFT JOIN (SELECT isbn, COUNT(*) cnt, AVG(rating) avg "
         "           FROM bx_ratings_clean GROUP BY isbn) s ON s.isbn = b.isbn "
-        "WHERE %s='' OR b.title LIKE %s OR b.author LIKE %s OR b.isbn LIKE %s "
+        + where_t +
         "ORDER BY s.cnt DESC, b.isbn LIMIT %s OFFSET %s",
-        ("" if kw else "''", like, like, like, size, (page - 1) * size))
+        (args_t + (size, (page - 1) * size)))
     return {"total": int(total), "page": page, "size": size,
             "items": clean_rows(data)}
 
@@ -142,9 +154,18 @@ def book_profile(isbn: str):
         "SELECT rating, COUNT(*) AS cnt FROM bx_ratings_clean "
         "WHERE isbn=%s GROUP BY rating ORDER BY rating", (isbn,))
     ol = fetch_one("SELECT * FROM ol_books_clean WHERE isbn=%s", (isbn,))
-    return {"book": clean_rows([book])[0],
-            "distribution": clean_rows(dist),
-            "ol_enriched": clean_rows([ol])[0] if ol else None}
+    out = {"book": clean_rows([book])[0],
+           "distribution": clean_rows(dist),
+           "ol_enriched": clean_rows([ol])[0] if ol else None}
+    # P4-6：补充 bx_book_id（行为事件 book_id 用；isbn 冲突时取数值最小 bid，
+    # 与 events_api._isbn_to_bid_map 同规则，保证事件可落库）
+    rev = {}
+    for bid, b_isbn in _book_map().items():
+        cur_bid = rev.get(b_isbn)
+        if cur_bid is None or int(bid) < int(cur_bid):
+            rev[b_isbn] = bid
+    out["bx_book_id"] = rev.get(isbn)
+    return out
 
 
 @app.get("/api/popular")

@@ -31,8 +31,12 @@ def load_env():
 
 def connect():
     env = load_env()
+    # P4-6 Worker 服务化：容器内经 MYSQL_HOST 环境变量连服务名 mysql；
+    # 宿主机未设置该变量时保持原行为（127.0.0.1:13316），完全向后兼容。
     return pymysql.connect(
-        host="127.0.0.1", port=int(env.get("MYSQL_PORT", "13316")),
+        host=os.environ.get("MYSQL_HOST", "127.0.0.1"),
+        # 容器内经 MYSQL_PORT 环境变量取服务端口（3306）；宿主机缺省 13316 不变
+        port=int(os.environ.get("MYSQL_PORT", env.get("MYSQL_PORT", "13316"))),
         user="student", password=env["MYSQL_PASSWORD"],
         database="practicum", charset="utf8mb4", autocommit=False,
     )

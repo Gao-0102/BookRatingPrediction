@@ -1,7 +1,7 @@
 {
  "schema_version": "p4_5.tests.v1",
- "generated_at": "2026-12-29T14:52:42.729757+00:00",
- "passed": 43,
+ "generated_at": "2026-12-30T04:17:13.972654+00:00",
+ "passed": 44,
  "failed": 0,
  "checks": [
   {
@@ -65,14 +65,19 @@
    "detail": "st=400"
   },
   {
+   "check": "A9.session_register_ok",
+   "passed": true,
+   "detail": "st=200"
+  },
+  {
    "check": "A9.platform_event_ok",
    "passed": true,
    "detail": "st=200"
   },
   {
-   "check": "A9b.bx_user_not_in_platform_space",
+   "check": "A9b.platform_space_requires_session",
    "passed": true,
-   "detail": "st=404"
+   "detail": "st=401"
   },
   {
    "check": "A10.b_rating9_write",
@@ -177,7 +182,7 @@
   {
    "check": "D7.task_endpoint_and_api_query",
    "passed": true,
-   "detail": "task=success batch=75af3de1"
+   "detail": "task=success batch=fe79797b"
   },
   {
    "check": "D8.search_driven_semantic_recommendation",

@@ -191,6 +191,11 @@ services:
       dockerfile: Dockerfile
     profiles: ["web"]
     command: ["python3", "-m", "uvicorn", "app.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      <<: *runtime-env
+      # P4-6 身份隔离：内部可信调用令牌 + 会话时长（值来自 .env）
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-}
+      SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-24}
     ports:
       - "127.0.0.1:${API_PORT:-18000}:8000"
     depends_on:
@@ -198,6 +203,39 @@ services:
         condition: service_healthy
     mem_limit: 512m
     cpus: 0.5
+
+  # P4-6：动态推荐 Worker 服务化（独立于 API，不加载 torch/transformers）
+  worker:
+    image: bdprac-worker:1-v1
+    build:
+      context: ./docker/worker
+      dockerfile: Dockerfile
+    profiles: ["web"]
+    command:
+      ["python3", "/repo/项目代码/model_datasets/stage_semantic/p4/p4_5/recommendation_worker.py",
+       "--loop", "5", "--log", "/wd/worker.log"]
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: practicum
+      MYSQL_USER: student
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?请在 bigdata-lab/.env 中配置 MYSQL_PASSWORD（参考 .env.example）}
+      PYTHONIOENCODING: utf-8
+    volumes:
+      # 只读挂载推荐脚本与向量资产（脚本内按 REPO 布局推导路径）：
+      # /repo/项目代码/... 与 /repo/bigdata-lab/data/book_id_isbn_map.csv
+      - ../项目代码:/repo/项目代码:ro
+      - ./data:/repo/bigdata-lab/data:ro
+      # p4_3_common.load_env 按仓库布局读取 bigdata-lab/.env（凭据不入镜像）
+      - ./.env:/repo/bigdata-lab/.env:ro
+      - worker_logs:/wd
+    working_dir: /wd
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+    mem_limit: 1g
+    cpus: 1
 
   frontend:
     image: bdprac-web:1-v1
@@ -218,6 +256,7 @@ volumes:
   mysql:
   kafka:
   checkpoints:
+  worker_logs:
 
 networks:
   default:

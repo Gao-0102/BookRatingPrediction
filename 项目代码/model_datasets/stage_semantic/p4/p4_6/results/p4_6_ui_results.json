@@ -1,0 +1,62 @@
+{
+  "stage": "P4-6 浏览器 UI E2E (playwright-core + 本机 Chrome headless)",
+  "passed": 11,
+  "failed": 0,
+  "results": [
+    {
+      "check": "01.home_shows_auth_tab",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "02.register_client_validation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "03.register_login_ok",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "04.search_filtered",
+      "passed": true,
+      "detail": "Harry Potter and the Sorcerer's Stone (H"
+    },
+    {
+      "check": "04b.search_event_recorded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "05.rating_submitted",
+      "passed": true,
+      "detail": "评分已提交，推荐将在后台更新"
+    },
+    {
+      "check": "06.favorite_done",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "06b.state_from_backend",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "06c.refavorite_ok",
+      "passed": true,
+      "detail": "取消后重新收藏状态正确"
+    },
+    {
+      "check": "07.dynamic_recs_shown",
+      "passed": true,
+      "detail": "语义徽标=语义兴趣推荐"
+    },
+    {
+      "check": "08.logout_blocks_behavior",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

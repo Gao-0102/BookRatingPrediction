@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
 import DashboardView from './components/DashboardView.vue';
 import BooksView from './components/BooksView.vue';
 import PredictView from './components/PredictView.vue';
@@ -8,18 +8,21 @@ import ProfileView from './components/ProfileView.vue';
 import ReplayView from './components/ReplayView.vue';
 import ModelsView from './components/ModelsView.vue';
 import AboutView from './components/AboutView.vue';
+import AuthView from './components/AuthView.vue';
+import { auth, refreshAuth, logout } from './store/auth.js';
 
 const tabs = [
-  { id: 'dashboard', label: '数据大屏', comp: DashboardView },
-  { id: 'books', label: '书目检索与画像', comp: BooksView },
-  { id: 'predict', label: '评分预测排序', comp: PredictView },
-  { id: 'recommend', label: '个性化推荐', comp: RecommendView },
-  { id: 'profile', label: '用户兴趣引导', comp: ProfileView },
-  { id: 'replay', label: '回放实时监测', comp: ReplayView },
-  { id: 'models', label: '模型分析', comp: ModelsView },
-  { id: 'about', label: '系统说明', comp: AboutView },
+  { id: 'dashboard', label: '数据大屏', comp: DashboardView, auth: false },
+  { id: 'books', label: '书目检索与画像', comp: BooksView, auth: false },
+  { id: 'predict', label: '评分预测排序', comp: PredictView, auth: false },
+  { id: 'recommend', label: '个性化推荐', comp: RecommendView, auth: false },
+  { id: 'profile', label: '用户兴趣引导', comp: ProfileView, auth: false },
+  { id: 'replay', label: '回放实时监测', comp: ReplayView, auth: false },
+  { id: 'models', label: '模型分析', comp: ModelsView, auth: false },
+  { id: 'about', label: '系统说明', comp: AboutView, auth: false },
 ];
 const active = ref('dashboard');
+onMounted(refreshAuth);
 </script>
 
 <template>
@@ -28,13 +31,23 @@ const active = ref('dashboard');
       <h1>开放图书评分预测与个性化推荐系统</h1>
       <p>采集 → 清洗 → 建模 → 服务 · 大数据综合工程实训</p>
     </div>
+    <div class="userbox">
+      <template v-if="auth.user">
+        <span class="uname">{{ auth.user.display_name || auth.user.username }}</span>
+        <button class="act logout" @click="logout">退出登录</button>
+      </template>
+      <button v-else class="act" @click="active = 'auth'">登录 / 注册</button>
+    </div>
   </header>
   <nav class="tabs" role="tablist">
     <button v-for="t in tabs" :key="t.id" role="tab" :aria-selected="active === t.id"
             :class="{ on: active === t.id }" @click="active = t.id">{{ t.label }}</button>
+    <button v-if="!auth.user" role="tab" :aria-selected="active === 'auth'"
+            :class="{ on: active === 'auth' }" @click="active = 'auth'">登录 / 注册</button>
   </nav>
   <main>
-    <component :is="tabs.find(t => t.id === active).comp" />
+    <AuthView v-if="active === 'auth' && !auth.user" />
+    <component v-else-if="tabs.find(t => t.id === active)" :is="tabs.find(t => t.id === active).comp" />
   </main>
   <footer class="foot">回放监测数据为历史事件回放 · 模拟时间（每 1000 条评分推进 1 个模拟秒）</footer>
 </template>
@@ -47,7 +60,10 @@ const active = ref('dashboard');
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
-.topbar { background: linear-gradient(135deg, var(--brand-dark), var(--brand)); color: #fff; padding: 22px clamp(16px, 4vw, 48px); }
+.topbar { background: linear-gradient(135deg, var(--brand-dark), var(--brand)); color: #fff; padding: 22px clamp(16px, 4vw, 48px); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.userbox { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.userbox .uname { font-size: 14px; opacity: .95; }
+.userbox .logout { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.45); }
 .topbar h1 { margin: 0; font-size: clamp(19px, 3vw, 27px); }
 .topbar p { margin: 4px 0 0; opacity: .85; font-size: 13px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px clamp(16px, 4vw, 48px); background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }

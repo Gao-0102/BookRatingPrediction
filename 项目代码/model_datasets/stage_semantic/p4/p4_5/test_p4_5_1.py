@@ -36,6 +36,13 @@ from p4_3_common import connect, utcnow  # noqa: E402
 BASE = "http://127.0.0.1:18000"
 RESULTS = []
 
+# P4-6 身份隔离：内部测试令牌（与 test_p4_5.py 同一来源）
+with open(os.path.join(HERE, "..", "..", "..", "..", "..",
+                       "bigdata-lab", ".env"), encoding="utf-8") as _f:
+    INTERNAL_TOKEN = dict(
+        line.split("=", 1) for line in _f.read().splitlines()
+        if "=" in line and not line.startswith("#"))["INTERNAL_API_TOKEN"]
+
 US_STATE = "888821"
 US_CONC = "888822"
 US_M1 = "888823"
@@ -64,9 +71,11 @@ def ok(name, passed, detail=""):
 
 
 def call(method, path, body=None):
+    # P4-6 身份隔离：内部测试身份经 X-Internal-Token 标识（令牌读 bigdata-lab/.env）
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(BASE + path, data=data, method=method,
-                                 headers={"Content-Type": "application/json"})
+                                 headers={"Content-Type": "application/json",
+                                          "X-Internal-Token": INTERNAL_TOKEN})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             return r.status, json.loads(r.read().decode())

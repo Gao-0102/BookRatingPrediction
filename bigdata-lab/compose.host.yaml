@@ -17,6 +17,11 @@ services:
     build:
       context: ./docker/api
       dockerfile: Dockerfile
+  worker:
+    image: bdprac-worker:1-v1
+    build:
+      context: ./docker/worker
+      dockerfile: Dockerfile
   mysql:
     image: mysql:8.4.11@sha256:85b9bf2e29cf836ecb8c2a15a935d4ba0c606631dff1dd79531a11983c638f2a
   kafka:

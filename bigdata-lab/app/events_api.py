@@ -40,10 +40,12 @@ from datetime import datetime, timezone
 
 import pymysql
 import pymysql.cursors
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 
 from .db import connect
 from .recommendations import _book_map
+from .auth_api import (require_session_user, require_internal,
+                       is_internal_request)
 
 router = APIRouter(prefix="/api", tags=["events"])
 
@@ -75,10 +77,18 @@ def _now() -> datetime:
 
 
 @router.post("/events")
-def post_event(event: dict):
-    """接收用户行为事件（幂等），同事务更新兴趣并登记推荐更新任务。"""
+def post_event(event: dict, request: Request):
+    """接收用户行为事件（幂等），同事务更新兴趣并登记推荐更新任务。
+
+    P4-6 身份隔离：
+    - user_id_type=platform_user_id：身份必须来自认证会话（Cookie），
+      以会话身份为准；客户端传入的 user_id 仅作一致性校验（不一致拒绝）。
+      未登录 → 401；参数指向其他平台用户 → 403。
+    - user_id_type=bx_user_id：BX 历史用户行为仅限可信内部流程（需要
+      X-Internal-Token 匹配 INTERNAL_API_TOKEN；本地遗留模式见 auth_api）。
+    """
     event_id = (event.get("event_id") or "").strip()
-    user_id = str(event.get("user_id") or "").strip()
+    client_user_id = str(event.get("user_id") or "").strip()
     user_id_type = (event.get("user_id_type") or "").strip()
     event_type = (event.get("event_type") or "").strip()
     book_id = (event.get("book_id") or "").strip() or None
@@ -92,16 +102,28 @@ def post_event(event: dict):
     # ---- 参数校验（明确错误，不泄漏堆栈）----
     if not event_id or len(event_id) > 48:
         raise HTTPException(400, "event_id 必填且长度不超过 48")
-    if not user_id or len(user_id) > 64:
-        raise HTTPException(400, "user_id 必填且长度不超过 64")
+    if len(client_user_id) > 64:
+        raise HTTPException(400, "user_id 长度不超过 64")
     if user_id_type not in ALLOWED_USER_ID_TYPES:
         raise HTTPException(400, f"user_id_type 不合法：{user_id_type}，"
                                  f"允许值：{list(ALLOWED_USER_ID_TYPES)}")
     if event_type not in ALLOWED_EVENT_TYPES:
         raise HTTPException(400, f"event_type 不合法：{event_type}，"
                                  f"允许值：{list(ALLOWED_EVENT_TYPES)}")
-    if user_id_type == "bx_user_id" and not BX_USER_ID_RE.match(user_id):
-        raise HTTPException(400, "bx_user_id 仅接受数字用户标识（BX User-ID 为数字）")
+
+    # ---- 身份裁决（先于一切写入）----
+    if user_id_type == "platform_user_id":
+        session_user = require_session_user(request)
+        user_id = session_user["platform_user_id"]
+        if client_user_id and client_user_id != user_id:
+            raise HTTPException(403, "行为事件的 user_id 与登录身份不一致，已拒绝")
+    else:  # bx_user_id：仅内部可信流程
+        require_internal(request)
+        if not client_user_id:
+            raise HTTPException(400, "user_id 必填且长度不超过 64")
+        user_id = client_user_id
+        if not BX_USER_ID_RE.match(user_id):
+            raise HTTPException(400, "bx_user_id 仅接受数字用户标识（BX User-ID 为数字）")
 
     event_time = _parse_event_time(event.get("event_time"))
 
@@ -194,10 +216,21 @@ def post_event(event: dict):
 
 
 @router.get("/users/{user_id}/interest")
-def user_interest(user_id: str, user_id_type: str = "bx_user_id"):
-    """用户兴趣状态（按 ID 类型隔离，不做 BX/平台自动映射）。"""
+def user_interest(user_id: str, request: Request,
+                  user_id_type: str = "bx_user_id"):
+    """用户兴趣状态（按 ID 类型隔离，不做 BX/平台自动映射）。
+
+    P4-6 身份隔离：platform_user_id 仅允许查询登录会话本人的兴趣状态；
+    bx_user_id 仅限内部可信流程（X-Internal-Token）。
+    """
     if user_id_type not in ALLOWED_USER_ID_TYPES:
         raise HTTPException(400, f"user_id_type 不合法：{user_id_type}")
+    if user_id_type == "platform_user_id":
+        session_user = require_session_user(request)
+        if user_id != session_user["platform_user_id"]:
+            raise HTTPException(403, "只能查询本人兴趣状态")
+    else:
+        require_internal(request)
     conn = connect()
     try:
         cur = conn.cursor(pymysql.cursors.DictCursor)
@@ -552,3 +585,77 @@ def _parse_event_time(raw) -> datetime:
         return dt
     except ValueError:
         raise HTTPException(400, "event_time 格式不合法（需 ISO 8601）")
+
+
+# ---------------------------------------------------------------- P4-6 /api/me
+
+@router.get("/me/interest")
+def me_interest(request: Request):
+    """登录用户本人兴趣状态（复用 t_user_interest 行为聚合空间）。"""
+    user = require_session_user(request)
+    conn = connect()
+    try:
+        cur = conn.cursor(pymysql.cursors.DictCursor)
+        cur.execute(
+            "SELECT user_id, user_id_type, interest_source, state_version, "
+            "       profile_status, last_event_id, last_event_time, "
+            "       top_interest_json, updated_at FROM t_user_interest "
+            "WHERE user_id=%s AND user_id_type='platform_user_id'",
+            (user["platform_user_id"],))
+        row = cur.fetchone()
+    except pymysql.err.MySQLError as e:
+        raise HTTPException(503, "数据库暂时不可用，请稍后重试") from e
+    finally:
+        conn.close()
+    if not row:
+        return {"user_id": user["platform_user_id"],
+                "user_id_type": "platform_user_id",
+                "state_version": 0, "top_interest": None,
+                "note": "暂无行为兴趣（尚无行为事件）"}
+    row["top_interest"] = json.loads(row["top_interest_json"]) \
+        if row["top_interest_json"] else None
+    row["top_interest_json"] = None
+    return row
+
+
+@router.get("/me/book-state/{book_id}")
+def me_book_state(book_id: str, request: Request):
+    """登录用户对某本书的当前有效收藏/评分状态（t_user_book_state，只读）。"""
+    user = require_session_user(request)
+    if book_id not in _book_map():
+        raise HTTPException(404, f"图书不存在：bx_book_id={book_id}")
+    conn = connect()
+    try:
+        cur = conn.cursor(pymysql.cursors.DictCursor)
+        cur.execute(
+            "SELECT favorite_active, current_rating, last_state_event_id, "
+            "       state_seq, updated_at FROM t_user_book_state "
+            "WHERE user_id=%s AND user_id_type='platform_user_id' "
+            "      AND book_id=%s", (user["platform_user_id"], book_id))
+        row = cur.fetchone()
+    except pymysql.err.MySQLError as e:
+        raise HTTPException(503, "数据库暂时不可用，请稍后重试") from e
+    finally:
+        conn.close()
+    return {"book_id": book_id, "user_id": user["platform_user_id"],
+            "favorite_active": bool(row["favorite_active"]) if row else False,
+            "current_rating": row["current_rating"] if row else None,
+            "state_seq": row["state_seq"] if row else 0,
+            "updated_at": row["updated_at"] if row else None}
+
+
+@router.get("/me/recommendations")
+def me_recommendations(request: Request,
+                       top_k: int = 20, model_id: str | None = None):
+    """登录用户的最新动态推荐（复用 P4-4 只读查询，身份来自会话）。
+
+    转发到 recommendations 路由的查询逻辑：platform_user_id +
+    最新包含该用户的 ready 批次；前端据此区分 semantic_interest /
+    popular_fallback / 历史静态批次。
+    """
+    user = require_session_user(request)
+    from .recommendations import recommendations as _query
+    return _query(user_id=user["platform_user_id"],
+                  user_id_type="platform_user_id",
+                  batch_id=None, model_id=model_id, top_k=top_k,
+                  exclude_book_ids=None, exclude_read=False)

@@ -90,12 +90,19 @@ curl http://127.0.0.1:18000/api/summary     # 后端 FastAPI（/docs 有接口�
 7. **HDFS 两个 /lab**：容器 Linux 的 `/lab`（挂载的 bigdata-lab，只读）≠ HDFS 的 `/lab`（分布式文件系统）。put 命令从前者读、往后者写。
 8. **改动后端 api.py 后**：`docker restart bdprac-20261206-api-1` 即生效（代码是挂载的）；改前端需要宿主机 `npm run build` 后重建 frontend 容器。
 
-## 7. 当前状态与待办（2026-12-29）
+## 7. 当前状态与待办（2026-12-30）
 
 - ✅ 阶段 1~8 全部完成（需求/采集/存储/批处理/Kafka/实时/建模/FastAPI+Vue3）
-- ✅ **语义推荐子系统 P1~P4-5 已完成（见 §9）**：MiniLM 书向量 → 用户画像 → 评估 → 模型登记/接入/动态推荐闭环
-- ✅ **P4-5.1 定点修复已完成，当前停在 P4-5.1 待人工验收**（收藏/评分状态型更新 + 新表 t_user_book_state、并发死锁修复（INSERT IGNORE→ODKU）、Outbox merged 状态、负向兴趣参与排序 u=L2Norm(Σw+·v−λΣw−·v) λ=0.5、评估 v2 泄漏修正与指标口径纠错；专项 38/38 + P4-5 回归 43/43 + P4-4 26/26 + 指标 10/10；报告 `p4/p4_5/reports/p4_5_1_fix_report.md`；纪律：验收通过才进 P4-6，不得自行推进）
-- 🔜 待办：P4-5.1 人工验收 → P4-6（Vue 前端集成/认证/部署，口径见 p4_implementation_plan.md）；阶段 9 集成测试与部署；阶段 10 文档与答辩
+- ✅ **语义推荐子系统 P1~P4-5.1 已完成（见 §9）**：MiniLM 书向量 → 用户画像 → 评估 → 模型登记/接入/动态推荐闭环 + 核心正确性定点修复
+- ✅ **P4-6 已完成（Vue 前端接入、用户认证与真实行为交互），当前停在 P4-6 待人工验收**：
+  - 认证：PBKDF2 口令（t_platform_user 新列，迁移 004）+ 服务端会话（新表 t_platform_session，HttpOnly Cookie，TTL=SESSION_TTL_HOURS 默认 24h）；接口 /api/auth/register|login|logout|me
+  - 身份隔离：platform_user_id 行为事件身份只认会话（伪造 user_id 403、未登录 401）；bx_user_id 需 X-Internal-Token=.env 的 INTERNAL_API_TOKEN（未配置=本地遗留模式，兼容内部测试）
+  - 前端：登录/注册页（AuthView）+ 图书搜索/详情/评分/收藏真实行为接入 + 「我的动态推荐」（semantic_interest/popular_fallback 徽标如实标注、任务状态轮询含 merged 追溯）；store/auth.js 统一 postEvent（UUID 幂等）
+  - Worker 服务化：compose 新增 worker 服务（bdprac-worker:1-v1，restart=unless-stopped，日志卷 worker_logs，仅 numpy 不碰 torch）
+  - 顺手修复：GET /api/books 搜索过滤从未生效的 %s='' 恒真 bug（kw=Harry 从 27 万→834 条）
+  - 测试：API E2E 19/19（含 18 项任务书流程）+ 浏览器 UI E2E 11/11（playwright-core+Chrome）+ P4-5 回归 44/44 + P4-5.1 38/38 + 指标 10/10；历史资产零破坏（P4-3 批次/旧 12 表/P1–P3 哈希）
+  - 报告：`p4/p4_6/reports/p4_6_implementation_report.md`；纪律：验收通过才进 P4-7，不得自行推进
+- 🔜 待办：P4-6 人工验收 → P4-7（集成测试/安全审计/最终验收）；阶段 9 集成测试与部署；阶段 10 文档与答辩
 - 💬 评估结论（2026-12-29，v2 泄漏修正后）：动态语义离线 Hit@20=0.1467 低于热门基线 0.2967（v1 口径 0.3000，泄漏小幅度抬高基线已修正；v1 报告的"平均命中 2.10"为笔误，实际 0.21），后续方向是语义分 + 热门先验融合，而非替换
 
 ## 8. 文档与代码同步约定
@@ -120,6 +127,7 @@ curl http://127.0.0.1:18000/api/summary     # 后端 FastAPI（/docs 有接口�
 | P4-4 | FastAPI 只读推荐接口 5 个（26 项测试） | `p4/p4_4/` |
 | P4-5 | 行为驱动动态推荐闭环（POST /api/events → 兴趣聚合 → Outbox → 宿主机 Worker → 新批次 → API 可查，43/43 测试） | `p4/p4_5/reports/` |
 | P4-5.1 | 核心正确性定点修复（状态型收藏/评分 t_user_book_state、并发 ODKU 防死锁、Outbox merged、负向兴趣 λ=0.5、评估 v2 泄漏修正；38+43+26+10 测试全过） | `p4/p4_5/reports/p4_5_1_fix_report.md` |
+| P4-6 | Vue 前端接入 + 用户认证/身份隔离 + Worker 服务化（迁移 004 会话表；/api/auth/*；行为接口只认会话身份，BX 身份需内部令牌；compose worker 服务；API E2E 19 + UI E2E 11 + 回归 44/38/10 全过） | `p4/p4_6/reports/p4_6_implementation_report.md` |
 
 - **关键事实**：动态模型 `rec.semantic_dynamic` 状态 evaluated/registered（离线 Hit@20=0.147 未过热门基线 0.300，不声称优于基线）；search 事件经书名/作者 LOCATE 匹配映射为图书兴趣（不在容器装 MiniLM）；Worker 在宿主机跑 `python p4/p4_5/recommendation_worker.py --loop`（仅 numpy）；MySQL 新增 10 张 `t_*` 表；测试用户 888801–888805/p45_test_platform 为隔离数据。
 - **需求/设计/评估三份正式文档**在 `docs/图书个性化推荐*.md`（V1.1）。

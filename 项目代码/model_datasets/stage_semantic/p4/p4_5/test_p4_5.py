@@ -11,6 +11,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -43,14 +44,48 @@ PLATFORM = "p45_test_platform"
 
 _worker_runs = 0
 
+# P4-6 身份隔离：内部测试身份通过 X-Internal-Token 标识（bx_user_id 事件
+# 属内部可信流程；令牌从 bigdata-lab/.env 读取，测试逻辑不变）
+with open(os.path.join(os.pardir, "..", "..", "..", "..", "bigdata-lab", ".env"),
+          encoding="utf-8") as _f:
+    INTERNAL_TOKEN = dict(
+        line.split("=", 1) for line in _f.read().splitlines()
+        if "=" in line and not line.startswith("#"))["INTERNAL_API_TOKEN"]
+
 
 def call(method, path, body=None):
     url = BASE + path
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(url, data=data, method=method,
-                                 headers={"Content-Type": "application/json"})
+                                 headers={"Content-Type": "application/json",
+                                          "X-Internal-Token": INTERNAL_TOKEN})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
+            return r.status, json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        try:
+            body = json.loads(e.read().decode())
+        except Exception:
+            body = None
+        return e.code, body
+
+
+# P4-6 平台身份走真实会话（Cookie）：注册隔离测试用户后以其会话身份发事件
+import http.cookiejar as _cookiejar
+_session_jar = _cookiejar.CookieJar()
+_op_session = urllib.request.build_opener(
+    urllib.request.HTTPCookieProcessor(_session_jar))
+SESSION_USERNAME = None
+SESSION_USER_ID = None
+
+
+def call_session(method, path, body=None):
+    """带会话 Cookie 的请求（P4-6 平台用户身份）。"""
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(BASE + path, data=data, method=method,
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with _op_session.open(req, timeout=60) as r:
             return r.status, json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
         try:
@@ -99,7 +134,27 @@ def cleanup(cur):
                     "OR event_id LIKE 'p45_smoke_%'")
     cur.execute("DELETE FROM t_user_interest WHERE user_id IN "
                 "('888801','888802','888803','888804','888805',%s)", (PLATFORM,))
+    # P4-5.1 起状态型兴趣经 t_user_book_state 维护，复跑前必须一并清理，
+    # 否则残留"当前有效评分/收藏"会让状态事件被判同分 no-op（B2/B4 复跑失败根因）
+    cur.execute("DELETE FROM t_user_book_state WHERE user_id IN "
+                "('888801','888802','888803','888804','888805',%s)", (PLATFORM,))
     cur.execute("DELETE FROM t_platform_user WHERE platform_user_id=%s", (PLATFORM,))
+    # P4-6 会话用户清理（注册即登录产生兴趣/状态/批次）
+    if SESSION_USER_ID:
+        for bid in [r[0] for r in _q(cur, "SELECT batch_id FROM t_rec_batch "
+                                     "WHERE user_id=%s", (SESSION_USER_ID,))]:
+            cur.execute("DELETE FROM t_rec_reason WHERE batch_id=%s", (bid,))
+            cur.execute("DELETE FROM t_rec_item WHERE batch_id=%s", (bid,))
+            cur.execute("DELETE FROM t_rec_batch WHERE batch_id=%s", (bid,))
+        cur.execute("DELETE FROM t_event_outbox WHERE payload_json LIKE %s",
+                    (f'%{SESSION_USER_ID}%',))
+        cur.execute("DELETE FROM t_behavior_event WHERE user_id=%s", (SESSION_USER_ID,))
+        cur.execute("DELETE FROM t_user_interest WHERE user_id=%s", (SESSION_USER_ID,))
+        cur.execute("DELETE FROM t_user_book_state WHERE user_id=%s", (SESSION_USER_ID,))
+        cur.execute("DELETE FROM t_platform_session WHERE platform_user_id=%s",
+                    (SESSION_USER_ID,))
+        cur.execute("DELETE FROM t_platform_user WHERE platform_user_id=%s",
+                    (SESSION_USER_ID,))
     print("cleanup done")
 
 
@@ -168,10 +223,22 @@ def main():
     ok("A7.invalid_rating_rejected", st == 400, f"st={st}")
     st, _ = post_event("p45t_a8", UA, "internal_index", "view", BOOK_A1)
     ok("A8.invalid_user_type_rejected", st == 400, f"st={st}")
-    st, _ = post_event("p45t_a9p", PLATFORM, "platform_user_id", "view", BOOK_A1)
-    ok("A9.platform_event_ok", st == 200, f"st={st}")
+    # P4-6 调整：platform_user_id 事件必须来自认证会话（身份隔离）。
+    # 注册隔离会话用户并以会话身份发事件（不传 user_id，由服务端从会话解析）。
+    global SESSION_USERNAME, SESSION_USER_ID
+    SESSION_USERNAME = "p45tsess" + str(int(time.time()))[-6:]
+    st, r = call_session("POST", "/api/auth/register",
+                         {"username": SESSION_USERNAME, "password": "p45tsess123"})
+    SESSION_USER_ID = (r or {}).get("platform_user_id")
+    ok("A9.session_register_ok", st == 200 and SESSION_USER_ID, f"st={st}")
+    st, r = call_session("POST", "/api/events",
+                         {"event_id": "p45t_a9p", "user_id_type": "platform_user_id",
+                          "event_type": "view", "book_id": BOOK_A1,
+                          "book_id_type": "bx_book_id", "payload": {"test": True}})
+    ok("A9.platform_event_ok", st == 200 and r.get("accepted"), f"st={st}")
+    # 未认证访问平台用户兴趣空间 → 401（P4-6 收紧：先于存在性判断）
     st, _ = call("GET", f"/api/users/{UA}/interest?user_id_type=platform_user_id")
-    ok("A9b.bx_user_not_in_platform_space", st == 404, f"st={st}")
+    ok("A9b.platform_space_requires_session", st == 401, f"st={st}")
     st, r = post_event("p45t_b1", UB, "bx_user_id", "rating", BOOK_B1,
                        {"rating": 9, "test": True})
     ok("A10.b_rating9_write", st == 200 and r.get("accepted"))
