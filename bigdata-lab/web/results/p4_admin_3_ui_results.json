@@ -13,7 +13,7 @@
   {
    "name": "C1.users_books_events_batches",
    "pass": true,
-   "detail": "api=22/270930/231/72"
+   "detail": "api=23/270930/231/72"
   },
   {
    "name": "C1.terminal_success_rate",
@@ -271,9 +271,9 @@
    "detail": "http://127.0.0.1:18080/#/admin/models"
   },
   {
-   "name": "user_end.tabs_intact",
+   "name": "user_end.nav_intact",
    "pass": true,
-   "detail": "tabs=8"
+   "detail": "nav_links=5"
   },
   {
    "name": "console.no_errors",

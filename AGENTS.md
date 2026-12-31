@@ -125,6 +125,12 @@ curl http://127.0.0.1:18000/api/summary     # 后端 FastAPI（/docs 有接口�
   - 测试：UI 56/56（含数值对 API 逐值比对、空态/500/403/401、实例不重复、控制台零错误、刷新路由）+ 回归 18/117/14/44/38/19/41 + 资产审计 OK；账号 0 残留
   - 报告：`admin_dashboard/reports/p4_admin_3_implementation_report.md` + `reports/screenshots/`；纪律：验收通过才进 P1 图表 / P4-Admin-4
   - 口径核实：C2 与 Stage4 NCF 审计为不同阶段/口径（保留原数，仅在说明中标注来源与差异）；`reports/p4_admin_3_c2_caliber_verification.md`
+- ✅ **用户端整体重构 · 阶段 B 已完成（2026-12-31），停在待人工验收**：
+  - 新增 `web/src/user/`：`UserLayout` 统一布局（顶部导航 / 用户区 / 页脚 / 暖纸色主题）、`HomeView`（未登录 / 已登录两态，全部真实 API：`/api/summary`、`/api/books`、`/api/me/interest`、`/api/me/recommendations`）、`LoginView`（`/login` `/register`，复用认证与管理员分流）、`ProfileView`、`StageShell` + Library/BookDetail 框架页；共享组件 `BookCover/BookCard/SearchBox/StateBlock/SourceTag`
+  - 路由：`/` 首页、`/library`、`/books/:isbn`、`/predict/reputation|personal`、`/recommend`、`/my-books`、`/profile`、`/onboarding`、`/login`、`/register`；`/admin/*` 完全不变
+  - 不伪造：新用户无行为时直接展示推荐 / 兴趣空态；G2（我的书架列表）等缺口以缺口状态块如实说明；框架页明确标注阶段与能力边界
+  - 测试：阶段 B UI 35/35 + Admin-3 UI 56/56 + Admin-4 UI 35/35 + Admin-1 UI 14/14；临时账号 0 残留；旧 P4-6/P4-7 用户端 UI 测试待阶段 F 重写
+  - 报告：`bigdata-lab/model_datasets/user_portal/reports/stage_b_framework_report.md` + `reports/screenshots/stage_b_*.png`；未进入阶段 C
 - ✅ **P4-Admin-4（阶段 C）管理员后台 5 张 P1 图表已完成（2026-12-31），停在待人工验收**：
   - 数据分析 C4 三口径稀疏度卡（不合并）、C5 语义/特征覆盖（GAP-3 标「—」）；推荐模型 C12 分组 distinct_books（GAP-6 标「—」，无 TopN 密集度字段不臆造）；系统 C16 小时/日吞吐（按 status 堆叠）、C17 失败原因（脱敏明细、空态）
   - 仅前端改动：`AdminData.vue`/`AdminModels.vue`/`AdminSystem.vue` + 新测试 `web/test_p4_admin_4_ui.cjs` 与 `tests/run_p4_admin_4_ui.py`；后端/数据库/历史资产零改动
@@ -159,6 +165,8 @@ curl http://127.0.0.1:18000/api/summary     # 后端 FastAPI（/docs 有接口�
 | P4-Admin-2 | 管理员端 15 个只读统计 API（v2.1 口径；评估资产方案 B `assets/eval_summaries.json`；coverage 60s 缓存补救；117 项测试 + 回归 18/44/38/19/41 + 资产审计 OK） | `bigdata-lab/model_datasets/admin_dashboard/reports/p4_admin_2_implementation_report.md` |
 | P4-Admin-3 | 管理员后台 12 张 P0 图表（C1/C2/C3/C6/C7/C8/C9/C10/C11/C13/C14/C15 接入真实 API；EChart+ChartCard 统一封装；UI 56 项 + 回归 18/117/14/44/38/19/41 + 资产审计 OK） | `bigdata-lab/model_datasets/admin_dashboard/reports/p4_admin_3_implementation_report.md` |
 | P4-Admin-4 | 管理员后台 5 张 P1 图表（C4 三口径稀疏度 / C5 语义覆盖 / C12 分组覆盖 / C16 吞吐 / C17 失败原因；P1 UI 34 项 + 回归 56/117/18 全过；仅前端改动） | `bigdata-lab/model_datasets/admin_dashboard/reports/p4_admin_4_implementation_report.md` |
+| UserPortal-A | 用户端重构阶段 A：现状盘点、新信息架构与 API 缺口清单（G1–G8），仅文档 | `bigdata-lab/model_datasets/user_portal/reports/stage_a_inventory_and_design.md` |
+| UserPortal-B | 用户端重构阶段 B：UserLayout + Hash 路由 + 首页（游客/登录真实数据）+ 登录注册个人中心 + 统一组件库 + 7 页面框架壳；UI 35/35 + 管理端回归 56/35/14 全过；仅前端改动 | `bigdata-lab/model_datasets/user_portal/reports/stage_b_framework_report.md` |
 
 - **关键事实**：动态模型 `rec.semantic_dynamic` 状态 evaluated/registered（离线 Hit@20=0.147 未过热门基线 0.300，不声称优于基线）；search 事件经书名/作者 LOCATE 匹配映射为图书兴趣（不在容器装 MiniLM）；Worker 已服务化为容器 `bdprac-worker`（`--loop 5`，仅 numpy；本地调试仍可宿主机 `python p4/p4_5/recommendation_worker.py --loop`）；MySQL 新增 10 张 `t_*` 表；P4-5 隔离测试用户 888801–888805/p45_test_platform 为设计保留数据（p46/p47 测试账号验收后已清理）。
 - **需求/设计/评估三份正式文档**在 `docs/图书个性化推荐*.md`（V1.1）。

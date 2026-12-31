@@ -1,68 +1,14 @@
 <script setup>
-import { ref, onMounted, computed } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
-import DashboardView from './components/DashboardView.vue';
-import BooksView from './components/BooksView.vue';
-import PredictView from './components/PredictView.vue';
-import RecommendView from './components/RecommendView.vue';
-import ProfileView from './components/ProfileView.vue';
-import ReplayView from './components/ReplayView.vue';
-import ModelsView from './components/ModelsView.vue';
-import AboutView from './components/AboutView.vue';
-import AuthView from './components/AuthView.vue';
-import AdminLayout from './admin/AdminLayout.vue';
-import { auth, refreshAuth, logout } from './store/auth.js';
+import { onMounted } from 'vue';
+import { refreshAuth } from './store/auth.js';
 
-const tabs = [
-  { id: 'dashboard', label: '数据大屏', comp: DashboardView, auth: false },
-  { id: 'books', label: '书目检索与画像', comp: BooksView, auth: false },
-  { id: 'predict', label: '评分预测排序', comp: PredictView, auth: false },
-  { id: 'recommend', label: '个性化推荐', comp: RecommendView, auth: false },
-  { id: 'profile', label: '用户兴趣引导', comp: ProfileView, auth: false },
-  { id: 'replay', label: '回放实时监测', comp: ReplayView, auth: false },
-  { id: 'models', label: '模型分析', comp: ModelsView, auth: false },
-  { id: 'about', label: '系统说明', comp: AboutView, auth: false },
-];
-const active = ref('dashboard');
-const route = useRoute();
-const router = useRouter();
+// 会话身份在应用启动时读取一次（后续由各页面/布局按需刷新）
 onMounted(refreshAuth);
-// P4-Admin-1：/#/admin/* 由独立布局接管，普通用户端 Tab 机制保持不动
-const isAdminRoute = computed(() => route.path.startsWith('/admin'));
 </script>
 
 <template>
-  <!-- 管理员端：独立布局整页接管 -->
-  <router-view v-if="isAdminRoute" />
-  <!-- 普通用户端（原有 Tab 机制，保持不动） -->
-  <template v-else>
-  <header class="topbar">
-    <div class="brand">
-      <h1>开放图书评分预测与个性化推荐系统</h1>
-      <p>采集 → 清洗 → 建模 → 服务 · 大数据综合工程实训</p>
-    </div>
-    <div class="userbox">
-      <template v-if="auth.user">
-        <span class="uname">{{ auth.user.display_name || auth.user.username }}</span>
-        <button v-if="auth.user.role === 'admin'" class="act admin-entry" data-testid="admin-entry"
-                @click="router.push('/admin/overview')">管理端</button>
-        <button class="act logout" @click="logout">退出登录</button>
-      </template>
-      <button v-else class="act" @click="active = 'auth'">登录 / 注册</button>
-    </div>
-  </header>
-  <nav class="tabs" role="tablist">
-    <button v-for="t in tabs" :key="t.id" role="tab" :aria-selected="active === t.id"
-            :class="{ on: active === t.id }" @click="active = t.id">{{ t.label }}</button>
-    <button v-if="!auth.user" role="tab" :aria-selected="active === 'auth'"
-            :class="{ on: active === 'auth' }" @click="active = 'auth'">登录 / 注册</button>
-  </nav>
-  <main>
-    <AuthView v-if="active === 'auth' && !auth.user" />
-    <component v-else-if="tabs.find(t => t.id === active)" :is="tabs.find(t => t.id === active).comp" />
-  </main>
-  <footer class="foot">回放监测数据为历史事件回放 · 模拟时间（每 1000 条评分推进 1 个模拟秒）</footer>
-  </template>
+  <!-- /admin/* 由 AdminLayout 接管；其余为阶段 B 统一用户端 UserLayout -->
+  <router-view />
 </template>
 
 <style>

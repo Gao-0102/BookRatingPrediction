@@ -327,11 +327,11 @@ const text = (page, sel) => page.textContent(sel);
   ok('route.refresh_admin_ok', (await page.locator('.admin-title').textContent()).trim() === '推荐模型分析', 'reload');
   ok('route.hash_preserved', page.url().includes('#/admin/models'), page.url());
 
-  // 用户端 8 Tab 不受影响
+  // 用户端统一导航不受影响（阶段 B 重构后）
   await page.goto(`${BASE}/#/`);
-  await page.waitForSelector('.tabs', { timeout: 15000 });
-  const tabCount = await page.locator('.tabs button').count();
-  ok('user_end.tabs_intact', tabCount >= 8, `tabs=${tabCount}`);
+  await page.waitForSelector('.user-shell .user-nav', { timeout: 15000 });
+  const navCount = await page.locator('.user-nav a').count();
+  ok('user_end.nav_intact', navCount >= 5, `nav_links=${navCount}`);
 
   ok('console.no_errors', consoleErrors.length === 0, consoleErrors.slice(0, 3).join(' || '));
 

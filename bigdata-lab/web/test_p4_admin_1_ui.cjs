@@ -86,11 +86,11 @@ const ok = (name, cond, detail = '') => {
          `title=${t.trim()} placeholderGone=${placeholderGone}`);
     }
 
-    // 用户端不受影响：返回普通用户端正常
+    // 用户端不受影响：返回普通用户端正常（阶段 B 已改为统一用户端导航）
     await page.goto(`${BASE}/#/`);
-    await page.waitForSelector('.tabs', { timeout: 15000 });
-    const tabs = await page.locator('.tabs button').count();
-    ok('admin.user_end_intact', tabs >= 8, `tabs=${tabs}`);
+    await page.waitForSelector('.user-shell .user-nav', { timeout: 15000 });
+    const navLinks = await page.locator('.user-nav a').count();
+    ok('admin.user_end_intact', navLinks >= 5, `nav_links=${navLinks}`);
   }
 
   fs.writeFileSync(`p4_admin_1_ui_${stage}_results.json`, JSON.stringify(results, null, 1));

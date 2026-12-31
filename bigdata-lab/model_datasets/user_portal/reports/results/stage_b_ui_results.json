@@ -1,0 +1,184 @@
+{
+ "stage": "user_portal_stage_b",
+ "generated_at": "2026-12-31T02:40:15.619Z",
+ "total": 35,
+ "passed": 35,
+ "failed": 0,
+ "results": [
+  {
+   "name": "guest.nav_5_links",
+   "pass": true,
+   "detail": "[\"首页\",\"图书库\",\"智能预测\",\"为我推荐\",\"我的书架\"]"
+  },
+  {
+   "name": "guest.login_cta",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "guest.no_admin_entry",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "guest.hero_cta",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "guest.search_entry",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "guest.books_match_api",
+   "pass": true,
+   "detail": "cards=8 title=\"The Lovely Bones: A Novel\" expect=\"The Lovely Bones: A Novel\""
+  },
+  {
+   "name": "guest.hero_total_from_api",
+   "pass": true,
+   "detail": "在 270,930 册书目中，找到下一本值得读的书"
+  },
+  {
+   "name": "guest.footer_sources",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "guest.search_navigates_library",
+   "pass": true,
+   "detail": "#/library?kw=Harry | 已接收搜索关键词Harry"
+  },
+  {
+   "name": "library.shell_honest",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "shells.honest_boundaries",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "login.form_fields",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "login.error_feedback",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "login.user_lands_home",
+   "pass": true,
+   "detail": "#/"
+  },
+  {
+   "name": "user.welcome_from_session",
+   "pass": true,
+   "detail": "me={\"authenticated\":true,\"platform_user_id\":\"pu_117636fd8a78\",\"username\":\"p4usb84782\",\"display_name\":null,\"role\":\"user\"} h1=你好，p4usb84782"
+  },
+  {
+   "name": "user.no_admin_entry",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "user.recommend_empty_matches_api",
+   "pass": true,
+   "detail": "api=404"
+  },
+  {
+   "name": "user.interest_empty_matches_api",
+   "pass": true,
+   "detail": "{\"user_id\":\"pu_117636fd8a78\",\"user_id_type\":\"platform_user_id\",\"state_version\":0,\"top_interest\":null,\"note\":\"暂无行为兴趣（尚无行为"
+  },
+  {
+   "name": "user.recent_activity_gap_honest",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "user.hot_books_real",
+   "pass": true,
+   "detail": "count=8 first=\"The Lovely Bones: A Novel\""
+  },
+  {
+   "name": "user.predict_entries",
+   "pass": true,
+   "detail": "count=2"
+  },
+  {
+   "name": "profile.real_account_info",
+   "pass": true,
+   "detail": "user=p4usb84782 id=pu_117636fd8a78 role=普通用户"
+  },
+  {
+   "name": "profile.no_sensitive_fields",
+   "pass": true,
+   "detail": "sensitive/hidden admin entry"
+  },
+  {
+   "name": "logout.persists_after_reload",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "register.mode_fields",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "register.auto_login_home",
+   "pass": true,
+   "detail": "me={\"authenticated\":true,\"platform_user_id\":\"pu_ce4cbbb40de4\",\"username\":\"p4regb84782\",\"display_name\":\"测试读者\",\"role\":\"user\"} shown=测试读者"
+  },
+  {
+   "name": "logout.header_button",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "guest_user.no_console_or_net_errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "admin.login_redirects_admin",
+   "pass": true,
+   "detail": "#/admin/overview"
+  },
+  {
+   "name": "admin.user_entry_visible",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "admin.entry_returns_admin",
+   "pass": true,
+   "detail": "#/admin/overview"
+  },
+  {
+   "name": "admin.no_console_or_net_errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "mobile.no_horizontal_overflow",
+   "pass": true,
+   "detail": "overflow=0"
+  },
+  {
+   "name": "mobile.nav_and_search_visible",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "mobile.no_console_or_net_errors",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}
