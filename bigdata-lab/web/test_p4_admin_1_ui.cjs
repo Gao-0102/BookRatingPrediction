@@ -78,10 +78,12 @@ const ok = (name, cond, detail = '') => {
     for (const [path, title] of pages) {
       await page.goto(`${BASE}/#${path}`);
       await page.waitForSelector('.admin-title', { timeout: 10000 });
+      await page.waitForSelector('.admin-page', { timeout: 10000 });
       const t = await page.textContent('.admin-title');
-      const empty = await page.isVisible('text=本模块尚未开放');
-      ok(`admin.page_${title}`, t.trim() === title && empty,
-         `title=${t.trim()} empty=${empty}`);
+      // P4-Admin-3：占位内容已由真实图表页面替换（不再断言「尚未开放」占位文案）
+      const placeholderGone = !(await page.isVisible('text=本模块尚未开放'));
+      ok(`admin.page_${title}`, t.trim() === title && placeholderGone,
+         `title=${t.trim()} placeholderGone=${placeholderGone}`);
     }
 
     // 用户端不受影响：返回普通用户端正常

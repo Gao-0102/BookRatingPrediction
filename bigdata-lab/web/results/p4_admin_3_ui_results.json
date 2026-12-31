@@ -1,0 +1,285 @@
+{
+ "results": [
+  {
+   "name": "login.admin_session",
+   "pass": true,
+   "detail": "status=200"
+  },
+  {
+   "name": "C1.six_cards",
+   "pass": true,
+   "detail": "count=6"
+  },
+  {
+   "name": "C1.users_books_events_batches",
+   "pass": true,
+   "detail": "api=22/270930/233/72"
+  },
+  {
+   "name": "C1.terminal_success_rate",
+   "pass": true,
+   "detail": "expect 97.1%"
+  },
+  {
+   "name": "C1.five_status_and_merged_not_in_rate",
+   "pass": true,
+   "detail": "status chips / note"
+  },
+  {
+   "name": "C1.worker_last_sent_time",
+   "pass": true,
+   "detail": "expect 2026-12-31 01:05:02"
+  },
+  {
+   "name": "C1.worker_no_alive_claim",
+   "pass": true,
+   "detail": "honest note"
+  },
+  {
+   "name": "C2.title_present",
+   "pass": true,
+   "detail": "C2 · 数据管线规模漏斗（BX 评分清洗 5 阶段） | C3 · BX 显式评分分布（1–10 分）"
+  },
+  {
+   "name": "C3.title_present",
+   "pass": true,
+   "detail": "C2 · 数据管线规模漏斗（BX 评分清洗 5 阶段） | C3 · BX 显式评分分布（1–10 分）"
+  },
+  {
+   "name": "C2.funnel_values_match_api",
+   "pass": true,
+   "detail": "[1149780,716109,433671,49878,383793]"
+  },
+  {
+   "name": "C2.ol_separate_card",
+   "pass": true,
+   "detail": "ol.rows_in_raw=2443"
+  },
+  {
+   "name": "C3.distribution_match_api",
+   "pass": true,
+   "detail": "apiTotal=383793"
+  },
+  {
+   "name": "C3.total_in_card",
+   "pass": true,
+   "detail": "total=383793"
+  },
+  {
+   "name": "C6.stacked_bar_match_api",
+   "pass": true,
+   "detail": "plat=160 bx=73"
+  },
+  {
+   "name": "C6.effective_states_shown",
+   "pass": true,
+   "detail": "{\"favorite_active\":11,\"current_rating_set\":19,\"interest_state_changes\":70}"
+  },
+  {
+   "name": "C6.caliber_note_visible",
+   "pass": true,
+   "detail": "note"
+  },
+  {
+   "name": "C7.trend_days_match_api",
+   "pass": true,
+   "detail": "ui=3 api=3"
+  },
+  {
+   "name": "C7.trend_totals_match_api",
+   "pass": true,
+   "detail": "total series"
+  },
+  {
+   "name": "C7.event_time_note",
+   "pass": true,
+   "detail": "note"
+  },
+  {
+   "name": "C8.kpi_match_api",
+   "pass": true,
+   "detail": "[11,19,12]"
+  },
+  {
+   "name": "C8.histogram_match_api",
+   "pass": true,
+   "detail": "[18,4,5,3,1,0]"
+  },
+  {
+   "name": "C8.profile_status_empty_honest",
+   "pass": true,
+   "detail": "profile_empty=true"
+  },
+  {
+   "name": "C8.global_scope_note",
+   "pass": true,
+   "detail": "scope note"
+  },
+  {
+   "name": "C9.group_titles",
+   "pass": true,
+   "detail": "groups"
+  },
+  {
+   "name": "C9.rating_table_match_api",
+   "pass": true,
+   "detail": "bias MAE=1.270327"
+  },
+  {
+   "name": "C9.topk_table_match_api",
+   "pass": true,
+   "detail": "lg recall=0.5942"
+  },
+  {
+   "name": "C9.topk_chart_match_api",
+   "pass": true,
+   "detail": "idx=2"
+  },
+  {
+   "name": "C10.badge_not_baseline",
+   "pass": true,
+   "detail": "badge"
+  },
+  {
+   "name": "C10.no_overclaim_wording",
+   "pass": true,
+   "detail": "must not claim"
+  },
+  {
+   "name": "C10.chart_match_api",
+   "pass": true,
+   "detail": "dyn=0.146667 pop=0.3"
+  },
+  {
+   "name": "C10.registry_online_usable_0",
+   "pass": true,
+   "detail": "registry consistency"
+  },
+  {
+   "name": "C11.rows_match_api",
+   "pass": true,
+   "detail": "ui=20 api=20"
+  },
+  {
+   "name": "C11.online_usable_all_zero",
+   "pass": true,
+   "detail": "0,0,0,0,0"
+  },
+  {
+   "name": "C11.event_stream_expand",
+   "pass": true,
+   "detail": "expand"
+  },
+  {
+   "name": "C11.event_stream_collapse",
+   "pass": true,
+   "detail": "collapse"
+  },
+  {
+   "name": "C13.donut_semantic_vs_fallback",
+   "pass": true,
+   "detail": "[{\"name\":\"语义个性化\",\"value\":1340,\"itemStyle\":{\"color\":\"#1d4ed8\"}},{\"name\":\"热门回退\",\"value\":60,\"itemStyle\":{\"color\":\"#f59e0b\"}}]"
+  },
+  {
+   "name": "C13.fallback_reason_visible",
+   "pass": true,
+   "detail": "fallback detail table"
+  },
+  {
+   "name": "C13.batch_chart_match_api",
+   "pass": true,
+   "detail": "[67,3,1,1]"
+  },
+  {
+   "name": "C14.pie_match_api",
+   "pass": true,
+   "detail": "[68,2,163,0,0]"
+  },
+  {
+   "name": "C14.merged_neutral_not_failed",
+   "pass": true,
+   "detail": "merged gray"
+  },
+  {
+   "name": "C15.bars_match_api",
+   "pass": true,
+   "detail": "[3.1839,6.8031,66.385]"
+  },
+  {
+   "name": "C15.over60_state",
+   "pass": true,
+   "detail": "over60"
+  },
+  {
+   "name": "C15.latency_definition",
+   "pass": true,
+   "detail": "note"
+  },
+  {
+   "name": "state.api_failure_shown",
+   "pass": true,
+   "detail": "error card"
+  },
+  {
+   "name": "state.api_failure_has_retry",
+   "pass": true,
+   "detail": "retry btn"
+  },
+  {
+   "name": "state.api_retry_recovers",
+   "pass": true,
+   "detail": "recovered"
+  },
+  {
+   "name": "state.empty_data_shown",
+   "pass": true,
+   "detail": "empty text"
+  },
+  {
+   "name": "state.empty_renders_other_cards",
+   "pass": true,
+   "detail": "other cards still render"
+  },
+  {
+   "name": "state.403_message_shown",
+   "pass": true,
+   "detail": "403 state"
+  },
+  {
+   "name": "state.401_login_guide",
+   "pass": true,
+   "detail": "login guide"
+  },
+  {
+   "name": "state.user_403_page",
+   "pass": true,
+   "detail": "regSt=200"
+  },
+  {
+   "name": "inst.no_duplicate_after_switching",
+   "pass": true,
+   "detail": "instances=2"
+  },
+  {
+   "name": "route.refresh_admin_ok",
+   "pass": true,
+   "detail": "reload"
+  },
+  {
+   "name": "route.hash_preserved",
+   "pass": true,
+   "detail": "http://127.0.0.1:18080/#/admin/models"
+  },
+  {
+   "name": "user_end.tabs_intact",
+   "pass": true,
+   "detail": "tabs=8"
+  },
+  {
+   "name": "console.no_errors",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "total": 56
+}

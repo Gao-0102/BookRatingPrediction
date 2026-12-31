@@ -118,6 +118,12 @@ curl http://127.0.0.1:18000/api/summary     # 后端 FastAPI（/docs 有接口�
   - 性能：coverage 端点 94 万行聚合实测超标 → 按设计 §4.9 采用 60s 内存缓存 + 后台预热（stale-while-revalidate），P95 0.076s；其余端点 P95 ≤1.4s
   - 测试：test_p4_admin_2.py 117/117 + 回归 Admin-1 18 + P4-5 44 + P4-5.1 38 + P4-6 19 + P4-7 41 + 资产审计 OK；测试账号 0 残留
   - 报告：`admin_dashboard/reports/p4_admin_2_implementation_report.md`；纪律：验收通过才进阶段 B（前端 12 张 P0 图表）
+- ✅ **P4-Admin-3 管理员后台 12 张 P0 图表已完成（2026-12-31），停在待人工验收**：
+  - 5 页面接入真实数据：C1 总览 6 卡；C2/C3 数据分析；C6/C7/C8 用户行为（C8 为 v2.1 全局聚合）；C9/C10/C11/C13 推荐模型；C14/C15 系统运行
+  - 真实 API 适配两处（未改后端）：C13 无按日拆分→累计环形+批次条+回退明细；C15 无逐任务散点→P50/P95/Max 分位条+>60s 明细
+  - 统一封装：`web/src/admin/{api,useAdminResource,format,chartBase}.js` + `components/{EChart,ChartCard}.vue`（401/403 走既有 refreshAuth→AdminLayout 登录引导/403 页；卸载 dispose + ResizeObserver）
+  - 测试：UI 56/56（含数值对 API 逐值比对、空态/500/403/401、实例不重复、控制台零错误、刷新路由）+ 回归 18/117/14/44/38/19/41 + 资产审计 OK；账号 0 残留
+  - 报告：`admin_dashboard/reports/p4_admin_3_implementation_report.md` + `reports/screenshots/`；纪律：验收通过才进 P1 图表 / P4-Admin-4
 
 ## 8. 文档与代码同步约定
 
@@ -145,6 +151,7 @@ curl http://127.0.0.1:18000/api/summary     # 后端 FastAPI（/docs 有接口�
 | P4-7 | 全系统集成测试与最终验收（正式启动命令含 --profile web；令牌 fail-closed 收紧；Worker 恢复 900s→60s；API E2E 41 + 浏览器 UI E2E 13 + DB 中断恢复 + 资产审计全 unchanged + 测试数据清理至 0；合计 167 项通过） | `p4/p4_7/reports/p4_7_final_acceptance_report.md` |
 | P4-Admin-1 | 管理员端基础框架（role 列迁移 001 + promote_admin.py 受控提升 + require_admin 实时授权 + 前端 /#/admin 5 空页面；API 18 + UI 14 测试） | `bigdata-lab/model_datasets/admin_dashboard/reports/p4_admin_1_implementation_report.md` |
 | P4-Admin-2 | 管理员端 15 个只读统计 API（v2.1 口径；评估资产方案 B `assets/eval_summaries.json`；coverage 60s 缓存补救；117 项测试 + 回归 18/44/38/19/41 + 资产审计 OK） | `bigdata-lab/model_datasets/admin_dashboard/reports/p4_admin_2_implementation_report.md` |
+| P4-Admin-3 | 管理员后台 12 张 P0 图表（C1/C2/C3/C6/C7/C8/C9/C10/C11/C13/C14/C15 接入真实 API；EChart+ChartCard 统一封装；UI 56 项 + 回归 18/117/14/44/38/19/41 + 资产审计 OK） | `bigdata-lab/model_datasets/admin_dashboard/reports/p4_admin_3_implementation_report.md` |
 
 - **关键事实**：动态模型 `rec.semantic_dynamic` 状态 evaluated/registered（离线 Hit@20=0.147 未过热门基线 0.300，不声称优于基线）；search 事件经书名/作者 LOCATE 匹配映射为图书兴趣（不在容器装 MiniLM）；Worker 已服务化为容器 `bdprac-worker`（`--loop 5`，仅 numpy；本地调试仍可宿主机 `python p4/p4_5/recommendation_worker.py --loop`）；MySQL 新增 10 张 `t_*` 表；P4-5 隔离测试用户 888801–888805/p45_test_platform 为设计保留数据（p46/p47 测试账号验收后已清理）。
 - **需求/设计/评估三份正式文档**在 `docs/图书个性化推荐*.md`（V1.1）。
