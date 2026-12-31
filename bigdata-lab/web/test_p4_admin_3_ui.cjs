@@ -316,7 +316,7 @@ const text = (page, sel) => page.textContent(sel);
     await waitCharts(page, 2);
   }
   const instCount = await page.evaluate(() => document.querySelectorAll('div[_echarts_instance_]').length);
-  ok('inst.no_duplicate_after_switching', instCount === 2, `instances=${instCount}`);
+  ok('inst.no_duplicate_after_switching', instCount === 3, `instances=${instCount}`);
 
   // 刷新后管理员路由正常
   await page.goto(`${BASE}/#/admin/models`);

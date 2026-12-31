@@ -1,10 +1,12 @@
-<!-- P4-Admin-3 系统运行分析（C14 推荐任务状态分布、C15 任务处理耗时）
-     数据源：GET /api/admin/system/task-status、/system/task-latency。
+<!-- P4-Admin-3/4 系统运行分析（C14 推荐任务状态分布、C15 任务处理耗时；
+     P1：C16 Worker 处理量趋势、C17 任务失败原因分布）
+     数据源：GET /api/admin/system/task-status、/system/task-latency、
+     /system/worker-throughput、/system/task-failures。
      口径：merged 为正常去重终态（灰色，非异常、不计入成功率分母）；pending/processing
      为未达终态（不计入成功率分母）；耗时 = 入队(created_at)→出队(sent_at)，含 ≤5s
      轮询等待，非纯计算耗时；failed 单独序列展示不混入成功耗时分布。 -->
 <script setup>
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useAdminResource } from './useAdminResource.js';
 import { describeAdminError } from './api.js';
 import { fmtNum, fmtTime } from './format.js';
@@ -73,6 +75,85 @@ const over60 = computed(() => {
   const b = ((d.failed && d.failed.over_60s) || []).map((x) => ({ ...x, group: 'failed' }));
   return a.concat(b);
 });
+// ---------------- C16 Worker 处理量趋势（P1） ----------------
+const gran = ref('hour');
+const thrRes = useAdminResource('/system/worker-throughput', () => ({ granularity: gran.value }));
+const thr = computed(() => thrRes.data.value || null);
+const thrErr = computed(() => (thrRes.error.value ? describeAdminError(thrRes.error.value) : ''));
+function switchGran(g) {
+  if (gran.value === g) return;
+  gran.value = g;
+  thrRes.load();
+}
+const THR_STATUS_COLOR = { success: '#10b981', merged: '#94a3b8', failed: '#ef4444', pending: '#f59e0b', processing: '#0ea5e9' };
+const thrOption = computed(() => {
+  const d = thr.value;
+  if (!d) return {};
+  const keys = Object.keys(d.throughput || {}).sort();
+  const byStatus = d.by_status || {};
+  const set = new Set();
+  keys.forEach((k) => Object.keys(byStatus[k] || {}).forEach((st) => set.add(st)));
+  const order = ['success', 'merged', 'failed', 'pending', 'processing'];
+  const statuses = Array.from(set).sort((a, b) => {
+    const ia = order.indexOf(a); const ib = order.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
+  });
+  const fmtBucket = (k) => (d.granularity === 'hour' ? `${k.slice(5, 10)} ${k.slice(11, 13)}:00` : k.slice(5, 10));
+  return {
+    grid: { ...GRID, left: 56, right: 24, top: 48, bottom: 34 },
+    legend: { top: 0, left: 0, itemWidth: 12, itemHeight: 10, textStyle: LABEL_STYLE },
+    tooltip: {
+      trigger: 'axis', axisPointer: { type: 'shadow' },
+      formatter: (ps) => {
+        const k = keys[ps[0].dataIndex];
+        return `${k}<br/>合计处理：${fmtNum(d.throughput[k])}<br/>`
+          + ps.map((p) => `${p.seriesName}：${fmtNum(p.value)}`).join('<br/>');
+      },
+    },
+    xAxis: { type: 'category', data: keys.map(fmtBucket), axisLine: AXIS_LINE, axisTick: { alignWithLabel: true }, axisLabel: { ...LABEL_STYLE, interval: 0, rotate: keys.length > 10 ? 30 : 0 } },
+    yAxis: { type: 'value', name: '处理任务数（含 merged）', nameTextStyle: LABEL_STYLE, minInterval: 1, axisLine: AXIS_LINE, splitLine: SPLIT_LINE, axisLabel: LABEL_STYLE },
+    series: statuses.map((st) => ({
+      name: st, type: 'bar', stack: 'total', barMaxWidth: 34,
+      data: keys.map((k) => Number((byStatus[k] || {})[st] || 0)),
+      itemStyle: { color: THR_STATUS_COLOR[st] || '#8b5cf6' },
+      emphasis: { focus: 'series' },
+    })),
+  };
+});
+
+// ---------------- C17 任务失败原因（P1） ----------------
+const failRes = useAdminResource('/system/task-failures');
+const fail = computed(() => failRes.data.value || null);
+const failErr = computed(() => (failRes.error.value ? describeAdminError(failRes.error.value) : ''));
+const failRows = computed(() => {
+  const c = (fail.value && fail.value.error_type_counts) || {};
+  return Object.entries(c).map(([type, count]) => ({ type, count: Number(count) }))
+    .sort((a, b) => b.count - a.count || a.type.localeCompare(b.type));
+});
+const failOption = computed(() => {
+  const rows = failRows.value;
+  return {
+    grid: { ...GRID, left: 150, right: 70, top: 18, bottom: 26 },
+    tooltip: {
+      trigger: 'axis', axisPointer: { type: 'shadow' },
+      formatter: (ps) => {
+        const r = rows[ps[0].dataIndex];
+        return `${r.type}<br/>失败任务数：${fmtNum(r.count)}`;
+      },
+    },
+    xAxis: { type: 'value', minInterval: 1, axisLine: AXIS_LINE, splitLine: SPLIT_LINE, axisLabel: LABEL_STYLE },
+    yAxis: { type: 'category', inverse: true, data: rows.map((r) => r.type), axisLine: AXIS_LINE, axisTick: { show: false }, axisLabel: { ...LABEL_STYLE, fontSize: 12 } },
+    series: [{
+      type: 'bar', barMaxWidth: 28, data: rows.map((r) => r.count),
+      itemStyle: { color: '#ef4444', borderRadius: [0, 4, 4, 0] },
+      label: { show: true, position: 'right', color: '#44546b', fontSize: 12 },
+    }],
+  };
+});
+const allFailuresInjected = computed(() => {
+  const items = (fail.value && fail.value.items) || [];
+  return items.length > 0 && items.every((i) => /^p45(1)?t/i.test(String(i.event_id || '')));
+});
 </script>
 
 <template>
@@ -125,6 +206,62 @@ const over60 = computed(() => {
         <p class="foot-note">{{ latRes.data.value.note }}</p>
       </div>
     </ChartCard>
+
+    <!-- C16 Worker 处理量趋势（P1） -->
+    <ChartCard
+      title="C16 · Worker 处理量趋势（按小时 / 按日，按状态堆叠）"
+      note="口径：t_event_outbox WHERE sent_at IS NOT NULL，按 sent_at 分桶计数（hour/day），并按 status 堆叠。merged 计入 Worker 处理量（Worker 确实处理了它们），其时间戳为被合并时刻——吞吐含义是「Worker 每轮处理事件数」而非「生成批次数」；无心跳字段，不提供 Worker 存活判断。"
+      :time="thr ? `统计时间范围：${thr.time_range?.note || '—'}　·　数据生成时间：${fmtTime(thr.generated_at)}　·　最近处理时间：${fmtTime(thr.last_sent_at)}　·　合计处理事件 ${fmtNum(thr.total_processed)}` : ''"
+      :loading="thrRes.loading.value" :error="thrErr" :empty="!!(thr && thr.empty)"
+      empty-text="暂无已处理任务（空结果）"
+      @retry="thrRes.load()"
+    >
+      <template v-if="thr">
+        <div class="filter-row">
+          <span>统计粒度：</span>
+          <button class="act small" :class="{ active: gran === 'hour' }" @click="switchGran('hour')">按小时</button>
+          <button class="act small" :class="{ active: gran === 'day' }" @click="switchGran('day')">按日</button>
+          <span class="status">当前返回粒度：{{ thr.granularity }}；柱高 = 该时段处理事件总数（按状态堆叠）</span>
+        </div>
+        <EChart :option="thrOption" height="280px" />
+        <p class="foot-note">{{ thr.note }}</p>
+      </template>
+    </ChartCard>
+
+    <!-- C17 任务失败原因分布（P1） -->
+    <ChartCard
+      title="C17 · 任务失败原因分布（错误类型分类 + 脱敏明细）"
+      note="口径：t_event_outbox status='failed' 全量（明细 limit 100）；错误类型按 payload_json.error 冒号前缀归类；仅返回脱敏白名单字段（不返回 payload_json 原文），error 服务端截断 ≤200 字符。失败数为 0 时显示「无失败任务」占位，不虚构数据。"
+      :time="fail ? `统计时间范围：${fail.time_range?.note || '—'}　·　数据生成时间：${fmtTime(fail.generated_at)}　·　失败任务数 ${fmtNum(fail.failed_total)}` : ''"
+      :loading="failRes.loading.value" :error="failErr" :empty="!!(fail && (fail.empty || fail.failed_total === 0))"
+      empty-text="无失败任务（空结果）"
+      @retry="failRes.load()"
+    >
+      <template v-if="fail">
+        <div class="sub-title">按错误类型计数</div>
+        <EChart :option="failOption" height="210px" />
+        <div class="sub-title">失败任务明细（脱敏字段）</div>
+        <div class="table-wrap">
+          <table class="mini-table">
+            <thead>
+              <tr><th>outbox_id</th><th>event_id</th><th>错误类型</th><th class="num">重试次数</th><th>failed_at</th><th>error（≤200 字符）</th></tr>
+            </thead>
+            <tbody>
+              <tr v-for="i in fail.items" :key="i.outbox_id">
+                <td>{{ i.outbox_id }}</td>
+                <td class="mono">{{ i.event_id }}</td>
+                <td>{{ i.error_type }}</td>
+                <td class="num">{{ i.retry_count }}</td>
+                <td>{{ fmtTime(i.failed_at) }}</td>
+                <td class="mono err-msg">{{ i.error }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="foot-note" v-if="allFailuresInjected">说明：当前失败样本均为 P4-5.1 验收测试注入（event_id 以 p45t / p451t 开头），含验收测试流量，不代表线上真实故障率；后续真实失败以本表明细为准。</p>
+        <p class="foot-note">{{ fail.payload_note }}</p>
+      </template>
+    </ChartCard>
   </div>
 </template>
 
@@ -140,4 +277,10 @@ const over60 = computed(() => {
 .mini-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .mini-table th, .mini-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
 .foot-note { margin: 10px 0 0; color: #67748e; font-size: 12px; line-height: 1.6; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 13px; color: #44546b; }
+button.act.small { padding: 4px 12px; font-size: 12px; background: #fff; color: #16337f; border: 1px solid var(--line); }
+button.act.small.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.table-wrap { overflow-x: auto; }
+.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+.err-msg { max-width: 420px; word-break: break-all; white-space: normal; }
 </style>

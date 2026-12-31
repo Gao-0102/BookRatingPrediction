@@ -1,0 +1,175 @@
+{
+ "results": [
+  {
+   "name": "login.admin_session",
+   "pass": true,
+   "detail": "status=200"
+  },
+  {
+   "name": "C4.title_present",
+   "pass": true,
+   "detail": "C4 title"
+  },
+  {
+   "name": "C4.three_calibers_cards",
+   "pass": true,
+   "detail": "3 caliber cards"
+  },
+  {
+   "name": "C4.library_values",
+   "pass": true,
+   "detail": "lib=0.000005092136056438233/0.9999949079"
+  },
+  {
+   "name": "C4.ncf_values",
+   "pass": true,
+   "detail": "ncf=0.00003763/0.99996237"
+  },
+  {
+   "name": "C4.graph_values",
+   "pass": true,
+   "detail": "graph=0.00004751363410292773"
+  },
+  {
+   "name": "C4.no_merged_density_claim",
+   "pass": true,
+   "detail": "caliber discipline"
+  },
+  {
+   "name": "C5.title_present",
+   "pass": true,
+   "detail": "C5 title"
+  },
+  {
+   "name": "C5.ring_values_match_api",
+   "pass": true,
+   "detail": "ui=[36044,234886] api=36044/270930"
+  },
+  {
+   "name": "C5.ratio_and_featbooks",
+   "pass": true,
+   "detail": "ratio=0.133038"
+  },
+  {
+   "name": "C5.gap3_honest",
+   "pass": true,
+   "detail": "GAP-3 note"
+  },
+  {
+   "name": "C12.title_present",
+   "pass": true,
+   "detail": "C12 title"
+  },
+  {
+   "name": "C12.bar_values_match_api",
+   "pass": true,
+   "detail": "ui=[249,20,32950] api=249,20,32950"
+  },
+  {
+   "name": "C12.distinct_books_not_items",
+   "pass": true,
+   "detail": "distinct_books shown"
+  },
+  {
+   "name": "C12.gap6_honest",
+   "pass": true,
+   "detail": "GAP-6 + concentration limitation"
+  },
+  {
+   "name": "C12.no_group_merge",
+   "pass": true,
+   "detail": "no merged total"
+  },
+  {
+   "name": "C16.title_present",
+   "pass": true,
+   "detail": "C16 title"
+  },
+  {
+   "name": "C16.x_axis_buckets_match_api",
+   "pass": true,
+   "detail": "ui=6 api=6"
+  },
+  {
+   "name": "C16.hour_stacked_total_match_api",
+   "pass": true,
+   "detail": "ui=[4,77,1,26,26,97] api=[4,77,1,26,26,97]"
+  },
+  {
+   "name": "C16.merged_counted_note",
+   "pass": true,
+   "detail": "C16 note"
+  },
+  {
+   "name": "C16.switch_to_day_match_api",
+   "pass": true,
+   "detail": "ui=[108,123] api=[108,123]"
+  },
+  {
+   "name": "C16.day_bucket_label",
+   "pass": true,
+   "detail": "[\"12-30\",\"12-31\"]"
+  },
+  {
+   "name": "C17.title_present",
+   "pass": true,
+   "detail": "C17 title"
+  },
+  {
+   "name": "C17.bar_values_match_api",
+   "pass": true,
+   "detail": "ui={\"AttributeError\":1,\"KeyError\":1} api={\"KeyError\":1,\"AttributeError\":1}"
+  },
+  {
+   "name": "C17.detail_rows_match_api",
+   "pass": true,
+   "detail": "ui=2 api=2"
+  },
+  {
+   "name": "C17.payload_sanitized",
+   "pass": true,
+   "detail": "sanitized whitelist"
+  },
+  {
+   "name": "C17.test_injection_note",
+   "pass": true,
+   "detail": "test injection note"
+  },
+  {
+   "name": "inst.no_duplicate_system",
+   "pass": true,
+   "detail": "instances=4"
+  },
+  {
+   "name": "inst.no_duplicate_data",
+   "pass": true,
+   "detail": "instances=3"
+  },
+  {
+   "name": "console.no_errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "state.c17_empty_shown",
+   "pass": true,
+   "detail": "C17 empty"
+  },
+  {
+   "name": "state.c12_empty_shown",
+   "pass": true,
+   "detail": "C12 empty"
+  },
+  {
+   "name": "state.c16_failure_shown",
+   "pass": true,
+   "detail": "C16 failure"
+  },
+  {
+   "name": "state.c16_retry_recovers",
+   "pass": true,
+   "detail": "C16 recovered"
+  }
+ ],
+ "total": 34
+}

@@ -1,5 +1,5 @@
-<!-- P4-Admin-3 推荐模型分析（C9 历史离线模型评估总表、C10 动态语义 vs 热门基线、
-     C11 模型登记状态一览、C13 推荐来源构成）
+<!-- P4-Admin-3/4 推荐模型分析（C9 历史离线模型评估总表、C10 动态语义 vs 热门基线、
+     C11 模型登记状态一览、C13 推荐来源构成；P1：C12 推荐目录覆盖）
      数据源：GET /api/admin/models/eval-summary、/models/dynamic-eval、/models/registry、
      /rec/source-composition（真实接口，无模拟数据）。
      口径红线：
@@ -12,7 +12,7 @@
 import { computed, ref } from 'vue';
 import { useAdminResource } from './useAdminResource.js';
 import { describeAdminError } from './api.js';
-import { fmtNum, fmtTime, fmtDate } from './format.js';
+import { fmtNum, fmtPct, fmtTime, fmtDate } from './format.js';
 import { GRID, AXIS_LINE, SPLIT_LINE, LABEL_STYLE, PALETTE } from './chartBase.js';
 import ChartCard from './components/ChartCard.vue';
 import EChart from './components/EChart.vue';
@@ -214,6 +214,49 @@ const srcBatchOption = computed(() => {
   };
 });
 const fallbackRows = computed(() => ((src.value && src.value.item_level_personalized) || []).filter((r) => r.is_fallback || r.candidate_source === 'popular_fallback'));
+// ---------------- C12 推荐目录覆盖（P1） ----------------
+const covRes = useAdminResource('/rec/coverage');
+const cov = computed(() => covRes.data.value || null);
+const covErr = computed(() => (covRes.error.value ? describeAdminError(covRes.error.value) : ''));
+const COV_GROUP = {
+  'rec.semantic_dynamic': '动态语义推荐（semantic_dynamic）',
+  'rec.popularity': 'Popularity 全量批（popularity）',
+  'rec.semantic_p2_top20': '语义静态 Top-20（semantic_static）',
+};
+const covRows = computed(() => {
+  const g = (covRes.data.value && covRes.data.value.groups) || {};
+  const order = ['rec.semantic_dynamic', 'rec.popularity', 'rec.semantic_p2_top20'];
+  const keys = order.filter((k) => g[k]).concat(Object.keys(g).filter((k) => !order.includes(k)));
+  return keys.map((k) => {
+    const r = g[k] || {};
+    return {
+      id: k, name: COV_GROUP[k] || k, ...r,
+      ucov: (r.user_coverage_ratio === null || r.user_coverage_ratio === undefined)
+        ? '—（不定义）' : fmtPct(r.user_coverage_ratio, 1),
+      color: k === 'rec.semantic_dynamic' ? PALETTE[0] : (k === 'rec.popularity' ? PALETTE[3] : PALETTE[2]),
+    };
+  });
+});
+const covOption = computed(() => {
+  const rows = covRows.value;
+  return {
+    grid: { ...GRID, left: 190, right: 80, top: 18, bottom: 26 },
+    tooltip: {
+      trigger: 'axis', axisPointer: { type: 'shadow' },
+      formatter: (ps) => {
+        const r = rows[ps[0].dataIndex];
+        return `${r.name}<br/>distinct_books：${fmtNum(r.distinct_books)}<br/>批次：${fmtNum(r.batches)} · 条目：${fmtNum(r.items)} · 用户：${fmtNum(r.users)}<br/>图书覆盖率：—（不可算，GAP-6）`;
+      },
+    },
+    xAxis: { type: 'value', minInterval: 1, axisLine: AXIS_LINE, splitLine: SPLIT_LINE, axisLabel: { ...LABEL_STYLE, formatter: (v) => fmtNum(v) } },
+    yAxis: { type: 'category', inverse: true, data: rows.map((r) => r.name), axisLine: AXIS_LINE, axisTick: { show: false }, axisLabel: { ...LABEL_STYLE, fontSize: 12 } },
+    series: [{
+      type: 'bar', barMaxWidth: 26,
+      data: rows.map((r) => ({ value: r.distinct_books, itemStyle: { color: r.color, borderRadius: [0, 4, 4, 0] } })),
+      label: { show: true, position: 'right', color: '#44546b', fontSize: 12, formatter: (p) => fmtNum(p.value) },
+    }],
+  };
+});
 </script>
 
 <template>
@@ -430,6 +473,39 @@ const fallbackRows = computed(() => ((src.value && src.value.item_level_personal
           </table>
         </div>
         <p class="foot-note">{{ src.classification_rule }}</p>
+      </template>
+    </ChartCard>
+
+    <!-- ============ C12 ============ -->
+    <ChartCard
+      title="C12 · 推荐目录覆盖（按批次组分别统计，不合并）"
+      note="口径：按 t_rec_batch.model_id 分组、不合并（Popularity 大批次会主导合计）；distinct_books = 组内去重 book_id 数（本图用该绝对数，不以条目总数代替）。图书覆盖率（distinct_books ÷ bx_books_clean 270,930）与孤儿条目数当前不可算（GAP-6：t_rec_item.book_id 为 bx_book_id 数字空间，书目表主键为 isbn，无映射表），以「—」展示、不填 0；热门集中度 / Top10 书目占比（帕累托）需逐 book_id TopN 分布，已验收 API 未提供，本阶段不展示、不臆造。覆盖率 ≠ 推荐效果，仅反映目录广度。"
+      :time="cov ? `数据时点（computed_at）：${fmtTime(cov.computed_at)}　·　数据生成时间：${fmtTime(cov.generated_at)}　·　${cov.time_range?.note || ''}` : ''"
+      :loading="covRes.loading.value" :error="covErr" :empty="!!(cov && (cov.empty || !covRows.length))"
+      empty-text="暂无推荐批次覆盖数据（空结果）"
+      @retry="covRes.load()"
+    >
+      <template v-if="cov">
+        <div class="sub-title">各组推荐目录去重图书数（distinct_books）</div>
+        <EChart :option="covOption" height="230px" />
+        <div class="sub-title">分组明细（条目语义不同，不可跨组横比）</div>
+        <table class="mini-table">
+          <thead>
+            <tr><th>模型组</th><th class="num">批次数</th><th class="num">条目数</th><th class="num">用户数</th><th class="num">distinct_books</th><th>用户覆盖率</th></tr>
+          </thead>
+          <tbody>
+            <tr v-for="r in covRows" :key="r.id">
+              <td>{{ r.name }}<div class="ver">{{ r.id }}</div></td>
+              <td class="num">{{ fmtNum(r.batches) }}</td>
+              <td class="num">{{ fmtNum(r.items) }}</td>
+              <td class="num">{{ fmtNum(r.users) }}<div class="ver">bx {{ fmtNum(r.users_by_type?.bx_user_id ?? 0) }} / 平台 {{ fmtNum(r.users_by_type?.platform_user_id ?? 0) }}</div></td>
+              <td class="num"><b>{{ fmtNum(r.distinct_books) }}</b></td>
+              <td>{{ r.ucov }}<div class="ver">图书覆盖率：—（GAP-6）</div></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="foot-note">{{ cov.gap_note }}</p>
+        <p class="foot-note">用户覆盖率口径：popularity 与 semantic_static 以 BX 有交互用户全集（LightGCN 训练图 47,020 人，来源登记评估资产）为分母；动态语义为平台+BX 混合空间，比率不定义（如实展示 —）。缓存：{{ cov.cache?.note || '—' }}（ttl={{ cov.cache?.ttl_s }}s）。</p>
       </template>
     </ChartCard>
   </div>

@@ -38,12 +38,12 @@
   {
    "name": "C2.title_present",
    "pass": true,
-   "detail": "C2 · 数据管线规模漏斗（BX 评分清洗 5 阶段） | C3 · BX 显式评分分布（1–10 分）"
+   "detail": "C2 · 数据管线规模漏斗（BX 评分清洗 5 阶段） | C3 · BX 显式评分分布（1–10 分） | C4 · 用户—图书交互稀疏度（三种 ID 空间口径并列，禁止合成单一密度） | C5 · 图书语义/特征覆盖情况（分母固定：bx_books_clean 270,930 本）"
   },
   {
    "name": "C3.title_present",
    "pass": true,
-   "detail": "C2 · 数据管线规模漏斗（BX 评分清洗 5 阶段） | C3 · BX 显式评分分布（1–10 分）"
+   "detail": "C2 · 数据管线规模漏斗（BX 评分清洗 5 阶段） | C3 · BX 显式评分分布（1–10 分） | C4 · 用户—图书交互稀疏度（三种 ID 空间口径并列，禁止合成单一密度） | C5 · 图书语义/特征覆盖情况（分母固定：bx_books_clean 270,930 本）"
   },
   {
    "name": "C2.funnel_values_match_api",
@@ -258,7 +258,7 @@
   {
    "name": "inst.no_duplicate_after_switching",
    "pass": true,
-   "detail": "instances=2"
+   "detail": "instances=3"
   },
   {
    "name": "route.refresh_admin_ok",

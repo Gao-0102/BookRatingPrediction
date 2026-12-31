@@ -124,6 +124,12 @@ curl http://127.0.0.1:18000/api/summary     # 后端 FastAPI（/docs 有接口�
   - 统一封装：`web/src/admin/{api,useAdminResource,format,chartBase}.js` + `components/{EChart,ChartCard}.vue`（401/403 走既有 refreshAuth→AdminLayout 登录引导/403 页；卸载 dispose + ResizeObserver）
   - 测试：UI 56/56（含数值对 API 逐值比对、空态/500/403/401、实例不重复、控制台零错误、刷新路由）+ 回归 18/117/14/44/38/19/41 + 资产审计 OK；账号 0 残留
   - 报告：`admin_dashboard/reports/p4_admin_3_implementation_report.md` + `reports/screenshots/`；纪律：验收通过才进 P1 图表 / P4-Admin-4
+  - 口径核实：C2 与 Stage4 NCF 审计为不同阶段/口径（保留原数，仅在说明中标注来源与差异）；`reports/p4_admin_3_c2_caliber_verification.md`
+- ✅ **P4-Admin-4（阶段 C）管理员后台 5 张 P1 图表已完成（2026-12-31），停在待人工验收**：
+  - 数据分析 C4 三口径稀疏度卡（不合并）、C5 语义/特征覆盖（GAP-3 标「—」）；推荐模型 C12 分组 distinct_books（GAP-6 标「—」，无 TopN 密集度字段不臆造）；系统 C16 小时/日吞吐（按 status 堆叠）、C17 失败原因（脱敏明细、空态）
+  - 仅前端改动：`AdminData.vue`/`AdminModels.vue`/`AdminSystem.vue` + 新测试 `web/test_p4_admin_4_ui.cjs` 与 `tests/run_p4_admin_4_ui.py`；后端/数据库/历史资产零改动
+  - 测试：P1 UI 34/34 + Admin-3 UI 56/56 + Admin-2 API 117/117 + Admin-1 API 18/18；账号 0 残留
+  - 报告：`admin_dashboard/reports/p4_admin_4_implementation_report.md` + `reports/screenshots/admin_*_p1.png`；未进入 C18/P2，等待人工验收
 
 ## 8. 文档与代码同步约定
 
@@ -152,6 +158,7 @@ curl http://127.0.0.1:18000/api/summary     # 后端 FastAPI（/docs 有接口�
 | P4-Admin-1 | 管理员端基础框架（role 列迁移 001 + promote_admin.py 受控提升 + require_admin 实时授权 + 前端 /#/admin 5 空页面；API 18 + UI 14 测试） | `bigdata-lab/model_datasets/admin_dashboard/reports/p4_admin_1_implementation_report.md` |
 | P4-Admin-2 | 管理员端 15 个只读统计 API（v2.1 口径；评估资产方案 B `assets/eval_summaries.json`；coverage 60s 缓存补救；117 项测试 + 回归 18/44/38/19/41 + 资产审计 OK） | `bigdata-lab/model_datasets/admin_dashboard/reports/p4_admin_2_implementation_report.md` |
 | P4-Admin-3 | 管理员后台 12 张 P0 图表（C1/C2/C3/C6/C7/C8/C9/C10/C11/C13/C14/C15 接入真实 API；EChart+ChartCard 统一封装；UI 56 项 + 回归 18/117/14/44/38/19/41 + 资产审计 OK） | `bigdata-lab/model_datasets/admin_dashboard/reports/p4_admin_3_implementation_report.md` |
+| P4-Admin-4 | 管理员后台 5 张 P1 图表（C4 三口径稀疏度 / C5 语义覆盖 / C12 分组覆盖 / C16 吞吐 / C17 失败原因；P1 UI 34 项 + 回归 56/117/18 全过；仅前端改动） | `bigdata-lab/model_datasets/admin_dashboard/reports/p4_admin_4_implementation_report.md` |
 
 - **关键事实**：动态模型 `rec.semantic_dynamic` 状态 evaluated/registered（离线 Hit@20=0.147 未过热门基线 0.300，不声称优于基线）；search 事件经书名/作者 LOCATE 匹配映射为图书兴趣（不在容器装 MiniLM）；Worker 已服务化为容器 `bdprac-worker`（`--loop 5`，仅 numpy；本地调试仍可宿主机 `python p4/p4_5/recommendation_worker.py --loop`）；MySQL 新增 10 张 `t_*` 表；P4-5 隔离测试用户 888801–888805/p45_test_platform 为设计保留数据（p46/p47 测试账号验收后已清理）。
 - **需求/设计/评估三份正式文档**在 `docs/图书个性化推荐*.md`（V1.1）。
