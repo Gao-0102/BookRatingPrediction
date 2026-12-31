@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import DashboardView from './components/DashboardView.vue';
 import BooksView from './components/BooksView.vue';
 import PredictView from './components/PredictView.vue';
@@ -25,6 +25,7 @@ const tabs = [
 ];
 const active = ref('dashboard');
 const route = useRoute();
+const router = useRouter();
 onMounted(refreshAuth);
 // P4-Admin-1：/#/admin/* 由独立布局接管，普通用户端 Tab 机制保持不动
 const isAdminRoute = computed(() => route.path.startsWith('/admin'));
@@ -43,6 +44,8 @@ const isAdminRoute = computed(() => route.path.startsWith('/admin'));
     <div class="userbox">
       <template v-if="auth.user">
         <span class="uname">{{ auth.user.display_name || auth.user.username }}</span>
+        <button v-if="auth.user.role === 'admin'" class="act admin-entry" data-testid="admin-entry"
+                @click="router.push('/admin/overview')">管理端</button>
         <button class="act logout" @click="logout">退出登录</button>
       </template>
       <button v-else class="act" @click="active = 'auth'">登录 / 注册</button>
@@ -74,6 +77,7 @@ body { margin: 0; }
 .userbox { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 .userbox .uname { font-size: 14px; opacity: .95; }
 .userbox .logout { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.45); }
+.userbox .admin-entry { background: #fff; color: var(--brand-dark); font-weight: 600; }
 .topbar h1 { margin: 0; font-size: clamp(19px, 3vw, 27px); }
 .topbar p { margin: 4px 0 0; opacity: .85; font-size: 13px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px clamp(16px, 4vw, 48px); background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
