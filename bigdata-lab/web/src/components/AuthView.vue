@@ -1,7 +1,9 @@
 <script setup>
 import { ref } from 'vue';
+import { useRouter } from 'vue-router';
 import { auth, refreshAuth } from '../store/auth.js';
 
+const router = useRouter();
 const mode = ref('login'); // login | register
 const username = ref(''), password = ref(''), password2 = ref(''), displayName = ref('');
 const busy = ref(false), err = ref('');
@@ -32,6 +34,10 @@ async function submit() {
     if (!r.ok) { err.value = data?.detail || `请求失败（${r.status}）`; return; }
     await refreshAuth(); // 会话经 HttpOnly Cookie 建立，前端只读取身份摘要
     username.value = password.value = password2.value = displayName.value = '';
+    // 管理员登录后直接进入管理端（权限仍由后端 require_admin 实时校验）
+    if (auth.user?.role === 'admin') {
+      await router.push('/admin/overview');
+    }
   } catch (e) { err.value = `网络错误：${e.message}`; }
   finally { busy.value = false; }
 }
