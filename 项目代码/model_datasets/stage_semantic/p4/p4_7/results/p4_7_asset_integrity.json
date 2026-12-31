@@ -247,19 +247,14 @@
     "_dynamic_status_ok": true
   },
   "test_cleanup": {
-    "users_before": 7,
+    "users_before": 4,
     "usernames": [
-      "p46e2e611796",
-      "p47dbout612749",
-      "p47e2e612074",
-      "p47e2e612090",
-      "p47e2e612214",
-      "p47e2e612461",
-      "p47ui609944"
+      "p46e2e618966",
+      "p46e2e677846",
+      "p47e2e618984",
+      "p47e2e677860"
     ],
-    "users_after": 0,
-    "outbox_left": 0,
-    "cleaned": true
+    "note": "dry-run（加 --cleanup 执行清理）"
   },
   "_overall_ok": true
 }

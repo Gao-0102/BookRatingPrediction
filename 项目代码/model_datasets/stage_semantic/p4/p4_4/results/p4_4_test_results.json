@@ -1,23 +1,23 @@
 {
  "schema_version": "p4_4.api_tests.v1",
- "generated_at": "2026-12-30T06:22:58.456979+00:00",
+ "generated_at": "2026-12-31T00:43:18.866106+00:00",
  "base": "http://127.0.0.1:18000",
  "popularity_batch_id": "3f031fe4-f877-41f3-b766-d9f57b8cd782",
  "semantic_batch_id": "c2c1dc74-bd4e-4983-be9d-f800b296fe0b",
- "popularity_user": "126084",
- "semantic_user": "132171",
+ "popularity_user": "26509",
+ "semantic_user": "190497",
  "passed": 26,
  "failed": 0,
  "checks": [
   {
    "check": "1.popularity_query",
    "passed": true,
-   "detail": "user=126084 st=200"
+   "detail": "user=26509 st=200"
   },
   {
    "check": "2.semantic_query",
    "passed": true,
-   "detail": "user=132171 st=200"
+   "detail": "user=190497 st=200"
   },
   {
    "check": "3.sample_matches_db",
@@ -125,7 +125,7 @@
    "detail": "st=200"
   },
   {
-   "check": "12.regression /api/recommend/126084",
+   "check": "12.regression /api/recommend/26509",
    "passed": true,
    "detail": "st=200"
   },
@@ -137,7 +137,7 @@
   {
    "check": "14.db_unchanged_by_queries",
    "passed": true,
-   "detail": "{'t_rec_batch': 52, 't_rec_item': 1647520, 't_rec_reason': 1647040} -> {'t_rec_batch': 52, 't_rec_item': 1647520, 't_rec_reason': 1647040}"
+   "detail": "{'t_rec_batch': 59, 't_rec_item': 1647660, 't_rec_reason': 1647180} -> {'t_rec_batch': 59, 't_rec_item': 1647660, 't_rec_reason': 1647180}"
   }
  ]
 }

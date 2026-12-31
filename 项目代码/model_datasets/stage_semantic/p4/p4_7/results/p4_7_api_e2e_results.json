@@ -1,12 +1,12 @@
 {
   "suite": "p4_7_api_e2e",
-  "timestamp": "2026-12-30T14:36:07",
-  "test_user": "p47e2e612461",
+  "timestamp": "2026-12-31T08:45:15",
+  "test_user": "p47e2e677860",
   "passed": 41,
   "failed": 0,
   "perf": {
-    "search_s": 2.15,
-    "book_list_s": 2.35,
+    "search_s": 3.16,
+    "book_list_s": 2.8,
     "rec_query_s": 0.01
   },
   "cases": [

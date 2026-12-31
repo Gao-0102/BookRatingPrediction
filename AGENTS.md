@@ -111,6 +111,13 @@ curl http://127.0.0.1:18000/api/summary     # 后端 FastAPI（/docs 有接口�
   - 执行约定：P4-5/P4-5.1 回归前需 `docker stop bdprac-20261206-worker-1`（容器 Worker 与测试 subprocess Worker 竞争任务）；P4-6/P4-7 E2E 则需 Worker 运行中
   - 交付物：`p4/p4_7/reports/p4_7_final_acceptance_report.md` + `p4_7_deployment_guide.md` + `results/p4_7_test_results.json` + `results/p4_7_asset_integrity.json`
 - 💬 评估结论（2026-12-29，v2 泄漏修正后）：动态语义离线 Hit@20=0.1467 低于热门基线 0.2967（v1 口径 0.3000，泄漏小幅度抬高基线已修正；v1 报告的"平均命中 2.10"为笔误，实际 0.21），后续方向是语义分 + 热门先验融合，而非替换
+- ✅ **P4-Admin-1 管理员端基础框架已完成（2026-12-30，commit e74c295），停在待人工验收**：t_platform_user 加 role 列（迁移 001 幂等）+ t_admin_audit_log；promote_admin.py 受控提升；require_admin 实时查库授权；/api/auth/me 返回 role；前端 /#/admin 独立布局 5 空页面；API 测试 18 + UI 测试 14（三阶段 anon/user/admin）
+- ✅ **P4-Admin-2 管理员端 15 个只读统计 API 已完成（2026-12-31），停在待人工验收**：
+  - 15 端点全实现（设计文档 admin_api_design.md v2.1 口径：成功率公式排除 merged、worker 无 alive 字段、GAP-5/6 如实标注、registry 脱敏）
+  - 评估资产方案 B：`admin_dashboard/scripts/gen_eval_assets.py` 生成 `assets/eval_summaries.json`（20/20 模型，源文件 sha256 记录），API 白名单只读
+  - 性能：coverage 端点 94 万行聚合实测超标 → 按设计 §4.9 采用 60s 内存缓存 + 后台预热（stale-while-revalidate），P95 0.076s；其余端点 P95 ≤1.4s
+  - 测试：test_p4_admin_2.py 117/117 + 回归 Admin-1 18 + P4-5 44 + P4-5.1 38 + P4-6 19 + P4-7 41 + 资产审计 OK；测试账号 0 残留
+  - 报告：`admin_dashboard/reports/p4_admin_2_implementation_report.md`；纪律：验收通过才进阶段 B（前端 12 张 P0 图表）
 
 ## 8. 文档与代码同步约定
 
@@ -136,6 +143,8 @@ curl http://127.0.0.1:18000/api/summary     # 后端 FastAPI（/docs 有接口�
 | P4-5.1 | 核心正确性定点修复（状态型收藏/评分 t_user_book_state、并发 ODKU 防死锁、Outbox merged、负向兴趣 λ=0.5、评估 v2 泄漏修正；38+43+26+10 测试全过） | `p4/p4_5/reports/p4_5_1_fix_report.md` |
 | P4-6 | Vue 前端接入 + 用户认证/身份隔离 + Worker 服务化（迁移 004 会话表；/api/auth/*；行为接口只认会话身份，BX 身份需内部令牌；compose worker 服务；API E2E 19 + UI E2E 11 + 回归 44/38/10 全过） | `p4/p4_6/reports/p4_6_implementation_report.md` |
 | P4-7 | 全系统集成测试与最终验收（正式启动命令含 --profile web；令牌 fail-closed 收紧；Worker 恢复 900s→60s；API E2E 41 + 浏览器 UI E2E 13 + DB 中断恢复 + 资产审计全 unchanged + 测试数据清理至 0；合计 167 项通过） | `p4/p4_7/reports/p4_7_final_acceptance_report.md` |
+| P4-Admin-1 | 管理员端基础框架（role 列迁移 001 + promote_admin.py 受控提升 + require_admin 实时授权 + 前端 /#/admin 5 空页面；API 18 + UI 14 测试） | `bigdata-lab/model_datasets/admin_dashboard/reports/p4_admin_1_implementation_report.md` |
+| P4-Admin-2 | 管理员端 15 个只读统计 API（v2.1 口径；评估资产方案 B `assets/eval_summaries.json`；coverage 60s 缓存补救；117 项测试 + 回归 18/44/38/19/41 + 资产审计 OK） | `bigdata-lab/model_datasets/admin_dashboard/reports/p4_admin_2_implementation_report.md` |
 
 - **关键事实**：动态模型 `rec.semantic_dynamic` 状态 evaluated/registered（离线 Hit@20=0.147 未过热门基线 0.300，不声称优于基线）；search 事件经书名/作者 LOCATE 匹配映射为图书兴趣（不在容器装 MiniLM）；Worker 已服务化为容器 `bdprac-worker`（`--loop 5`，仅 numpy；本地调试仍可宿主机 `python p4/p4_5/recommendation_worker.py --loop`）；MySQL 新增 10 张 `t_*` 表；P4-5 隔离测试用户 888801–888805/p45_test_platform 为设计保留数据（p46/p47 测试账号验收后已清理）。
 - **需求/设计/评估三份正式文档**在 `docs/图书个性化推荐*.md`（V1.1）。

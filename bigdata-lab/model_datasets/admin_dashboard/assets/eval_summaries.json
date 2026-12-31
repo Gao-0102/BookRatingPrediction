@@ -1,0 +1,2587 @@
+{
+ "schema_version": "1.0.0",
+ "generated_at": "2026-12-31T00:26:19+00:00",
+ "generator": "gen_eval_assets.py (P4-Admin-2, 设计文档 §4.4 方案 B)",
+ "root_candidates": [
+  "<workspace>",
+  "<workspace>/项目代码"
+ ],
+ "registry_rows": 20,
+ "static": {
+  "stage4_ncf_audit": {
+   "n_users": 68160,
+   "n_books": 149734,
+   "linked_ratings": 384074,
+   "matrix_shape": [
+    68160,
+    149734
+   ],
+   "density": 3.763e-05,
+   "sparsity": 0.99996237,
+   "source": {
+    "resolved_rel": "项目代码/model_datasets/stage4_ncf/reports/metrics_summary.json",
+    "sha256": "d94208ea414ba0900515506fc56f06864c9ec1945588866049517f0391ef0b94"
+   }
+  },
+  "stage5_lightgcn_graph": {
+   "n_users_graph": 47020,
+   "n_items_graph": 95591,
+   "n_edges": 213559,
+   "density": 4.751363410292773e-05,
+   "source": {
+    "resolved_rel": "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json",
+    "sha256": "4efcad8b15dca952a10b4ded2d45307c4dee2fae8f3d6ea265a7b22936b9cb66"
+   }
+  }
+ },
+ "models": {
+  "book_quality.mlp_b": {
+   "version": "v1.0.0-stage2",
+   "task_type": "book_quality_regression",
+   "metrics": {
+    "val": {
+     "MAE": 0.508086,
+     "RMSE": 0.660905,
+     "R2": 0.087964
+    },
+    "test": {
+     "MAE": 0.488301,
+     "RMSE": 0.64409,
+     "R2": 0.163918
+    }
+   },
+   "metrics_status": "ok",
+   "sources": [
+    {
+     "raw_path": "项目代码/model_experiments/rating_prediction/mlp/metrics.json",
+     "resolved_rel": "项目代码/model_experiments/rating_prediction/mlp/metrics.json",
+     "base": "workspace_root",
+     "sha256": "642fa2fe57d2a49b90a1bfe80a31566887b01bdd5e4bc7f7d170b4bf6cef819e",
+     "bytes": 1053,
+     "status": "ok"
+    }
+   ]
+  },
+  "book_quality.mlp_e1_strict": {
+   "version": "v1.0.0-stage3",
+   "task_type": "book_quality_regression",
+   "metrics": {
+    "val": {
+     "MAE": 0.504599,
+     "RMSE": 0.650639,
+     "R2": 0.116079
+    },
+    "test": {
+     "MAE": 0.479418,
+     "RMSE": 0.644543,
+     "R2": 0.162744
+    },
+    "features": "结构化22维(OOF目标编码)"
+   },
+   "metrics_status": "ok",
+   "sources": [
+    {
+     "raw_path": "项目代码/model_datasets/stage3_text/reports/experiments_summary.json",
+     "resolved_rel": "项目代码/model_datasets/stage3_text/reports/experiments_summary.json",
+     "base": "workspace_root",
+     "sha256": "82d3b433a775981fc65de1fd74402d5f48f640767897d2fad62c47c2ae1e4203",
+     "bytes": 4938,
+     "status": "ok"
+    }
+   ]
+  },
+  "book_quality.mlp_e2m_tfidf_svd": {
+   "version": "v1.0.0-stage3",
+   "task_type": "book_quality_regression",
+   "metrics": {
+    "val": {
+     "MAE": 0.509816,
+     "RMSE": 0.667983,
+     "R2": 0.068324
+    },
+    "test": {
+     "MAE": 0.483296,
+     "RMSE": 0.646968,
+     "R2": 0.156431
+    },
+    "features": "结构化22维+TF-IDF-SVD128(附加)"
+   },
+   "metrics_status": "ok",
+   "sources": [
+    {
+     "raw_path": "项目代码/model_datasets/stage3_text/reports/experiments_summary.json",
+     "resolved_rel": "项目代码/model_datasets/stage3_text/reports/experiments_summary.json",
+     "base": "workspace_root",
+     "sha256": "82d3b433a775981fc65de1fd74402d5f48f640767897d2fad62c47c2ae1e4203",
+     "bytes": 4938,
+     "status": "ok"
+    }
+   ]
+  },
+  "book_quality.ridge_b": {
+   "version": "v1.0.0-stage2",
+   "task_type": "book_quality_regression",
+   "metrics": {
+    "val": {
+     "MAE": 0.499254,
+     "RMSE": 0.641911,
+     "R2": 0.139634
+    },
+    "test": {
+     "MAE": 0.482587,
+     "RMSE": 0.633494,
+     "R2": 0.191202
+    }
+   },
+   "metrics_status": "ok",
+   "sources": [
+    {
+     "raw_path": "项目代码/model_experiments/rating_prediction/ridge/metrics.json",
+     "resolved_rel": "项目代码/model_experiments/rating_prediction/ridge/metrics.json",
+     "base": "workspace_root",
+     "sha256": "4bb935a4a778725a6ce852b4421ffd1473c6d53cc189f2c3540dea881b6ab44f",
+     "bytes": 682,
+     "status": "ok"
+    }
+   ]
+  },
+  "book_quality.ridge_e1_strict": {
+   "version": "v1.0.0-stage3",
+   "task_type": "book_quality_regression",
+   "metrics": {
+    "val": {
+     "MAE": 0.499135,
+     "RMSE": 0.639775,
+     "R2": 0.145351
+    },
+    "test": {
+     "MAE": 0.482804,
+     "RMSE": 0.634539,
+     "R2": 0.188531
+    },
+    "features": "结构化22维(OOF目标编码)"
+   },
+   "metrics_status": "ok",
+   "sources": [
+    {
+     "raw_path": "项目代码/model_datasets/stage3_text/reports/experiments_summary.json",
+     "resolved_rel": "项目代码/model_datasets/stage3_text/reports/experiments_summary.json",
+     "base": "workspace_root",
+     "sha256": "82d3b433a775981fc65de1fd74402d5f48f640767897d2fad62c47c2ae1e4203",
+     "bytes": 4938,
+     "status": "ok"
+    }
+   ]
+  },
+  "book_quality.ridge_e2_tfidf": {
+   "version": "v1.0.0-stage3",
+   "task_type": "book_quality_regression",
+   "metrics": {
+    "val": {
+     "MAE": 0.494913,
+     "RMSE": 0.638557,
+     "R2": 0.1486
+    },
+    "test": {
+     "MAE": 0.47553,
+     "RMSE": 0.623749,
+     "R2": 0.215895
+    },
+    "features": "结构化22维+TF-IDF(uni+bi,min_df=5,max_f=20000,vocab=12359)"
+   },
+   "metrics_status": "ok",
+   "sources": [
+    {
+     "raw_path": "项目代码/model_datasets/stage3_text/reports/experiments_summary.json",
+     "resolved_rel": "项目代码/model_datasets/stage3_text/reports/experiments_summary.json",
+     "base": "workspace_root",
+     "sha256": "82d3b433a775981fc65de1fd74402d5f48f640767897d2fad62c47c2ae1e4203",
+     "bytes": 4938,
+     "status": "ok"
+    }
+   ]
+  },
+  "rating.bias": {
+   "version": "v1.0.0-stage4",
+   "task_type": "rating_prediction",
+   "metrics": {
+    "val": {
+     "MAE": 1.258944,
+     "RMSE": 1.603982,
+     "R2": 0.242943
+    },
+    "test": {
+     "MAE": 1.270327,
+     "RMSE": 1.618724,
+     "R2": 0.230999
+    }
+   },
+   "metrics_status": "ok",
+   "sources": [
+    {
+     "raw_path": "项目代码/model_datasets/stage4_ncf/reports/metrics_summary.json",
+     "resolved_rel": "项目代码/model_datasets/stage4_ncf/reports/metrics_summary.json",
+     "base": "workspace_root",
+     "sha256": "d94208ea414ba0900515506fc56f06864c9ec1945588866049517f0391ef0b94",
+     "bytes": 9596,
+     "status": "ok"
+    }
+   ]
+  },
+  "rating.ncf_neumf": {
+   "version": "v1.0.0-stage4",
+   "task_type": "rating_prediction",
+   "metrics": {
+    "val": {
+     "MAE": 1.296195,
+     "RMSE": 1.657973,
+     "R2": 0.191119
+    },
+    "test": {
+     "MAE": 1.304002,
+     "RMSE": 1.660082,
+     "R2": 0.191201
+    }
+   },
+   "metrics_status": "ok",
+   "sources": [
+    {
+     "raw_path": "项目代码/model_datasets/stage4_ncf/reports/metrics_summary.json",
+     "resolved_rel": "项目代码/model_datasets/stage4_ncf/reports/metrics_summary.json",
+     "base": "workspace_root",
+     "sha256": "d94208ea414ba0900515506fc56f06864c9ec1945588866049517f0391ef0b94",
+     "bytes": 9596,
+     "status": "ok"
+    }
+   ]
+  },
+  "rec.bpr_mf": {
+   "version": "v1.0.0-stage5",
+   "task_type": "topk_recommendation",
+   "metrics": {
+    "test": {
+     "Recall@10": 0.324056,
+     "HitRate@10": 0.324056,
+     "NDCG@10": 0.221677,
+     "MRR@10": 0.190005,
+     "Recall@20": 0.413001,
+     "HitRate@20": 0.413001,
+     "NDCG@20": 0.243977,
+     "MRR@20": 0.196029
+    },
+    "val": null
+   },
+   "metrics_status": "ok",
+   "sources": [
+    {
+     "raw_path": "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json",
+     "resolved_rel": "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json",
+     "base": "workspace_root",
+     "sha256": "4efcad8b15dca952a10b4ded2d45307c4dee2fae8f3d6ea265a7b22936b9cb66",
+     "bytes": 8259,
+     "status": "ok"
+    }
+   ]
+  },
+  "rec.itemknn": {
+   "version": "v1.0.0-stage5",
+   "task_type": "topk_recommendation",
+   "metrics": {
+    "test": {
+     "Recall@10": 0.192877,
+     "HitRate@10": 0.192877,
+     "NDCG@10": 0.1298,
+     "MRR@10": 0.110739,
+     "Recall@20": 0.295251,
+     "HitRate@20": 0.295251,
+     "NDCG@20": 0.155429,
+     "MRR@20": 0.117638
+    },
+    "val": null
+   },
+   "metrics_status": "ok",
+   "sources": [
+    {
+     "raw_path": "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json",
+     "resolved_rel": "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json",
+     "base": "workspace_root",
+     "sha256": "4efcad8b15dca952a10b4ded2d45307c4dee2fae8f3d6ea265a7b22936b9cb66",
+     "bytes": 8259,
+     "status": "ok"
+    }
+   ]
+  },
+  "rec.lightgcn": {
+   "version": "v1.0.0-stage5",
+   "task_type": "topk_recommendation",
+   "metrics": {
+    "test": {
+     "Recall@10": 0.517127,
+     "HitRate@10": 0.517127,
+     "NDCG@10": 0.385772,
+     "MRR@10": 0.344294,
+     "Recall@20": 0.5942,
+     "HitRate@20": 0.5942,
+     "NDCG@20": 0.405316,
+     "MRR@20": 0.349689
+    },
+    "val": null
+   },
+   "metrics_status": "ok",
+   "sources": [
+    {
+     "raw_path": "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json",
+     "resolved_rel": "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json",
+     "base": "workspace_root",
+     "sha256": "4efcad8b15dca952a10b4ded2d45307c4dee2fae8f3d6ea265a7b22936b9cb66",
+     "bytes": 8259,
+     "status": "ok"
+    }
+   ]
+  },
+  "rec.mcclk_e1": {
+   "version": "v2.1.0-stage6-e1",
+   "task_type": "topk_recommendation",
+   "metrics": {
+    "test_warm_user": {
+     "Recall@10": 0.410471,
+     "Recall@20": 0.487349,
+     "HitRate@10": 0.410471,
+     "HitRate@20": 0.487349,
+     "NDCG@10": 0.314192,
+     "NDCG@20": 0.333341,
+     "MRR@10": 0.283289,
+     "MRR@20": 0.288394
+    },
+    "eval_split": "test",
+    "best_epoch": 49,
+    "objective": "bce",
+    "use_contrast": true,
+    "use_kg": true
+   },
+   "metrics_status": "ok",
+   "sources": [
+    {
+     "raw_path": "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/E1_MCCLK_BCE.json",
+     "resolved_rel": "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/E1_MCCLK_BCE.json",
+     "base": "workspace_root",
+     "sha256": "9d240ab0d5b9e4e242924a6b2bd4d175cee285e77c9c95bb05fdb85a49b75a63",
+     "bytes": 5440,
+     "status": "ok"
+    }
+   ]
+  },
+  "rec.mcclk_e2": {
+   "version": "v2.1.0-stage6-e2",
+   "task_type": "topk_recommendation",
+   "metrics": {
+    "test_warm_user": {
+     "Recall@10": 0.429934,
+     "Recall@20": 0.520825,
+     "HitRate@10": 0.429934,
+     "HitRate@20": 0.520825,
+     "NDCG@10": 0.301274,
+     "NDCG@20": 0.324188,
+     "MRR@10": 0.261416,
+     "MRR@20": 0.26767
+    },
+    "eval_split": "test",
+    "best_epoch": 80,
+    "objective": "bpr",
+    "use_contrast": true,
+    "use_kg": true
+   },
+   "metrics_status": "ok",
+   "sources": [
+    {
+     "raw_path": "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/E2_MCCLK_BPR.json",
+     "resolved_rel": "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/E2_MCCLK_BPR.json",
+     "base": "workspace_root",
+     "sha256": "412c69c3b11bd4c776fd7898ffc5f87d751fcbf8e249394fab1f7619e64a0cbd",
+     "bytes": 5387,
+     "status": "ok"
+    }
+   ]
+  },
+  "rec.mcclk_e4": {
+   "version": "v2.1.0-stage6-e4",
+   "task_type": "topk_recommendation",
+   "metrics": {
+    "test_warm_user": {
+     "Recall@10": 0.411444,
+     "Recall@20": 0.487738,
+     "HitRate@10": 0.411444,
+     "HitRate@20": 0.487738,
+     "NDCG@10": 0.314749,
+     "NDCG@20": 0.33374,
+     "MRR@10": 0.283732,
+     "MRR@20": 0.288787
+    },
+    "eval_split": "test",
+    "best_epoch": 49,
+    "objective": "bce",
+    "use_contrast": false,
+    "use_kg": true
+   },
+   "metrics_status": "ok",
+   "sources": [
+    {
+     "raw_path": "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/E4_MCCLK_BCE_no_contrast.json",
+     "resolved_rel": "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/E4_MCCLK_BCE_no_contrast.json",
+     "base": "workspace_root",
+     "sha256": "f638debb8d7cc3e6d44ceee9f2487cfe3ba3e738fcbde50399edac9e8b30d6a9",
+     "bytes": 5483,
+     "status": "ok"
+    }
+   ]
+  },
+  "rec.mcclk_e5": {
+   "version": "v2.1.0-stage6-e5",
+   "task_type": "topk_recommendation",
+   "metrics": {
+    "test_warm_user": {
+     "Recall@10": 0.480926,
+     "Recall@20": 0.54165,
+     "HitRate@10": 0.480926,
+     "HitRate@20": 0.54165,
+     "NDCG@10": 0.347784,
+     "NDCG@20": 0.363113,
+     "MRR@10": 0.305717,
+     "MRR@20": 0.309912
+    },
+    "eval_split": "test",
+    "best_epoch": 54,
+    "objective": "bce",
+    "use_contrast": true,
+    "use_kg": false
+   },
+   "metrics_status": "ok",
+   "sources": [
+    {
+     "raw_path": "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/E5_MCCLK_BCE_no_KG.json",
+     "resolved_rel": "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/E5_MCCLK_BCE_no_KG.json",
+     "base": "workspace_root",
+     "sha256": "ecf9b98990b9e59c57d81b3f1ff3fe15b0bfeaf2dbe58768b6eb5dc4156ea8d2",
+     "bytes": 5463,
+     "status": "ok"
+    }
+   ]
+  },
+  "rec.popularity": {
+   "version": "v1.0.0-legacy",
+   "task_type": "topk_recommendation",
+   "metrics": {
+    "stage5_test": {
+     "Recall@10": 0.524912,
+     "HitRate@10": 0.524912,
+     "NDCG@10": 0.358614,
+     "MRR@10": 0.306293,
+     "Recall@20": 0.608797,
+     "HitRate@20": 0.608797,
+     "NDCG@20": 0.379876,
+     "MRR@20": 0.31216
+    },
+    "stage6_final_test_warm": {
+     "Recall@10": 0.524912,
+     "Recall@20": 0.608797,
+     "HitRate@10": 0.524912,
+     "HitRate@20": 0.608797,
+     "NDCG@10": 0.358614,
+     "NDCG@20": 0.379876,
+     "MRR@10": 0.306293,
+     "MRR@20": 0.31216
+    }
+   },
+   "metrics_status": "ok",
+   "sources": [
+    {
+     "raw_path": "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json",
+     "resolved_rel": "项目代码/model_datasets/stage5_lightgcn/reports/metrics_summary.json",
+     "base": "workspace_root",
+     "sha256": "4efcad8b15dca952a10b4ded2d45307c4dee2fae8f3d6ea265a7b22936b9cb66",
+     "bytes": 8259,
+     "status": "ok"
+    },
+    {
+     "raw_path": "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/Popularity.json",
+     "resolved_rel": "项目代码/model_datasets/stage6_mcclk/final_test_v2_1/model_results/Popularity.json",
+     "base": "workspace_root",
+     "sha256": "3a76003d1b7450ab0b55dd688f3d5f51e3fcfce345e659009842c86b30d6b110",
+     "bytes": 4615,
+     "status": "ok"
+    }
+   ]
+  },
+  "rec.semantic_dynamic": {
+   "version": "v1.0.0-p4dynamic",
+   "task_type": "topk_recommendation",
+   "metrics": {
+    "protocol": {
+     "name": "holdout_positive_v1",
+     "eval_users": 300,
+     "user_selection": "sorted by user_id, evenly spaced",
+     "min_mapped_positives": 8,
+     "interest_subset": 4,
+     "interest_weight_rule": "rating>=8: +(r-5)/5 (same as events_api)",
+     "exclude_set": "interest subset only (offline proxy; online also excludes all rated books — no timestamps available)",
+     "ranking": "worker rank_candidates (cosine desc, bx_book_id asc on ties) + popular fill",
+     "top_k": 20,
+     "note": "offline proxy protocol; not real future behavior"
+    },
+    "dynamic_semantic": {
+     "hit_rate_at_k": 0.146667,
+     "precision_at_k": 0.0105,
+     "mrr_at_k": 0.042465,
+     "avg_hits_per_user": 0.21
+    },
+    "popularity_baseline": {
+     "hit_rate_at_k": 0.3,
+     "precision_at_k": 0.021667,
+     "mrr_at_k": 0.087379,
+     "avg_hits_per_user": 0.433333
+    },
+    "verdict": {
+     "dynamic_ge_popularity_hit_rate": false,
+     "dynamic_ge_popularity_precision": false,
+     "pass": false
+    },
+    "source_generated_at": "2026-12-29T09:18:54.018353"
+   },
+   "metrics_status": "ok",
+   "sources": [
+    {
+     "raw_path": "model_datasets/stage_semantic/p4/p4_5/results/p4_5_dynamic_eval.json",
+     "resolved_rel": "项目代码/model_datasets/stage_semantic/p4/p4_5/results/p4_5_dynamic_eval.json",
+     "base": "code_dir",
+     "sha256": "4a5640b238edc82f06d4b03a180ab480809bfb58e57037516ee06715e0e45aa5",
+     "bytes": 1367,
+     "status": "ok"
+    }
+   ]
+  },
+  "rec.semantic_p2_top20": {
+   "version": "v1.0.0-p2",
+   "task_type": "topk_recommendation",
+   "metrics": {
+    "users": {
+     "profile_users": 35306,
+     "top20_users": 35306,
+     "users_with_less_than_20": 0,
+     "short_users": [],
+     "available_semantic_candidates_min": 31895,
+     "available_semantic_candidates_median": 36042.0,
+     "available_semantic_candidates_mean": 36038.247,
+     "available_semantic_candidates_max": 36043,
+     "top20_success_rate": 1.0
+    },
+    "recommendations": {
+     "top_k": 20,
+     "rows_written": 706120,
+     "unique_users_in_csv": 35306,
+     "score_min": 0.21774873,
+     "score_max": 1.00000072,
+     "score_mean": 0.55755634,
+     "nonfinite_scores": 0,
+     "tie_break": "torch.sort(stable=True, descending=True) keeps embedding_index ascending; P1 embedding_index order equals numeric bx_book_id ascending"
+    },
+    "candidate_universe": {
+     "name": "all_p1_semantic_books",
+     "size": 36044,
+     "in_stage4_book_universe": 33535,
+     "outside_stage4_book_universe": 2509,
+     "note": "无语义图书不进入语义候选集；未声称覆盖全库 270,997 或阶段四 149,734 完整候选空间"
+    },
+    "created_at_utc": "2026-12-28T06:37:59.775349+00:00"
+   },
+   "metrics_status": "ok",
+   "sources": [
+    {
+     "raw_path": "项目代码/model_datasets/stage_semantic/results/p2_top20_stats.json",
+     "resolved_rel": "项目代码/model_datasets/stage_semantic/results/p2_top20_stats.json",
+     "base": "workspace_root",
+     "sha256": "38be337a33e045b8b9cdcc391b9828b8476452e7e096dd7be546b89b9fecbbe2",
+     "bytes": 3531,
+     "status": "ok"
+    },
+    {
+     "raw_path": "项目代码/model_datasets/stage_semantic/results/p2_validation_report.json",
+     "resolved_rel": "项目代码/model_datasets/stage_semantic/results/p2_validation_report.json",
+     "base": "workspace_root",
+     "sha256": "1005065b04b7f8308490fc9025211bb54a1369828263c3cf8938b8b38cf51168",
+     "bytes": 10154,
+     "status": "ok"
+    }
+   ]
+  },
+  "semantic.encoder_minilm": {
+   "version": "v1.0.0-p1",
+   "task_type": "text_embedding",
+   "metrics": {
+    "model_repo": "sentence-transformers/all-MiniLM-L6-v2",
+    "model_class": "BertModel",
+    "encoded_books": 36044,
+    "encoding": {
+     "pooling": "masked_mean_over_attention_mask",
+     "normalization": "l2",
+     "max_seq_length": 256
+    },
+    "created_at_utc": "2026-12-28T06:27:56.325630+00:00"
+   },
+   "metrics_status": "ok",
+   "sources": [
+    {
+     "raw_path": "项目代码/model_datasets/stage_semantic/results/embedding_metadata.json",
+     "resolved_rel": "项目代码/model_datasets/stage_semantic/results/embedding_metadata.json",
+     "base": "workspace_root",
+     "sha256": "f0061aab2df3d36083df1abd94398cfeb6f14beb1bec52efa1c6d283989ea7d3",
+     "bytes": 5279,
+     "status": "ok"
+    }
+   ]
+  },
+  "strategy.e3_hybrid": {
+   "version": "v1.0.0-p3",
+   "task_type": "topk_recommendation",
+   "metrics": {
+    "protocol_id": "e3_full100_warm",
+    "strategy_rule": "semantic_priority_plus_popularity_fill",
+    "test_metrics": {
+     "users_total": 5200.0,
+     "warm_users": 5138.0,
+     "profile_users": 4924.0,
+     "no_profile_users": 214.0,
+     "cold_users": 62.0,
+     "layer_counts": {
+      "layer_1": 662,
+      "layer_2": 2730,
+      "layer_3": 401,
+      "layer_4": 1131,
+      "layer_5": 214,
+      "layer_6": 62
+     },
+     "semantic_capability_primary": "layer_2",
+     "layers": {
+      "layer_1": {
+       "users": 662,
+       "role": "semantic_short_list_mechanical_identity",
+       "metrics": {
+        "Recall@10": {
+         "metric": "Recall@10",
+         "value": 0.8141993957703928,
+         "numerator": 539.0,
+         "denominator": 662,
+         "denominator_kind": "users",
+         "users": 662,
+         "positives": 662,
+         "k": 10,
+         "total_hits": 539
+        },
+        "NDCG@10": {
+         "metric": "NDCG@10",
+         "value": 0.4931885091599054,
+         "numerator": 326.4907930638574,
+         "denominator": 662,
+         "denominator_kind": "users",
+         "users": 662,
+         "positives": 662,
+         "k": 10
+        },
+        "Precision@10": {
+         "metric": "Precision@10",
+         "value": 0.08141993957703927,
+         "numerator": 539.0,
+         "denominator": 6620,
+         "denominator_kind": "users_x_k",
+         "users": 662,
+         "positives": 662,
+         "k": 10,
+         "total_hits": 539,
+         "sum_user_precision": 53.9
+        },
+        "HitRate@10": {
+         "metric": "HitRate@10",
+         "value": 0.8141993957703928,
+         "numerator": 539.0,
+         "denominator": 662,
+         "denominator_kind": "users",
+         "users": 662,
+         "positives": 662,
+         "k": 10,
+         "total_hits": 539
+        },
+        "MRR@10": {
+         "metric": "MRR@10",
+         "value": 0.3958447225818823,
+         "numerator": 262.0492063492061,
+         "denominator": 662,
+         "denominator_kind": "users",
+         "users": 662,
+         "positives": 662,
+         "k": 10
+        },
+        "Recall@20": {
+         "metric": "Recall@20",
+         "value": 1.0,
+         "numerator": 662.0,
+         "denominator": 662,
+         "denominator_kind": "users",
+         "users": 662,
+         "positives": 662,
+         "k": 20,
+         "total_hits": 662
+        },
+        "NDCG@20": {
+         "metric": "NDCG@20",
+         "value": 0.5410458068053285,
+         "numerator": 358.1723241051275,
+         "denominator": 662,
+         "denominator_kind": "users",
+         "users": 662,
+         "positives": 662,
+         "k": 20
+        },
+        "Precision@20": {
+         "metric": "Precision@20",
+         "value": 0.05,
+         "numerator": 662.0,
+         "denominator": 13240,
+         "denominator_kind": "users_x_k",
+         "users": 662,
+         "positives": 662,
+         "k": 20,
+         "total_hits": 662,
+         "sum_user_precision": 33.1
+        },
+        "HitRate@20": {
+         "metric": "HitRate@20",
+         "value": 1.0,
+         "numerator": 662.0,
+         "denominator": 662,
+         "denominator_kind": "users",
+         "users": 662,
+         "positives": 662,
+         "k": 20,
+         "total_hits": 662
+        },
+        "MRR@20": {
+         "metric": "MRR@20",
+         "value": 0.4094199897938098,
+         "numerator": 271.03603324350206,
+         "denominator": 662,
+         "denominator_kind": "users",
+         "users": 662,
+         "positives": 662,
+         "k": 20
+        }
+       },
+       "target_rank_stats": {
+        "count": 662,
+        "min": 1,
+        "median": 4.0,
+        "mean": 5.818731117824774,
+        "max": 19,
+        "missing": 0
+       },
+       "m_stats": {
+        "n": 662,
+        "min": 10,
+        "median": 18.0,
+        "mean": 17.268882175226587,
+        "max": 19
+       },
+       "fallback_type_counts": {
+        "semantic_priority_plus_popularity_fill": 662
+       },
+       "source_composition": {
+        "top20_rows": 13240,
+        "top20_semantic_rows": 11432,
+        "top20_popularity_fill_rows": 1808,
+        "top20_popularity_fallback_rows": 0,
+        "top20_additivity_ok": true,
+        "full_rank_rows": 66200,
+        "full_rank_semantic_rows": 11432,
+        "full_rank_popularity_fill_rows": 54768,
+        "full_rank_popularity_fallback_rows": 0,
+        "full_rank_additivity_ok": true
+       },
+       "note": "有画像+目标有语义+m<20：语义块全部进入 Top-20，目标必在 Top-20，R@20/HR@20/Precision@20 为构造必然（1/1/0.05）；仅 NDCG/MRR/Recall@10 等名次类指标有区分力；不得将保底命中当作语义排序能力",
+       "mechanical_identities": {
+        "Recall@20": 1.0,
+        "HitRate@20": 1.0,
+        "Precision@20": 0.05
+       }
+      },
+      "layer_2": {
+       "users": 2730,
+       "role": "semantic_capability_primary",
+       "metrics": {
+        "Recall@10": {
+         "metric": "Recall@10",
+         "value": 0.6952380952380952,
+         "numerator": 1898.0,
+         "denominator": 2730,
+         "denominator_kind": "users",
+         "users": 2730,
+         "positives": 2730,
+         "k": 10,
+         "total_hits": 1898
+        },
+        "NDCG@10": {
+         "metric": "NDCG@10",
+         "value": 0.42405835290256966,
+         "numerator": 1157.6793034240152,
+         "denominator": 2730,
+         "denominator_kind": "users",
+         "users": 2730,
+         "positives": 2730,
+         "k": 10
+        },
+        "Precision@10": {
+         "metric": "Precision@10",
+         "value": 0.06952380952380953,
+         "numerator": 1898.0,
+         "denominator": 27300,
+         "denominator_kind": "users_x_k",
+         "users": 2730,
+         "positives": 2730,
+         "k": 10,
+         "total_hits": 1898,
+         "sum_user_precision": 189.8
+        },
+        "HitRate@10": {
+         "metric": "HitRate@10",
+         "value": 0.6952380952380952,
+         "numerator": 1898.0,
+         "denominator": 2730,
+         "denominator_kind": "users",
+         "users": 2730,
+         "positives": 2730,
+         "k": 10,
+         "total_hits": 1898
+        },
+        "MRR@10": {
+         "metric": "MRR@10",
+         "value": 0.3415768358625507,
+         "numerator": 932.5047619047635,
+         "denominator": 2730,
+         "denominator_kind": "users",
+         "users": 2730,
+         "positives": 2730,
+         "k": 10
+        },
+        "Recall@20": {
+         "metric": "Recall@20",
+         "value": 0.9307692307692308,
+         "numerator": 2541.0,
+         "denominator": 2730,
+         "denominator_kind": "users",
+         "users": 2730,
+         "positives": 2730,
+         "k": 20,
+         "total_hits": 2541
+        },
+        "NDCG@20": {
+         "metric": "NDCG@20",
+         "value": 0.4833493908269859,
+         "numerator": 1319.5438369576716,
+         "denominator": 2730,
+         "denominator_kind": "users",
+         "users": 2730,
+         "positives": 2730,
+         "k": 20
+        },
+        "Precision@20": {
+         "metric": "Precision@20",
+         "value": 0.046538461538461535,
+         "numerator": 2541.0,
+         "denominator": 54600,
+         "denominator_kind": "users_x_k",
+         "users": 2730,
+         "positives": 2730,
+         "k": 20,
+         "total_hits": 2541,
+         "sum_user_precision": 127.05
+        },
+        "HitRate@20": {
+         "metric": "HitRate@20",
+         "value": 0.9307692307692308,
+         "numerator": 2541.0,
+         "denominator": 2730,
+         "denominator_kind": "users",
+         "users": 2730,
+         "positives": 2730,
+         "k": 20,
+         "total_hits": 2541
+        },
+        "MRR@20": {
+         "metric": "MRR@20",
+         "value": 0.3577104657817762,
+         "numerator": 976.549571584249,
+         "denominator": 2730,
+         "denominator_kind": "users",
+         "users": 2730,
+         "positives": 2730,
+         "k": 20
+        }
+       },
+       "target_rank_stats": {
+        "count": 2730,
+        "min": 1,
+        "median": 6.0,
+        "mean": 7.863736263736263,
+        "max": 29,
+        "missing": 0
+       },
+       "m_stats": {
+        "n": 2730,
+        "min": 20,
+        "median": 24.0,
+        "mean": 24.523076923076925,
+        "max": 39
+       },
+       "fallback_type_counts": {
+        "semantic_priority_plus_popularity_fill": 2730
+       },
+       "source_composition": {
+        "top20_rows": 54600,
+        "top20_semantic_rows": 54600,
+        "top20_popularity_fill_rows": 0,
+        "top20_popularity_fallback_rows": 0,
+        "top20_additivity_ok": true,
+        "full_rank_rows": 273000,
+        "full_rank_semantic_rows": 66948,
+        "full_rank_popularity_fill_rows": 206052,
+        "full_rank_popularity_fallback_rows": 0,
+        "full_rank_additivity_ok": true
+       },
+       "note": "有画像+目标有语义+m>=20：E3 语义推荐能力主子集（Top-20 全为语义候选，目标可能排 >20）；与 E1-A S4_m_ge_20 同一用户集合，Top-20 语义块排序一致，二者指标应相等（作为实现交叉校验）"
+      },
+      "layer_3": {
+       "users": 401,
+       "role": "popularity_fill_effect",
+       "metrics": {
+        "Recall@10": {
+         "metric": "Recall@10",
+         "value": 0.0,
+         "numerator": 0.0,
+         "denominator": 401,
+         "denominator_kind": "users",
+         "users": 401,
+         "positives": 401,
+         "k": 10,
+         "total_hits": 0
+        },
+        "NDCG@10": {
+         "metric": "NDCG@10",
+         "value": 0.0,
+         "numerator": 0.0,
+         "denominator": 401,
+         "denominator_kind": "users",
+         "users": 401,
+         "positives": 401,
+         "k": 10
+        },
+        "Precision@10": {
+         "metric": "Precision@10",
+         "value": 0.0,
+         "numerator": 0.0,
+         "denominator": 4010,
+         "denominator_kind": "users_x_k",
+         "users": 401,
+         "positives": 401,
+         "k": 10,
+         "total_hits": 0,
+         "sum_user_precision": 0.0
+        },
+        "HitRate@10": {
+         "metric": "HitRate@10",
+         "value": 0.0,
+         "numerator": 0.0,
+         "denominator": 401,
+         "denominator_kind": "users",
+         "users": 401,
+         "positives": 401,
+         "k": 10,
+         "total_hits": 0
+        },
+        "MRR@10": {
+         "metric": "MRR@10",
+         "value": 0.0,
+         "numerator": 0.0,
+         "denominator": 401,
+         "denominator_kind": "users",
+         "users": 401,
+         "positives": 401,
+         "k": 10
+        },
+        "Recall@20": {
+         "metric": "Recall@20",
+         "value": 0.0399002493765586,
+         "numerator": 16.0,
+         "denominator": 401,
+         "denominator_kind": "users",
+         "users": 401,
+         "positives": 401,
+         "k": 20,
+         "total_hits": 16
+        },
+        "NDCG@20": {
+         "metric": "NDCG@20",
+         "value": 0.009445319120331516,
+         "numerator": 3.7875729672529377,
+         "denominator": 401,
+         "denominator_kind": "users",
+         "users": 401,
+         "positives": 401,
+         "k": 20
+        },
+        "Precision@20": {
+         "metric": "Precision@20",
+         "value": 0.00199501246882793,
+         "numerator": 16.0,
+         "denominator": 8020,
+         "denominator_kind": "users_x_k",
+         "users": 401,
+         "positives": 401,
+         "k": 20,
+         "total_hits": 16,
+         "sum_user_precision": 0.8
+        },
+        "HitRate@20": {
+         "metric": "HitRate@20",
+         "value": 0.0399002493765586,
+         "numerator": 16.0,
+         "denominator": 401,
+         "denominator_kind": "users",
+         "users": 401,
+         "positives": 401,
+         "k": 20,
+         "total_hits": 16
+        },
+        "MRR@20": {
+         "metric": "MRR@20",
+         "value": 0.002259358483735621,
+         "numerator": 0.9060027519779841,
+         "denominator": 401,
+         "denominator_kind": "users",
+         "users": 401,
+         "positives": 401,
+         "k": 20
+        }
+       },
+       "target_rank_stats": {
+        "count": 401,
+        "min": 15,
+        "median": 78.0,
+        "mean": 70.71571072319202,
+        "max": 100,
+        "missing": 0
+       },
+       "m_stats": {
+        "n": 401,
+        "min": 9,
+        "median": 18.0,
+        "mean": 17.112219451371573,
+        "max": 19
+       },
+       "fallback_type_counts": {
+        "semantic_priority_plus_popularity_fill": 401
+       },
+       "source_composition": {
+        "top20_rows": 8020,
+        "top20_semantic_rows": 6862,
+        "top20_popularity_fill_rows": 1158,
+        "top20_popularity_fallback_rows": 0,
+        "top20_additivity_ok": true,
+        "full_rank_rows": 40100,
+        "full_rank_semantic_rows": 6862,
+        "full_rank_popularity_fill_rows": 33238,
+        "full_rank_popularity_fallback_rows": 0,
+        "full_rank_additivity_ok": true
+       },
+       "note": "有画像+目标无语义+m<20：Top-20 前 m 为语义块、后 20-m 为 Popularity 补齐；目标无语义，只能由补齐块命中，属回退效果而非纯语义能力"
+      },
+      "layer_4": {
+       "users": 1131,
+       "role": "structural_zero_target_nonsemantic_m_ge_20",
+       "metrics": {
+        "Recall@10": {
+         "metric": "Recall@10",
+         "value": 0.0,
+         "numerator": 0.0,
+         "denominator": 1131,
+         "denominator_kind": "users",
+         "users": 1131,
+         "positives": 1131,
+         "k": 10,
+         "total_hits": 0
+        },
+        "NDCG@10": {
+         "metric": "NDCG@10",
+         "value": 0.0,
+         "numerator": 0.0,
+         "denominator": 1131,
+         "denominator_kind": "users",
+         "users": 1131,
+         "positives": 1131,
+         "k": 10
+        },
+        "Precision@10": {
+         "metric": "Precision@10",
+         "value": 0.0,
+         "numerator": 0.0,
+         "denominator": 11310,
+         "denominator_kind": "users_x_k",
+         "users": 1131,
+         "positives": 1131,
+         "k": 10,
+         "total_hits": 0,
+         "sum_user_precision": 0.0
+        },
+        "HitRate@10": {
+         "metric": "HitRate@10",
+         "value": 0.0,
+         "numerator": 0.0,
+         "denominator": 1131,
+         "denominator_kind": "users",
+         "users": 1131,
+         "positives": 1131,
+         "k": 10,
+         "total_hits": 0
+        },
+        "MRR@10": {
+         "metric": "MRR@10",
+         "value": 0.0,
+         "numerator": 0.0,
+         "denominator": 1131,
+         "denominator_kind": "users",
+         "users": 1131,
+         "positives": 1131,
+         "k": 10
+        },
+        "Recall@20": {
+         "metric": "Recall@20",
+         "value": 0.0,
+         "numerator": 0.0,
+         "denominator": 1131,
+         "denominator_kind": "users",
+         "users": 1131,
+         "positives": 1131,
+         "k": 20,
+         "total_hits": 0
+        },
+        "NDCG@20": {
+         "metric": "NDCG@20",
+         "value": 0.0,
+         "numerator": 0.0,
+         "denominator": 1131,
+         "denominator_kind": "users",
+         "users": 1131,
+         "positives": 1131,
+         "k": 20
+        },
+        "Precision@20": {
+         "metric": "Precision@20",
+         "value": 0.0,
+         "numerator": 0.0,
+         "denominator": 22620,
+         "denominator_kind": "users_x_k",
+         "users": 1131,
+         "positives": 1131,
+         "k": 20,
+         "total_hits": 0,
+         "sum_user_precision": 0.0
+        },
+        "HitRate@20": {
+         "metric": "HitRate@20",
+         "value": 0.0,
+         "numerator": 0.0,
+         "denominator": 1131,
+         "denominator_kind": "users",
+         "users": 1131,
+         "positives": 1131,
+         "k": 20,
+         "total_hits": 0
+        },
+        "MRR@20": {
+         "metric": "MRR@20",
+         "value": 0.0,
+         "numerator": 0.0,
+         "denominator": 1131,
+         "denominator_kind": "users",
+         "users": 1131,
+         "positives": 1131,
+         "k": 20
+        }
+       },
+       "target_rank_stats": {
+        "count": 1131,
+        "min": 21,
+        "median": 78.0,
+        "mean": 72.52961980548187,
+        "max": 100,
+        "missing": 0
+       },
+       "m_stats": {
+        "n": 1131,
+        "min": 20,
+        "median": 24.0,
+        "mean": 23.971706454465075,
+        "max": 37
+       },
+       "fallback_type_counts": {
+        "semantic_priority_plus_popularity_fill": 1131
+       },
+       "source_composition": {
+        "top20_rows": 22620,
+        "top20_semantic_rows": 22620,
+        "top20_popularity_fill_rows": 0,
+        "top20_popularity_fallback_rows": 0,
+        "top20_additivity_ok": true,
+        "full_rank_rows": 113100,
+        "full_rank_semantic_rows": 27112,
+        "full_rank_popularity_fill_rows": 85988,
+        "full_rank_popularity_fallback_rows": 0,
+        "full_rank_additivity_ok": true
+       },
+       "note": "有画像+目标无语义+m>=20：Top-20 全为语义候选，目标必不在 Top-20，全部排序指标结构性为 0（不得解释为模型效果差）",
+       "structural_zero": true
+      },
+      "layer_5": {
+       "users": 214,
+       "role": "fallback_only_no_profile",
+       "metrics": {
+        "Recall@10": {
+         "metric": "Recall@10",
+         "value": 0.2850467289719626,
+         "numerator": 61.0,
+         "denominator": 214,
+         "denominator_kind": "users",
+         "users": 214,
+         "positives": 214,
+         "k": 10,
+         "total_hits": 61
+        },
+        "NDCG@10": {
+         "metric": "NDCG@10",
+         "value": 0.17535036177069022,
+         "numerator": 37.524977418927705,
+         "denominator": 214,
+         "denominator_kind": "users",
+         "users": 214,
+         "positives": 214,
+         "k": 10
+        },
+        "Precision@10": {
+         "metric": "Precision@10",
+         "value": 0.02850467289719626,
+         "numerator": 61.0,
+         "denominator": 2140,
+         "denominator_kind": "users_x_k",
+         "users": 214,
+         "positives": 214,
+         "k": 10,
+         "total_hits": 61,
+         "sum_user_precision": 6.1
+        },
+        "HitRate@10": {
+         "metric": "HitRate@10",
+         "value": 0.2850467289719626,
+         "numerator": 61.0,
+         "denominator": 214,
+         "denominator_kind": "users",
+         "users": 214,
+         "positives": 214,
+         "k": 10,
+         "total_hits": 61
+        },
+        "MRR@10": {
+         "metric": "MRR@10",
+         "value": 0.1414237501854324,
+         "numerator": 30.264682539682532,
+         "denominator": 214,
+         "denominator_kind": "users",
+         "users": 214,
+         "positives": 214,
+         "k": 10
+        },
+        "Recall@20": {
+         "metric": "Recall@20",
+         "value": 0.34579439252336447,
+         "numerator": 74.0,
+         "denominator": 214,
+         "denominator_kind": "users",
+         "users": 214,
+         "positives": 214,
+         "k": 20,
+         "total_hits": 74
+        },
+        "NDCG@20": {
+         "metric": "NDCG@20",
+         "value": 0.1908966620816245,
+         "numerator": 40.85188568546764,
+         "denominator": 214,
+         "denominator_kind": "users",
+         "users": 214,
+         "positives": 214,
+         "k": 20
+        },
+        "Precision@20": {
+         "metric": "Precision@20",
+         "value": 0.017289719626168223,
+         "numerator": 74.0,
+         "denominator": 4280,
+         "denominator_kind": "users_x_k",
+         "users": 214,
+         "positives": 214,
+         "k": 20,
+         "total_hits": 74,
+         "sum_user_precision": 3.7
+        },
+        "HitRate@20": {
+         "metric": "HitRate@20",
+         "value": 0.34579439252336447,
+         "numerator": 74.0,
+         "denominator": 214,
+         "denominator_kind": "users",
+         "users": 214,
+         "positives": 214,
+         "k": 20,
+         "total_hits": 74
+        },
+        "MRR@20": {
+         "metric": "MRR@20",
+         "value": 0.14580291756136637,
+         "numerator": 31.201824358132402,
+         "denominator": 214,
+         "denominator_kind": "users",
+         "users": 214,
+         "positives": 214,
+         "k": 20
+        }
+       },
+       "target_rank_stats": {
+        "count": 214,
+        "min": 1,
+        "median": 55.0,
+        "mean": 49.5607476635514,
+        "max": 100,
+        "missing": 0
+       },
+       "m_stats": {
+        "n": 214,
+        "min": 9,
+        "median": 23.0,
+        "mean": 22.85981308411215,
+        "max": 36
+       },
+       "fallback_type_counts": {
+        "popularity_fallback": 214
+       },
+       "source_composition": {
+        "top20_rows": 4280,
+        "top20_semantic_rows": 0,
+        "top20_popularity_fill_rows": 0,
+        "top20_popularity_fallback_rows": 4280,
+        "top20_additivity_ok": true,
+        "full_rank_rows": 21400,
+        "full_rank_semantic_rows": 0,
+        "full_rank_popularity_fill_rows": 0,
+        "full_rank_popularity_fallback_rows": 21400,
+        "full_rank_additivity_ok": true
+       },
+       "note": "无画像 warm（214/210）：100 候选整列 Popularity 回退，等价于阶段五 Popularity 在该用户上的排序；纯 Popularity 回退，单独报告，不进入语义能力结论"
+      },
+      "layer_6": {
+       "users": 62,
+       "role": "fallback_only_cold",
+       "metrics": {
+        "Recall@10": {
+         "metric": "Recall@10",
+         "value": 0.6129032258064516,
+         "numerator": 38.0,
+         "denominator": 62,
+         "denominator_kind": "users",
+         "users": 62,
+         "positives": 62,
+         "k": 10,
+         "total_hits": 38
+        },
+        "NDCG@10": {
+         "metric": "NDCG@10",
+         "value": 0.4386868416137476,
+         "numerator": 27.19858418005235,
+         "denominator": 62,
+         "denominator_kind": "users",
+         "users": 62,
+         "positives": 62,
+         "k": 10
+        },
+        "Precision@10": {
+         "metric": "Precision@10",
+         "value": 0.06129032258064516,
+         "numerator": 38.0,
+         "denominator": 620,
+         "denominator_kind": "users_x_k",
+         "users": 62,
+         "positives": 62,
+         "k": 10,
+         "total_hits": 38,
+         "sum_user_precision": 3.8
+        },
+        "HitRate@10": {
+         "metric": "HitRate@10",
+         "value": 0.6129032258064516,
+         "numerator": 38.0,
+         "denominator": 62,
+         "denominator_kind": "users",
+         "users": 62,
+         "positives": 62,
+         "k": 10,
+         "total_hits": 38
+        },
+        "MRR@10": {
+         "metric": "MRR@10",
+         "value": 0.38384536610343056,
+         "numerator": 23.798412698412694,
+         "denominator": 62,
+         "denominator_kind": "users",
+         "users": 62,
+         "positives": 62,
+         "k": 10
+        },
+        "Recall@20": {
+         "metric": "Recall@20",
+         "value": 0.6935483870967742,
+         "numerator": 43.0,
+         "denominator": 62,
+         "denominator_kind": "users",
+         "users": 62,
+         "positives": 62,
+         "k": 20,
+         "total_hits": 43
+        },
+        "NDCG@20": {
+         "metric": "NDCG@20",
+         "value": 0.45912798190650345,
+         "numerator": 28.465934878203214,
+         "denominator": 62,
+         "denominator_kind": "users",
+         "users": 62,
+         "positives": 62,
+         "k": 20
+        },
+        "Precision@20": {
+         "metric": "Precision@20",
+         "value": 0.03467741935483871,
+         "numerator": 43.0,
+         "denominator": 1240,
+         "denominator_kind": "users_x_k",
+         "users": 62,
+         "positives": 62,
+         "k": 20,
+         "total_hits": 43,
+         "sum_user_precision": 2.15
+        },
+        "HitRate@20": {
+         "metric": "HitRate@20",
+         "value": 0.6935483870967742,
+         "numerator": 43.0,
+         "denominator": 62,
+         "denominator_kind": "users",
+         "users": 62,
+         "positives": 62,
+         "k": 20,
+         "total_hits": 43
+        },
+        "MRR@20": {
+         "metric": "MRR@20",
+         "value": 0.38946224685076675,
+         "numerator": 24.146659304747537,
+         "denominator": 62,
+         "denominator_kind": "users",
+         "users": 62,
+         "positives": 62,
+         "k": 20
+        }
+       },
+       "target_rank_stats": {
+        "count": 62,
+        "min": 1,
+        "median": 4.5,
+        "mean": 22.887096774193548,
+        "max": 97,
+        "missing": 0
+       },
+       "m_stats": {
+        "n": 62,
+        "min": 14,
+        "median": 22.0,
+        "mean": 22.693548387096776,
+        "max": 32
+       },
+       "fallback_type_counts": {
+        "popularity_fallback": 62
+       },
+       "source_composition": {
+        "top20_rows": 1240,
+        "top20_semantic_rows": 0,
+        "top20_popularity_fill_rows": 0,
+        "top20_popularity_fallback_rows": 1240,
+        "top20_additivity_ok": true,
+        "full_rank_rows": 6200,
+        "full_rank_semantic_rows": 0,
+        "full_rank_popularity_fill_rows": 0,
+        "full_rank_popularity_fallback_rows": 6200,
+        "full_rank_additivity_ok": true
+       },
+       "note": "cold（62/55）：100 候选整列 Popularity 回退，单独统计，不混入 warm 主指标；阶段五快照测试 62 人 R@20=0.693548 / NDCG@20=0.459128"
+      }
+     },
+     "scopes": {
+      "e3_warm": {
+       "protocol_id": "e3_full100_warm",
+       "protocol_role": "complete_strategy_warm",
+       "users": 5138,
+       "metrics": {
+        "Recall@10": {
+         "metric": "Recall@10",
+         "value": 0.4861813935383418,
+         "numerator": 2498.0,
+         "denominator": 5138,
+         "denominator_kind": "users",
+         "users": 5138,
+         "positives": 5138,
+         "k": 10,
+         "total_hits": 2498
+        },
+        "NDCG@10": {
+         "metric": "NDCG@10",
+         "value": 0.29616486452059354,
+         "numerator": 1521.6950739068097,
+         "denominator": 5138,
+         "denominator_kind": "users",
+         "users": 5138,
+         "positives": 5138,
+         "k": 10
+        },
+        "Precision@10": {
+         "metric": "Precision@10",
+         "value": 0.048618139353834175,
+         "numerator": 2498.0,
+         "denominator": 51380,
+         "denominator_kind": "users_x_k",
+         "users": 5138,
+         "positives": 5138,
+         "k": 10,
+         "total_hits": 2498,
+         "sum_user_precision": 249.8
+        },
+        "HitRate@10": {
+         "metric": "HitRate@10",
+         "value": 0.4861813935383418,
+         "numerator": 2498.0,
+         "denominator": 5138,
+         "denominator_kind": "users",
+         "users": 5138,
+         "positives": 5138,
+         "k": 10,
+         "total_hits": 2498
+        },
+        "MRR@10": {
+         "metric": "MRR@10",
+         "value": 0.23838432284812194,
+         "numerator": 1224.8186507936505,
+         "denominator": 5138,
+         "denominator_kind": "users",
+         "users": 5138,
+         "positives": 5138,
+         "k": 10
+        },
+        "Recall@20": {
+         "metric": "Recall@20",
+         "value": 0.6409108602569094,
+         "numerator": 3293.0,
+         "denominator": 5138,
+         "denominator_kind": "users",
+         "users": 5138,
+         "positives": 5138,
+         "k": 20,
+         "total_hits": 3293
+        },
+        "NDCG@20": {
+         "metric": "NDCG@20",
+         "value": 0.33521907740668133,
+         "numerator": 1722.3556197155287,
+         "denominator": 5138,
+         "denominator_kind": "users",
+         "users": 5138,
+         "positives": 5138,
+         "k": 20
+        },
+        "Precision@20": {
+         "metric": "Precision@20",
+         "value": 0.032045543012845464,
+         "numerator": 3293.0,
+         "denominator": 102760,
+         "denominator_kind": "users_x_k",
+         "users": 5138,
+         "positives": 5138,
+         "k": 20,
+         "total_hits": 3293,
+         "sum_user_precision": 164.65
+        },
+        "HitRate@20": {
+         "metric": "HitRate@20",
+         "value": 0.6409108602569094,
+         "numerator": 3293.0,
+         "denominator": 5138,
+         "denominator_kind": "users",
+         "users": 5138,
+         "positives": 5138,
+         "k": 20,
+         "total_hits": 3293
+        },
+        "MRR@20": {
+         "metric": "MRR@20",
+         "value": 0.2490645060213811,
+         "numerator": 1279.693431937856,
+         "denominator": 5138,
+         "denominator_kind": "users",
+         "users": 5138,
+         "positives": 5138,
+         "k": 20
+        }
+       },
+       "target_rank_stats": {
+        "count": 5138,
+        "min": 1,
+        "median": 11.0,
+        "mean": 28.47683923705722,
+        "max": 100,
+        "missing": 0
+       },
+       "source_composition": {
+        "top20_rows": 102760,
+        "top20_semantic_rows": 95514,
+        "top20_popularity_fill_rows": 2966,
+        "top20_popularity_fallback_rows": 4280,
+        "full_rank_rows": 513800,
+        "full_rank_semantic_rows": 112354,
+        "full_rank_popularity_fill_rows": 380046,
+        "full_rank_popularity_fallback_rows": 21400,
+        "top20_additivity_ok": true,
+        "full_rank_additivity_ok": true
+       },
+       "is_pure_semantic": false,
+       "fallback_used": true,
+       "fallback_rule": "semantic_priority_plus_popularity_fill",
+       "note": "全部 warm（含无画像回退）：完整混合策略；可与阶段五 Popularity/LightGCN 全体 warm 指标对比（同数据/同用户/同候选/同排除；同分规则差异披露）；必须附带六类分层阅读；R@20 受第 4 类结构性零命中限制，上界 = (warm - 第4类)/warm",
+       "recall20_snapshot_upper": 0.779875,
+       "recall20_theoretical_upper": 0.779875437913585,
+       "recall20_upper_matched": true,
+       "layer4_structural_zero_users": 1131
+      },
+      "e3_profile": {
+       "protocol_id": "e3_profile_s2",
+       "protocol_role": "profile_subset",
+       "users": 4924,
+       "metrics": {
+        "Recall@10": {
+         "metric": "Recall@10",
+         "value": 0.4949228269699431,
+         "numerator": 2437.0,
+         "denominator": 4924,
+         "denominator_kind": "users",
+         "users": 4924,
+         "positives": 4924,
+         "k": 10,
+         "total_hits": 2437
+        },
+        "NDCG@10": {
+         "metric": "NDCG@10",
+         "value": 0.3014155354362064,
+         "numerator": 1484.1700964878805,
+         "denominator": 4924,
+         "denominator_kind": "users",
+         "users": 4924,
+         "positives": 4924,
+         "k": 10
+        },
+        "Precision@10": {
+         "metric": "Precision@10",
+         "value": 0.049492282696994315,
+         "numerator": 2437.0,
+         "denominator": 49240,
+         "denominator_kind": "users_x_k",
+         "users": 4924,
+         "positives": 4924,
+         "k": 10,
+         "total_hits": 2437,
+         "sum_user_precision": 243.7
+        },
+        "HitRate@10": {
+         "metric": "HitRate@10",
+         "value": 0.4949228269699431,
+         "numerator": 2437.0,
+         "denominator": 4924,
+         "denominator_kind": "users",
+         "users": 4924,
+         "positives": 4924,
+         "k": 10,
+         "total_hits": 2437
+        },
+        "MRR@10": {
+         "metric": "MRR@10",
+         "value": 0.24259828762265803,
+         "numerator": 1194.5539682539682,
+         "denominator": 4924,
+         "denominator_kind": "users",
+         "users": 4924,
+         "positives": 4924,
+         "k": 10
+        },
+        "Recall@20": {
+         "metric": "Recall@20",
+         "value": 0.6537367993501219,
+         "numerator": 3219.0,
+         "denominator": 4924,
+         "denominator_kind": "users",
+         "users": 4924,
+         "positives": 4924,
+         "k": 20,
+         "total_hits": 3219
+        },
+        "NDCG@20": {
+         "metric": "NDCG@20",
+         "value": 0.3414914163342932,
+         "numerator": 1681.5037340300596,
+         "denominator": 4924,
+         "denominator_kind": "users",
+         "users": 4924,
+         "positives": 4924,
+         "k": 20
+        },
+        "Precision@20": {
+         "metric": "Precision@20",
+         "value": 0.03268683996750609,
+         "numerator": 3219.0,
+         "denominator": 98480,
+         "denominator_kind": "users_x_k",
+         "users": 4924,
+         "positives": 4924,
+         "k": 20,
+         "total_hits": 3219,
+         "sum_user_precision": 160.95
+        },
+        "HitRate@20": {
+         "metric": "HitRate@20",
+         "value": 0.6537367993501219,
+         "numerator": 3219.0,
+         "denominator": 4924,
+         "denominator_kind": "users",
+         "users": 4924,
+         "positives": 4924,
+         "k": 20,
+         "total_hits": 3219
+        },
+        "MRR@20": {
+         "metric": "MRR@20",
+         "value": 0.25355231673024464,
+         "numerator": 1248.4916075797246,
+         "denominator": 4924,
+         "denominator_kind": "users",
+         "users": 4924,
+         "positives": 4924,
+         "k": 20
+        }
+       },
+       "target_rank_stats": {
+        "count": 4924,
+        "min": 1,
+        "median": 11.0,
+        "mean": 27.560519902518276,
+        "max": 100,
+        "missing": 0
+       },
+       "source_composition": {
+        "top20_rows": 98480,
+        "top20_semantic_rows": 95514,
+        "top20_popularity_fill_rows": 2966,
+        "top20_popularity_fallback_rows": 0,
+        "full_rank_rows": 492400,
+        "full_rank_semantic_rows": 112354,
+        "full_rank_popularity_fill_rows": 380046,
+        "full_rank_popularity_fallback_rows": 0,
+        "top20_additivity_ok": true,
+        "full_rank_additivity_ok": true
+       },
+       "is_pure_semantic": false,
+       "fallback_used": true,
+       "fallback_rule": "semantic_priority_plus_popularity_fill",
+       "note": "有画像 warm（S2）：与 E1-B S2 用户集合相同；包含语义块 + Popularity 补齐/后续回退，非纯语义，按目标语义/m 分为第 1-4 类"
+      },
+      "e3_fallback_only": {
+       "protocol_id": "e3_fallback_only_no_profile",
+       "protocol_role": "fallback_only_no_profile",
+       "users": 214,
+       "metrics": {
+        "Recall@10": {
+         "metric": "Recall@10",
+         "value": 0.2850467289719626,
+         "numerator": 61.0,
+         "denominator": 214,
+         "denominator_kind": "users",
+         "users": 214,
+         "positives": 214,
+         "k": 10,
+         "total_hits": 61
+        },
+        "NDCG@10": {
+         "metric": "NDCG@10",
+         "value": 0.17535036177069022,
+         "numerator": 37.524977418927705,
+         "denominator": 214,
+         "denominator_kind": "users",
+         "users": 214,
+         "positives": 214,
+         "k": 10
+        },
+        "Precision@10": {
+         "metric": "Precision@10",
+         "value": 0.02850467289719626,
+         "numerator": 61.0,
+         "denominator": 2140,
+         "denominator_kind": "users_x_k",
+         "users": 214,
+         "positives": 214,
+         "k": 10,
+         "total_hits": 61,
+         "sum_user_precision": 6.1
+        },
+        "HitRate@10": {
+         "metric": "HitRate@10",
+         "value": 0.2850467289719626,
+         "numerator": 61.0,
+         "denominator": 214,
+         "denominator_kind": "users",
+         "users": 214,
+         "positives": 214,
+         "k": 10,
+         "total_hits": 61
+        },
+        "MRR@10": {
+         "metric": "MRR@10",
+         "value": 0.1414237501854324,
+         "numerator": 30.264682539682532,
+         "denominator": 214,
+         "denominator_kind": "users",
+         "users": 214,
+         "positives": 214,
+         "k": 10
+        },
+        "Recall@20": {
+         "metric": "Recall@20",
+         "value": 0.34579439252336447,
+         "numerator": 74.0,
+         "denominator": 214,
+         "denominator_kind": "users",
+         "users": 214,
+         "positives": 214,
+         "k": 20,
+         "total_hits": 74
+        },
+        "NDCG@20": {
+         "metric": "NDCG@20",
+         "value": 0.1908966620816245,
+         "numerator": 40.85188568546764,
+         "denominator": 214,
+         "denominator_kind": "users",
+         "users": 214,
+         "positives": 214,
+         "k": 20
+        },
+        "Precision@20": {
+         "metric": "Precision@20",
+         "value": 0.017289719626168223,
+         "numerator": 74.0,
+         "denominator": 4280,
+         "denominator_kind": "users_x_k",
+         "users": 214,
+         "positives": 214,
+         "k": 20,
+         "total_hits": 74,
+         "sum_user_precision": 3.7
+        },
+        "HitRate@20": {
+         "metric": "HitRate@20",
+         "value": 0.34579439252336447,
+         "numerator": 74.0,
+         "denominator": 214,
+         "denominator_kind": "users",
+         "users": 214,
+         "positives": 214,
+         "k": 20,
+         "total_hits": 74
+        },
+        "MRR@20": {
+         "metric": "MRR@20",
+         "value": 0.14580291756136637,
+         "numerator": 31.201824358132402,
+         "denominator": 214,
+         "denominator_kind": "users",
+         "users": 214,
+         "positives": 214,
+         "k": 20
+        }
+       },
+       "target_rank_stats": {
+        "count": 214,
+        "min": 1,
+        "median": 55.0,
+        "mean": 49.5607476635514,
+        "max": 100,
+        "missing": 0
+       },
+       "source_composition": {
+        "top20_rows": 4280,
+        "top20_semantic_rows": 0,
+        "top20_popularity_fill_rows": 0,
+        "top20_popularity_fallback_rows": 4280,
+        "full_rank_rows": 21400,
+        "full_rank_semantic_rows": 0,
+        "full_rank_popularity_fill_rows": 0,
+        "full_rank_popularity_fallback_rows": 21400,
+        "top20_additivity_ok": true,
+        "full_rank_additivity_ok": true
+       },
+       "is_pure_semantic": false,
+       "fallback_used": true,
+       "fallback_rule": "popularity_fallback",
+       "note": "无画像 warm：100 候选整列 Popularity 回退（纯回退，单独报告；与 Popularity 逐用户一致作为自检）"
+      },
+      "e3_cold": {
+       "protocol_id": "e3_cold_fallback",
+       "protocol_role": "fallback_only_cold",
+       "users": 62,
+       "metrics": {
+        "Recall@10": {
+         "metric": "Recall@10",
+         "value": 0.6129032258064516,
+         "numerator": 38.0,
+         "denominator": 62,
+         "denominator_kind": "users",
+         "users": 62,
+         "positives": 62,
+         "k": 10,
+         "total_hits": 38
+        },
+        "NDCG@10": {
+         "metric": "NDCG@10",
+         "value": 0.4386868416137476,
+         "numerator": 27.19858418005235,
+         "denominator": 62,
+         "denominator_kind": "users",
+         "users": 62,
+         "positives": 62,
+         "k": 10
+        },
+        "Precision@10": {
+         "metric": "Precision@10",
+         "value": 0.06129032258064516,
+         "numerator": 38.0,
+         "denominator": 620,
+         "denominator_kind": "users_x_k",
+         "users": 62,
+         "positives": 62,
+         "k": 10,
+         "total_hits": 38,
+         "sum_user_precision": 3.8
+        },
+        "HitRate@10": {
+         "metric": "HitRate@10",
+         "value": 0.6129032258064516,
+         "numerator": 38.0,
+         "denominator": 62,
+         "denominator_kind": "users",
+         "users": 62,
+         "positives": 62,
+         "k": 10,
+         "total_hits": 38
+        },
+        "MRR@10": {
+         "metric": "MRR@10",
+         "value": 0.38384536610343056,
+         "numerator": 23.798412698412694,
+         "denominator": 62,
+         "denominator_kind": "users",
+         "users": 62,
+         "positives": 62,
+         "k": 10
+        },
+        "Recall@20": {
+         "metric": "Recall@20",
+         "value": 0.6935483870967742,
+         "numerator": 43.0,
+         "denominator": 62,
+         "denominator_kind": "users",
+         "users": 62,
+         "positives": 62,
+         "k": 20,
+         "total_hits": 43
+        },
+        "NDCG@20": {
+         "metric": "NDCG@20",
+         "value": 0.45912798190650345,
+         "numerator": 28.465934878203214,
+         "denominator": 62,
+         "denominator_kind": "users",
+         "users": 62,
+         "positives": 62,
+         "k": 20
+        },
+        "Precision@20": {
+         "metric": "Precision@20",
+         "value": 0.03467741935483871,
+         "numerator": 43.0,
+         "denominator": 1240,
+         "denominator_kind": "users_x_k",
+         "users": 62,
+         "positives": 62,
+         "k": 20,
+         "total_hits": 43,
+         "sum_user_precision": 2.15
+        },
+        "HitRate@20": {
+         "metric": "HitRate@20",
+         "value": 0.6935483870967742,
+         "numerator": 43.0,
+         "denominator": 62,
+         "denominator_kind": "users",
+         "users": 62,
+         "positives": 62,
+         "k": 20,
+         "total_hits": 43
+        },
+        "MRR@20": {
+         "metric": "MRR@20",
+         "value": 0.38946224685076675,
+         "numerator": 24.146659304747537,
+         "denominator": 62,
+         "denominator_kind": "users",
+         "users": 62,
+         "positives": 62,
+         "k": 20
+        }
+       },
+       "target_rank_stats": {
+        "count": 62,
+        "min": 1,
+        "median": 4.5,
+        "mean": 22.887096774193548,
+        "max": 97,
+        "missing": 0
+       },
+       "source_composition": {
+        "top20_rows": 1240,
+        "top20_semantic_rows": 0,
+        "top20_popularity_fill_rows": 0,
+        "top20_popularity_fallback_rows": 1240,
+        "full_rank_rows": 6200,
+        "full_rank_semantic_rows": 0,
+        "full_rank_popularity_fill_rows": 0,
+        "full_rank_popularity_fallback_rows": 6200,
+        "top20_additivity_ok": true,
+        "full_rank_additivity_ok": true
+       },
+       "is_pure_semantic": false,
+       "fallback_used": true,
+       "fallback_rule": "popularity_fallback",
+       "note": "cold：100 候选整列 Popularity 回退，单独统计，不混入 warm 主指标"
+      },
+      "e3_profile_target_semantic": {
+       "protocol_id": "e3_profile_target_semantic",
+       "protocol_role": "profile_target_semantic",
+       "users": 3392,
+       "metrics": {
+        "Recall@10": {
+         "metric": "Recall@10",
+         "value": 0.7184551886792453,
+         "numerator": 2437.0,
+         "denominator": 3392,
+         "denominator_kind": "users",
+         "users": 3392,
+         "positives": 3392,
+         "k": 10,
+         "total_hits": 2437
+        },
+        "NDCG@10": {
+         "metric": "NDCG@10",
+         "value": 0.4375501463702478,
+         "numerator": 1484.1700964878805,
+         "denominator": 3392,
+         "denominator_kind": "users",
+         "users": 3392,
+         "positives": 3392,
+         "k": 10
+        },
+        "Precision@10": {
+         "metric": "Precision@10",
+         "value": 0.07184551886792453,
+         "numerator": 2437.0,
+         "denominator": 33920,
+         "denominator_kind": "users_x_k",
+         "users": 3392,
+         "positives": 3392,
+         "k": 10,
+         "total_hits": 2437,
+         "sum_user_precision": 243.7
+        },
+        "HitRate@10": {
+         "metric": "HitRate@10",
+         "value": 0.7184551886792453,
+         "numerator": 2437.0,
+         "denominator": 3392,
+         "denominator_kind": "users",
+         "users": 3392,
+         "positives": 3392,
+         "k": 10,
+         "total_hits": 2437
+        },
+        "MRR@10": {
+         "metric": "MRR@10",
+         "value": 0.3521680330937406,
+         "numerator": 1194.5539682539682,
+         "denominator": 3392,
+         "denominator_kind": "users",
+         "users": 3392,
+         "positives": 3392,
+         "k": 10
+        },
+        "Recall@20": {
+         "metric": "Recall@20",
+         "value": 0.9442806603773585,
+         "numerator": 3203.0,
+         "denominator": 3392,
+         "denominator_kind": "users",
+         "users": 3392,
+         "positives": 3392,
+         "k": 20,
+         "total_hits": 3203
+        },
+        "NDCG@20": {
+         "metric": "NDCG@20",
+         "value": 0.4946097172944594,
+         "numerator": 1677.7161610628063,
+         "denominator": 3392,
+         "denominator_kind": "users",
+         "users": 3392,
+         "positives": 3392,
+         "k": 20
+        },
+        "Precision@20": {
+         "metric": "Precision@20",
+         "value": 0.047214033018867924,
+         "numerator": 3203.0,
+         "denominator": 67840,
+         "denominator_kind": "users_x_k",
+         "users": 3392,
+         "positives": 3392,
+         "k": 20,
+         "total_hits": 3203,
+         "sum_user_precision": 160.15
+        },
+        "HitRate@20": {
+         "metric": "HitRate@20",
+         "value": 0.9442806603773585,
+         "numerator": 3203.0,
+         "denominator": 3392,
+         "denominator_kind": "users",
+         "users": 3392,
+         "positives": 3392,
+         "k": 20,
+         "total_hits": 3203
+        },
+        "MRR@20": {
+         "metric": "MRR@20",
+         "value": 0.36780235991384064,
+         "numerator": 1247.5856048277474,
+         "denominator": 3392,
+         "denominator_kind": "users",
+         "users": 3392,
+         "positives": 3392,
+         "k": 20
+        }
+       },
+       "target_rank_stats": {
+        "count": 3392,
+        "min": 1,
+        "median": 5.0,
+        "mean": 7.464622641509434,
+        "max": 29,
+        "missing": 0
+       },
+       "source_composition": {
+        "top20_rows": 67840,
+        "top20_semantic_rows": 66032,
+        "top20_popularity_fill_rows": 1808,
+        "top20_popularity_fallback_rows": 0,
+        "full_rank_rows": 339200,
+        "full_rank_semantic_rows": 78380,
+        "full_rank_popularity_fill_rows": 260820,
+        "full_rank_popularity_fallback_rows": 0,
+        "top20_additivity_ok": true,
+        "full_rank_additivity_ok": true
+       },
+       "is_pure_semantic": false,
+       "fallback_used": true,
+       "fallback_rule": "semantic_priority_plus_popularity_fill",
+       "note": "有画像且目标有语义（与 E1-A S4 / E1-B 语义主表同一用户集合）；策略仍为混合回退，非纯语义；第 1 类为构造必然保底、第 2 类为语义能力主表"
+      },
+      "e3_profile_target_nonsemantic": {
+       "protocol_id": "e3_profile_target_nonsemantic",
+       "protocol_role": "profile_target_nonsemantic",
+       "users": 1532,
+       "metrics": {
+        "Recall@10": {
+         "metric": "Recall@10",
+         "value": 0.0,
+         "numerator": 0.0,
+         "denominator": 1532,
+         "denominator_kind": "users",
+         "users": 1532,
+         "positives": 1532,
+         "k": 10,
+         "total_hits": 0
+        },
+        "NDCG@10": {
+         "metric": "NDCG@10",
+         "value": 0.0,
+         "numerator": 0.0,
+         "denominator": 1532,
+         "denominator_kind": "users",
+         "users": 1532,
+         "positives": 1532,
+         "k": 10
+        },
+        "Precision@10": {
+         "metric": "Precision@10",
+         "value": 0.0,
+         "numerator": 0.0,
+         "denominator": 15320,
+         "denominator_kind": "users_x_k",
+         "users": 1532,
+         "positives": 1532,
+         "k": 10,
+         "total_hits": 0,
+         "sum_user_precision": 0.0
+        },
+        "HitRate@10": {
+         "metric": "HitRate@10",
+         "value": 0.0,
+         "numerator": 0.0,
+         "denominator": 1532,
+         "denominator_kind": "users",
+         "users": 1532,
+         "positives": 1532,
+         "k": 10,
+         "total_hits": 0
+        },
+        "MRR@10": {
+         "metric": "MRR@10",
+         "value": 0.0,
+         "numerator": 0.0,
+         "denominator": 1532,
+         "denominator_kind": "users",
+         "users": 1532,
+         "positives": 1532,
+         "k": 10
+        },
+        "Recall@20": {
+         "metric": "Recall@20",
+         "value": 0.010443864229765013,
+         "numerator": 16.0,
+         "denominator": 1532,
+         "denominator_kind": "users",
+         "users": 1532,
+         "positives": 1532,
+         "k": 20,
+         "total_hits": 16
+        },
+        "NDCG@20": {
+         "metric": "NDCG@20",
+         "value": 0.0024723061143948678,
+         "numerator": 3.7875729672529377,
+         "denominator": 1532,
+         "denominator_kind": "users",
+         "users": 1532,
+         "positives": 1532,
+         "k": 20
+        },
+        "Precision@20": {
+         "metric": "Precision@20",
+         "value": 0.0005221932114882506,
+         "numerator": 16.0,
+         "denominator": 30640,
+         "denominator_kind": "users_x_k",
+         "users": 1532,
+         "positives": 1532,
+         "k": 20,
+         "total_hits": 16,
+         "sum_user_precision": 0.8
+        },
+        "HitRate@20": {
+         "metric": "HitRate@20",
+         "value": 0.010443864229765013,
+         "numerator": 16.0,
+         "denominator": 1532,
+         "denominator_kind": "users",
+         "users": 1532,
+         "positives": 1532,
+         "k": 20,
+         "total_hits": 16
+        },
+        "MRR@20": {
+         "metric": "MRR@20",
+         "value": 0.0005913856083407207,
+         "numerator": 0.9060027519779841,
+         "denominator": 1532,
+         "denominator_kind": "users",
+         "users": 1532,
+         "positives": 1532,
+         "k": 20
+        }
+       },
+       "target_rank_stats": {
+        "count": 1532,
+        "min": 15,
+        "median": 78.0,
+        "mean": 72.05483028720627,
+        "max": 100,
+        "missing": 0
+       },
+       "source_composition": {
+        "top20_rows": 30640,
+        "top20_semantic_rows": 29482,
+        "top20_popularity_fill_rows": 1158,
+        "top20_popularity_fallback_rows": 0,
+        "full_rank_rows": 153200,
+        "full_rank_semantic_rows": 33974,
+        "full_rank_popularity_fill_rows": 119226,
+        "full_rank_popularity_fallback_rows": 0,
+        "top20_additivity_ok": true,
+        "full_rank_additivity_ok": true
+       },
+       "is_pure_semantic": false,
+       "fallback_used": true,
+       "fallback_rule": "semantic_priority_plus_popularity_fill",
+       "note": "有画像且目标无语义（第 3+4 类）：第 3 类由 Popularity 补齐块可能命中，第 4 类结构性零命中；仅用于说明回退效应，不得进入语义能力结论"
+      }
+     },
+     "source_composition": {
+      "top20": {
+       "rows": 104000,
+       "semantic_rows": 95514,
+       "popularity_fill_rows": 2966,
+       "popularity_fallback_rows": 5520,
+       "expected_rows": 104000,
+       "additivity_ok": true
+      },
+      "full_rank": {
+       "rows": 520000,
+       "semantic_rows": 112354,
+       "popularity_fill_rows": 380046,
+       "popularity_fallback_rows": 27600,
+       "expected_rows": 520000,
+       "additivity_ok": true
+      },
+      "by_layer": {
+       "layer_1": {
+        "top20": {
+         "semantic_rows": 11432,
+         "popularity_fill_rows": 1808,
+         "popularity_fallback_rows": 0,
+         "total_rows": 13240
+        },
+        "full_rank": {
+         "semantic_rows": 11432,
+         "popularity_fill_rows": 54768,
+         "popularity_fallback_rows": 0,
+         "total_rows": 66200
+        }
+       },
+       "layer_2": {
+        "top20": {
+         "semantic_rows": 54600,
+         "popularity_fill_rows": 0,
+         "popularity_fallback_rows": 0,
+         "total_rows": 54600
+        },
+        "full_rank": {
+         "semantic_rows": 66948,
+         "popularity_fill_rows": 206052,
+         "popularity_fallback_rows": 0,
+         "total_rows": 273000
+        }
+       },
+       "layer_3": {
+        "top20": {
+         "semantic_rows": 6862,
+         "popularity_fill_rows": 1158,
+         "popularity_fallback_rows": 0,
+         "total_rows": 8020
+        },
+        "full_rank": {
+         "semantic_rows": 6862,
+         "popularity_fill_rows": 33238,
+         "popularity_fallback_rows": 0,
+         "total_rows": 40100
+        }
+       },
+       "layer_4": {
+        "top20": {
+         "semantic_rows": 22620,
+         "popularity_fill_rows": 0,
+         "popularity_fallback_rows": 0,
+         "total_rows": 22620
+        },
+        "full_rank": {
+         "semantic_rows": 27112,
+         "popularity_fill_rows": 85988,
+         "popularity_fallback_rows": 0,
+         "total_rows": 113100
+        }
+       },
+       "layer_5": {
+        "top20": {
+         "semantic_rows": 0,
+         "popularity_fill_rows": 0,
+         "popularity_fallback_rows": 4280,
+         "total_rows": 4280
+        },
+        "full_rank": {
+         "semantic_rows": 0,
+         "popularity_fill_rows": 0,
+         "popularity_fallback_rows": 21400,
+         "total_rows": 21400
+        }
+       },
+       "layer_6": {
+        "top20": {
+         "semantic_rows": 0,
+         "popularity_fill_rows": 0,
+         "popularity_fallback_rows": 1240,
+         "total_rows": 1240
+        },
+        "full_rank": {
+         "semantic_rows": 0,
+         "popularity_fill_rows": 0,
+         "popularity_fallback_rows": 6200,
+         "total_rows": 6200
+        }
+       }
+      }
+     },
+     "clip_stats": {
+      "scope": "E3 profile users (S2; layers 1-4) semantic candidates in fixed 100 (same scope as E1-B S2)",
+      "clip_applied": true,
+      "total_semantic_scores": 112354,
+      "clipped_scores": 0,
+      "clipped_scores_rate": 0.0,
+      "users_with_clip": 0,
+      "users_with_ge_2_clips": 0,
+      "raw_score_min": -0.19451868534088135,
+      "raw_score_max": 0.8742712736129761,
+      "all_clipped_in_minus1_1": true,
+      "snapshot_reference": {
+       "scores": 925,
+       "users": 714,
+       "users_ge_2": 189,
+       "scope": "P2 top20 full-catalog scores (706,120 scores); different scope from E3 fixed-100 semantic candidates"
+      },
+      "note": "快照参考 925 条来自 P2 全目录 Top-20 打分（706,120 条），与固定 100 候选语义槽位口径不同；此处为运行时重新统计"
+     },
+     "cold_snapshot_check": {
+      "available": true,
+      "source": "stage5_lightgcn/reports/cold_start_analysis.json#test_cold_user_fallback_popularity",
+      "user_count_recomputed": 62,
+      "user_count_snapshot": 62,
+      "metrics": {
+       "Recall@10": {
+        "recomputed": 0.6129032258064516,
+        "snapshot": 0.6129032258064516,
+        "abs_diff": 0.0
+       },
+       "HitRate@10": {
+        "recomputed": 0.6129032258064516,
+        "snapshot": 0.6129032258064516,
+        "abs_diff": 0.0
+       },
+       "NDCG@10": {
+        "recomputed": 0.4386868416137476,
+        "snapshot": 0.4386868416137475,
+        "abs_diff": 1.1102230246251565e-16
+       },
+       "MRR@10": {
+        "recomputed": 0.38384536610343056,
+        "snapshot": 0.3838453661034306,
+        "abs_diff": 5.551115123125783e-17
+       },
+       "Recall@20": {
+        "recomputed": 0.6935483870967742,
+        "snapshot": 0.6935483870967742,
+        "abs_diff": 0.0
+       },
+       "HitRate@20": {
+        "recomputed": 0.6935483870967742,
+        "snapshot": 0.6935483870967742,
+        "abs_diff": 0.0
+       },
+       "NDCG@20": {
+        "recomputed": 0.45912798190650345,
+        "snapshot": 0.45912798190650345,
+        "abs_diff": 0.0
+       },
+       "MRR@20": {
+        "recomputed": 0.38946224685076675,
+        "snapshot": 0.3894622468507668,
+        "abs_diff": 5.551115123125783e-17
+       }
+      },
+      "max_abs_diff": 1.1102230246251565e-16,
+      "pass": true
+     },
+     "checks": {
+      "layer1_identity_pass": true,
+      "layer4_zero_pass": true,
+      "e3_warm_upper_bound_pass": true,
+      "source_additivity_pass": true,
+      "no_profile_popularity_identity_pass": true,
+      "cold_popularity_fallback_pass": true,
+      "cold_snapshot_match_pass": true,
+      "ranking_rowcount_pass": true,
+      "ranking_order_pass": true,
+      "candidate_uniqueness_pass": true,
+      "target_present_pass": true,
+      "no_train_interaction_pass": true,
+      "single_positive_identity_pass": true,
+      "no_nan_inf_pass": true,
+      "clip_all_in_range_pass": true
+     }
+    },
+    "source_generated_at": "2026-12-28T16:26:03+08:00"
+   },
+   "metrics_status": "ok",
+   "sources": [
+    {
+     "raw_path": "项目代码/model_datasets/stage_semantic/p3/results/p3_e3_results.json",
+     "resolved_rel": "项目代码/model_datasets/stage_semantic/p3/results/p3_e3_results.json",
+     "base": "workspace_root",
+     "sha256": "b41ea9c9d329d163e248b8006e9f3ed23ae89a7ae6780bed4dac1f55cc94f3e7",
+     "bytes": 220601,
+     "status": "ok"
+    }
+   ]
+  }
+ }
+}
