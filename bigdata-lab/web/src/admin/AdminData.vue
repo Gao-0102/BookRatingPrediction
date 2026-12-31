@@ -1,6 +1,10 @@
 <!-- P4-Admin-3 数据分析（C2 数据管线规模漏斗 + OL 规模卡；C3 BX 显式评分分布）
      数据源：GET /api/admin/data/pipeline、GET /api/admin/data/rating-distribution。
-     口径：C2 BX 5 阶段取 etl_metrics 记账；OL 2,443 为独立采集记录数，不与 BX 同序列混画。
+     口径：C2 BX 5 阶段取 etl_metrics 的 bx_raw2clean 记账（课程阶段四 Spark 批处理
+     clean_bookcrossing.py，run clean-bx-20261207-083657，2026-12-07 静态快照，
+     入仓表 bx_ratings_clean）；与建模阶段四 NCF 审计（2026-12-25，build_datasets.py
+     explicit_ratings.csv → 统一书目 270,997）口径不同，不做对照（见 C2 说明）。
+     OL 2,443 为独立采集记录数，不与 BX 同序列混画。
      C3 为 Book-Crossing 历史数据集评分（非平台实时评分），0 分已在清洗阶段删除。 -->
 <script setup>
 import { computed } from 'vue';
@@ -97,7 +101,7 @@ const distOption = computed(() => {
     <!-- C2 数据管线规模 -->
     <ChartCard
       title="C2 · 数据管线规模漏斗（BX 评分清洗 5 阶段）"
-      note="口径：取 etl_metrics 阶段四清洗记账（静态快照），5 个记账项——原始评分 → 删除 0 分隐式评分 → 保留显式评分 1–10 → 剔除 ISBN 未匹配 → 清洗后入仓。各项为独立记账，非严格单调递减漏斗。"
+      note="来源与口径：etl_metrics 表的 bx_raw2clean 记账（课程阶段四 Spark 清洗 clean_bookcrossing.py，run clean-bx-20261207-083657，2026-12-07 静态快照；入仓表 bx_ratings_clean）。归档 Ratings.csv 共 1,149,780 行 → 0 分评分 716,109 条删除 → 显式 1–10 分 433,671 → 按 ISBN 内连接 bx_books_clean（270,930 本）并 (user,isbn) 去重后入仓 383,793；第 4 项 49,878 为未入仓差额（含 ISBN 未匹配、空 ISBN 及重复对去重），非仅「ISBN 未匹配」。各项为独立记账，非严格单调递减漏斗。注意：建模阶段四 NCF 交互审计（interaction_data_audit.json，2026-12-25，explicit_ratings.csv → 统一书目 270,997，先按 ISBN 去重且将空 ISBN 记为非法）为另一口径：显式 433,632 / 已关联 384,074 / 未关联 49,558，与本图不可直接对照或相减。"
       :time="pipe.data.value ? `数据生成时间：${fmtTime(pipe.data.value.generated_at)}（etl_metrics 为清洗批次静态快照）` : ''"
       :loading="pipe.loading.value" :error="pipeErr" :empty="!!(pipe.data.value && !pipe.data.value.pipeline?.length)"
       empty-text="etl_metrics 无数据（空结果）"
