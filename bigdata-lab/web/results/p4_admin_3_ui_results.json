@@ -13,12 +13,12 @@
   {
    "name": "C1.users_books_events_batches",
    "pass": true,
-   "detail": "api=22/270930/233/72"
+   "detail": "api=22/270930/231/72"
   },
   {
    "name": "C1.terminal_success_rate",
    "pass": true,
-   "detail": "expect 97.1%"
+   "detail": "expect 100.0%"
   },
   {
    "name": "C1.five_status_and_merged_not_in_rate",
@@ -68,7 +68,7 @@
   {
    "name": "C6.stacked_bar_match_api",
    "pass": true,
-   "detail": "plat=160 bx=73"
+   "detail": "plat=160 bx=71"
   },
   {
    "name": "C6.effective_states_shown",
@@ -193,7 +193,7 @@
   {
    "name": "C14.pie_match_api",
    "pass": true,
-   "detail": "[68,2,163,0,0]"
+   "detail": "[68,0,163,0,0]"
   },
   {
    "name": "C14.merged_neutral_not_failed",

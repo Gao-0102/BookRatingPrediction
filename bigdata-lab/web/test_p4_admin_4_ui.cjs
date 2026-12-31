@@ -118,12 +118,12 @@ const text = (page, sel) => page.textContent(sel);
 
   // ============================================================ C16 + C17 系统运行
   await page.goto(`${BASE}/#/admin/system`);
-  await waitCharts(page, 4);
+  await waitCharts(page, 3); // C14/C15/C16；C17 无失败任务时为空态不渲染图表
   const hr = await apiGet(page, '/system/worker-throughput?granularity=hour');
   const day = await apiGet(page, '/system/worker-throughput?granularity=day');
   const fail = await apiGet(page, '/system/task-failures');
-  const sText = await text(page, '.admin-page');
-  const sOpts = await chartOpts(page);
+  let sText = await text(page, '.admin-page');
+  let sOpts = await chartOpts(page);
   const c16 = sOpts[2];
   const hrKeys = Object.keys(hr.throughput).sort();
   ok('C16.title_present', /C16 · Worker 处理量趋势/.test(sText), 'C16 title');
@@ -151,31 +151,80 @@ const text = (page, sel) => page.textContent(sel);
     `ui=${JSON.stringify(daySum)} api=${JSON.stringify(dayKeys.map((k) => day.throughput[k]))}`);
   ok('C16.day_bucket_label', c16Day.xAxis.data.every((x) => /^\d{2}-\d{2}$/.test(x)), JSON.stringify(c16Day.xAxis.data));
 
-  const c17 = sOpts[3] || sOpts2[3];
-  const failTypes = Object.keys(fail.error_type_counts || {}).sort();
-  const c17Map = Object.fromEntries(c17.yAxis.data.map((t, i) => [t, c17.series[0].data[i]]));
   ok('C17.title_present', /C17 · 任务失败原因分布/.test(sText), 'C17 title');
-  ok('C17.bar_values_match_api',
-    failTypes.length === c17.yAxis.data.length && failTypes.every((t) => c17Map[t] === fail.error_type_counts[t]),
-    `ui=${JSON.stringify(c17Map)} api=${JSON.stringify(fail.error_type_counts)}`);
-  const failRows = await page.locator('.chart-card').last().locator('tbody tr').count();
-  ok('C17.detail_rows_match_api', failRows === fail.failed_total, `ui=${failRows} api=${fail.failed_total}`);
-  const failAllowed = ['outbox_id', 'event_id', 'retry_count', 'error_type', 'error', 'failed_at', 'sent_at'];
-  ok('C17.payload_sanitized',
-    fail.items.every((i) => Object.keys(i).every((k) => failAllowed.includes(k)))
-    && sText.includes('不返回 payload_json 原文') && sText.includes('脱敏'),
-    'sanitized whitelist');
-  ok('C17.test_injection_note', /验收测试注入/.test(sText) && /不代表线上真实故障率/.test(sText), 'test injection note');
+  let expectedSystemCharts = 3;
+  if (fail.failed_total > 0) {
+    expectedSystemCharts = 4;
+    await waitCharts(page, 4);
+    sOpts = await chartOpts(page);
+    sText = await text(page, '.admin-page');
+    const c17 = sOpts[3];
+    const failTypes = Object.keys(fail.error_type_counts || {}).sort();
+    const c17Map = Object.fromEntries(c17.yAxis.data.map((t, i) => [t, c17.series[0].data[i]]));
+    ok('C17.bar_values_match_api',
+      failTypes.length === c17.yAxis.data.length && failTypes.every((t) => c17Map[t] === fail.error_type_counts[t]),
+      `ui=${JSON.stringify(c17Map)} api=${JSON.stringify(fail.error_type_counts)}`);
+    const failRows = await page.locator('.chart-card').last().locator('tbody tr').count();
+    ok('C17.detail_rows_match_api', failRows === fail.failed_total, `ui=${failRows} api=${fail.failed_total}`);
+    const failAllowed = ['outbox_id', 'event_id', 'retry_count', 'error_type', 'error', 'failed_at', 'sent_at'];
+    ok('C17.payload_sanitized',
+      fail.items.every((i) => Object.keys(i).every((k) => failAllowed.includes(k)))
+      && sText.includes('不返回 payload_json 原文') && sText.includes('脱敏'),
+      'sanitized whitelist');
+    ok('C17.test_injection_note', /验收测试注入/.test(sText) && /不代表线上真实故障率/.test(sText), 'test injection note');
+  } else {
+    ok('C17.live_empty_api', fail.empty === true && fail.failed_total === 0
+      && Array.isArray(fail.items) && fail.items.length === 0 && fail.error_type_counts === null,
+      JSON.stringify({ empty: fail.empty, failed_total: fail.failed_total, items: fail.items, counts: fail.error_type_counts }));
+    ok('C17.live_empty_state_shown',
+      await page.isVisible('text=无失败任务（空结果）') && (await page.locator('.echart').count()) === 3,
+      `charts=${await page.locator('.echart').count()}`);
+    // 用路由拦截的固定响应验证 C17 渲染路径（仅测试内 mock，不写库、不注入测试数据）
+    const c17Page = await ctx.newPage();
+    c17Page.setDefaultTimeout(30000);
+    const fixture = {
+      generated_at: '2026-12-31T00:00:00',
+      time_range: { note: "status='failed' 全量（明细 limit 100）" },
+      failed_total: 2,
+      error_type_counts: { KeyError: 1, AttributeError: 1 },
+      items: [
+        { outbox_id: 900001, event_id: 'p45t_fail1', retry_count: 3, error_type: 'KeyError',
+          error: "KeyError: 'payload missing user_id/user_id_type'", failed_at: '2026-12-31 01:01:50', sent_at: null },
+        { outbox_id: 900002, event_id: 'p451t_m2broken', retry_count: 3, error_type: 'AttributeError',
+          error: "AttributeError: 'str' object has no attribute 'items'", failed_at: '2026-12-31 01:02:35', sent_at: null },
+      ],
+      payload_note: '不返回 payload_json 原文（内含任务参数），仅返回脱敏白名单字段；error 服务端二次截断 ≤200 字符',
+      empty: false,
+    };
+    await c17Page.route('**/api/admin/system/task-failures', (route) => route.fulfill({
+      status: 200, contentType: 'application/json', body: JSON.stringify(fixture),
+    }));
+    await c17Page.goto(`${BASE}/#/admin/system`);
+    await waitCharts(c17Page, 4);
+    const fOpts = await chartOpts(c17Page);
+    const fText = await text(c17Page, '.admin-page');
+    const fC17 = fOpts[3];
+    const fMap = Object.fromEntries(fC17.yAxis.data.map((t, i) => [t, fC17.series[0].data[i]]));
+    ok('C17.fixture_bar_values',
+      fMap.KeyError === 1 && fMap.AttributeError === 1 && fC17.yAxis.data.length === 2,
+      JSON.stringify(fMap));
+    const fRows = await c17Page.locator('.chart-card').last().locator('tbody tr').count();
+    ok('C17.fixture_detail_rows', fRows === 2 && fText.includes('p45t_fail1') && fText.includes('p451t_m2broken'), `rows=${fRows}`);
+    ok('C17.fixture_injection_note',
+      /验收测试注入/.test(fText) && /不代表线上真实故障率/.test(fText)
+      && fText.includes('不返回 payload_json 原文') && fText.includes('脱敏'), 'fixture note');
+    await c17Page.close();
+  }
 
   // ============================================================ 实例不重复 / 控制台
   for (let i = 0; i < 2; i++) {
     await page.goto(`${BASE}/#/admin/data`);
     await waitCharts(page, 3);
     await page.goto(`${BASE}/#/admin/system`);
-    await waitCharts(page, 4);
+    await waitCharts(page, expectedSystemCharts);
   }
   const instCount = await page.evaluate(() => document.querySelectorAll('div[_echarts_instance_]').length);
-  ok('inst.no_duplicate_system', instCount === 4, `instances=${instCount}`);
+  ok('inst.no_duplicate_system', instCount === expectedSystemCharts, `instances=${instCount} expected=${expectedSystemCharts}`);
   await page.goto(`${BASE}/#/admin/data`);
   await waitCharts(page, 3);
   const instData = await page.evaluate(() => document.querySelectorAll('div[_echarts_instance_]').length);
@@ -218,7 +267,7 @@ const text = (page, sel) => page.textContent(sel);
   ok('state.c16_failure_shown', await failPage.isVisible('text=加载失败（HTTP 500）'), 'C16 failure');
   await failPage.unroute('**/api/admin/system/worker-throughput*');
   await failPage.locator('.chart-card', { hasText: 'C16' }).locator('.act.small').click();
-  await failPage.waitForFunction(() => document.querySelectorAll('.echart canvas').length >= 4, null, { timeout: 20000 });
+  await failPage.waitForFunction((need) => document.querySelectorAll('.echart canvas').length >= need, expectedSystemCharts, { timeout: 20000 });
   ok('state.c16_retry_recovers', (await failPage.locator('.chart-card', { hasText: 'C16' }).locator('.echart canvas').count()) === 1, 'C16 recovered');
   await failPage.close();
 

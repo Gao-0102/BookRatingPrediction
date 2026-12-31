@@ -116,29 +116,34 @@
    "detail": "C17 title"
   },
   {
-   "name": "C17.bar_values_match_api",
+   "name": "C17.live_empty_api",
    "pass": true,
-   "detail": "ui={\"AttributeError\":1,\"KeyError\":1} api={\"KeyError\":1,\"AttributeError\":1}"
+   "detail": "{\"empty\":true,\"failed_total\":0,\"items\":[],\"counts\":null}"
   },
   {
-   "name": "C17.detail_rows_match_api",
+   "name": "C17.live_empty_state_shown",
    "pass": true,
-   "detail": "ui=2 api=2"
+   "detail": "charts=3"
   },
   {
-   "name": "C17.payload_sanitized",
+   "name": "C17.fixture_bar_values",
    "pass": true,
-   "detail": "sanitized whitelist"
+   "detail": "{\"AttributeError\":1,\"KeyError\":1}"
   },
   {
-   "name": "C17.test_injection_note",
+   "name": "C17.fixture_detail_rows",
    "pass": true,
-   "detail": "test injection note"
+   "detail": "rows=2"
+  },
+  {
+   "name": "C17.fixture_injection_note",
+   "pass": true,
+   "detail": "fixture note"
   },
   {
    "name": "inst.no_duplicate_system",
    "pass": true,
-   "detail": "instances=4"
+   "detail": "instances=3 expected=3"
   },
   {
    "name": "inst.no_duplicate_data",
@@ -171,5 +176,5 @@
    "detail": "C16 recovered"
   }
  ],
- "total": 34
+ "total": 35
 }

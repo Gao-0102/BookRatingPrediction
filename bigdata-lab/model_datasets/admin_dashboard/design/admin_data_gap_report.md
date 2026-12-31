@@ -28,8 +28,9 @@
 
 ## GAP-5：测试注入数据污染统计口径
 
-- **现象**：t_event_outbox 2 条 failed（p45t_fail1/p451t_m2broken）为 P4-5.1 专项测试注入；t_behavior_event 中 bx_user_id 事件 73 条来自内部令牌测试链路；测试账号已清理但事件/outbox 为保留审计痕迹未删。
-- **影响**：C6/C14/C17 的统计含测试数据，比例可能失真（如失败率 2/50）。
+- **现象**：t_event_outbox 曾有 2 条 failed（p45t_fail1/p451t_m2broken）为 P4-5/P4-5.1 专项测试注入；t_behavior_event 中 bx_user_id 事件 73 条来自内部令牌测试链路；测试账号已清理但测试事件/outbox 曾按保留审计痕迹未删。
+- **进展（2026-12-31）**：C17 两条 failed 注入行经定向核实确认无业务价值，已按测试清理规范删除（对应 2 条 behavior_event 一并删除）；当前剩余 71 条已处理测试事件/outbox 与 16 个测试批次仍保留，原「不删除历史事件」原则对已处理测试流量仍适用。详见 `reports/p4_admin_4_c17_failures_verification.md`。
+- **影响**：C6/C7/C8/C14 仍含已处理的测试事件/测试批次，比例可能轻度失真；C17 与 C1 失败数在清理两条 failed 注入行后已为 0（不再含测试失败）。
 - **补充方案**：低成本方案——统计接口加 `source` 维度过滤（t_behavior_event.source 字段实测存在，可区分 api 内部来源）并在图表标注「含验收测试流量」；或下阶段统一为测试事件打 `payload.is_test=true` 标记。**不删除历史事件**（保留审计）。
 
 ## 汇总表
